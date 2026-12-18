@@ -193,3 +193,7 @@ bdi{unicode-bidi:isolate}
 .orig-text{display:none!important}
 .orig-text.show{display:block!important;direction:ltr;text-align:left}
 .tier-h .small{max-width:100%}
+
+.logo{background:none!important;box-shadow:none!important}
+.logo::after{content:none!important}
+.logo img{width:32px;height:32px;border-radius:9px;display:block}

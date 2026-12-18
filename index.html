@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مصر اليوم — لوحة المتابعة</title>
+<meta name="description" content="لوحة متابعة شخصية: سعر الدولار والجنيه، الذهب، الطقس في القاهرة، وأخبار مصر والعالم من مصادر متعددة مع مقارنة التغطية.">
+<meta name="theme-color" content="#070b14">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="مصر اليوم">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <div class="brand-text">
+        <strong>مصر اليوم</strong>
+        <small id="syncLine">جارٍ التحميل…</small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="statusBtn" class="icon-btn" title="حالة المصادر" aria-label="حالة المصادر">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v4h1"/></svg>
+      </button>
+      <button id="refreshBtn" class="icon-btn" title="تحديث" aria-label="تحديث">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <section id="rateStrip" class="rate-strip" aria-label="أسعار الصرف والذهب"></section>
+
+  <main id="view" class="view"></main>
+
+  <nav class="tabbar" id="tabbar">
+    <button data-view="brief" class="tab active"><span class="ti">◧</span><span>الموجز</span></button>
+    <button data-view="news" class="tab"><span class="ti">◨</span><span>الأخبار</span></button>
+    <button data-view="desk" class="tab"><span class="ti">⌂</span><span>الدبلوماسية</span></button>
+    <button data-view="market" class="tab"><span class="ti">₤</span><span>السوق</span></button>
+    <button data-view="weather" class="tab"><span class="ti">☀</span><span>الطقس</span></button>
+  </nav>
+
+  <div id="sheet" class="sheet" hidden>
+    <div class="sheet-inner">
+      <div class="sheet-head"><strong>حالة المصادر</strong><button id="sheetClose" class="icon-btn">✕</button></div>
+      <div id="sheetBody" class="sheet-body"></div>
+    </div>
+  </div>
+  <div id="toast" class="toast" hidden></div>
+</div>
+<script src="./app.js"></script>
+</body>
+</html>

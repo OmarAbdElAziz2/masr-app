@@ -1,0 +1,61 @@
+{
+ "generatedAt": "2026-12-18T18:22:44.009Z",
+ "sources": [
+  {
+   "id": "ahram",
+   "name": "الأهرام",
+   "site": "https://www.ahram.org.eg",
+   "tier": "egy",
+   "cls": "semi",
+   "ok": false,
+   "http": 403,
+   "count": 0,
+   "note": "http 403"
+  },
+  {
+   "id": "ahramen",
+   "name": "Ahram Online",
+   "site": "https://english.ahram.org.eg",
+   "tier": "egy",
+   "cls": "semi",
+   "ok": false,
+   "http": 403,
+   "count": 0,
+   "note": "http 403"
+  },
+  {
+   "id": "sis",
+   "name": "هيئة الاستعلامات",
+   "site": "https://www.sis.gov.eg",
+   "tier": "egy",
+   "cls": "state",
+   "ok": false,
+   "http": 0,
+   "count": 0,
+   "note": "fetch failed"
+  },
+  {
+   "id": "mfa",
+   "name": "وزارة الخارجية",
+   "site": "https://www.mfa.gov.eg",
+   "tier": "egy",
+   "cls": "state",
+   "ok": false,
+   "http": 0,
+   "count": 0,
+   "note": "fetch failed"
+  },
+  {
+   "id": "las",
+   "name": "جامعة الدول العربية",
+   "site": "https://www.leagueofarabstates.net",
+   "tier": "regional",
+   "cls": "official",
+   "ok": false,
+   "http": 0,
+   "count": 0,
+   "note": "fetch failed"
+  }
+ ],
+ "items": []
+}

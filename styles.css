@@ -197,3 +197,6 @@ bdi{unicode-bidi:isolate}
 .logo{background:none!important;box-shadow:none!important}
 .logo::after{content:none!important}
 .logo img{width:32px;height:32px;border-radius:9px;display:block}
+
+/* creator credit */
+.credit{text-align:center;font-size:11.5px;color:var(--dim);line-height:1.6;padding:20px 14px 8px}

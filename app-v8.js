@@ -372,9 +372,9 @@ function openReader(id) {
     '<div class="row" style="margin-bottom:10px"><span class="badge">' + esc(s.name) + '</span><span class="badge">' + esc(s.tag) + '</span><span class="small dim">' + ago(it.ts) + ' · ' + clock(it.ts) + '</span></div>' +
     '<h1>' + esc(it.title) + '</h1>' +
     (it.img ? '<img class="lead" src="' + esc(it.img) + '" alt="" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
-    (paras ? '<div class="txt">' + paras + '</div>' : '<div class="reader-note">لم نتمكن من جلب نص هذا المقال من الموقع.' + (it.desc ? '<br><br>' + esc(it.desc) : '') + '</div>') +
+    (paras ? '<div class="txt">' + paras + '</div>' : '<div class="reader-note">هذا ما نشره ' + esc(s.name) + '؛ بقية الخبر على موقعهم.' + (it.desc ? '<br><br>' + esc(it.desc) : '') + '</div>') +
+    ((paras && (it.bodyChars || 0) < 420) ? '<div class="small dim" style="margin:4px 0 0">هذا ما نشره ' + esc(s.name) + '؛ بقية الخبر على موقعهم.</div>' : '') +
     '<a class="btn" href="' + esc(it.link) + '" target="_blank" rel="noopener">اقرأ الأصل في ' + esc(s.name) + ' ↗</a>' +
-    '<div class="small dim" style="margin-top:12px;text-align:center">' + (it.extracted ? 'النص مقتطف من صفحة المقال (حتى ' + num(it.bodyChars || 0, 0) + ' حرف).' : 'النص الكامل متاح على الموقع الأصلي فقط.') + '</div>' +
     '</div>';
   const el = $('#reader'); el.innerHTML = html; el.hidden = false; el.scrollTop = 0;
 }

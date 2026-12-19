@@ -1,0 +1,159 @@
+{
+ "startedAt": "2026-12-19T18:04:44.609Z",
+ "node": "v20.20.2",
+ "region": null,
+ "providers": [
+  {
+   "id": "ovh",
+   "label": "OVHcloud anonymous (kepler)",
+   "url": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions",
+   "attempts": [
+    {
+     "n": 1,
+     "status": 200,
+     "ms": 5704,
+     "retryAfter": null,
+     "ratelimitRemaining": "0",
+     "error": null,
+     "bodyHead": "{\"id\":\"chatcmpl-9348f5f292307320\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"stories\\\": [\\n{\\\"story\\\": \\\"محاكمة متهمين بالانضمام لجماعة إرهابية\\\", \\\"sources\\\": [\\\"1\\\"], \\\"category\\\": \\\"أمن\\\", \\\"what\\\": \\\"محاكمة 50 متهمًا بالانضمام لجماعة إرهابية\\\", \\\"benefit\\\": \\\"تأثير على الأ",
+     "parsed": false
+    },
+    {
+     "n": 2,
+     "status": 429,
+     "ms": 610,
+     "retryAfter": "1058102",
+     "ratelimitRemaining": "0",
+     "error": null,
+     "bodyHead": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"ef7da70de08e4d79533fba22686a9908\"\n}",
+     "parsed": false
+    },
+    {
+     "n": 3,
+     "status": 429,
+     "ms": 752,
+     "retryAfter": "1058081",
+     "ratelimitRemaining": "0",
+     "error": null,
+     "bodyHead": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"5ae8160baea25d36119dfd1d0b51f66d\"\n}",
+     "parsed": false
+    },
+    {
+     "n": 4,
+     "status": 429,
+     "ms": 456,
+     "retryAfter": "1058040",
+     "ratelimitRemaining": "0",
+     "error": null,
+     "bodyHead": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"44820f39189926460970e61c64594725\"\n}",
+     "parsed": false
+    }
+   ],
+   "answered": false,
+   "content": null,
+   "firstAnswerMs": null
+  },
+  {
+   "id": "llm7",
+   "label": "llm7.io anonymous",
+   "url": "https://api.llm7.io/v1/chat/completions",
+   "attempts": [
+    {
+     "n": 1,
+     "status": 400,
+     "ms": 251,
+     "retryAfter": null,
+     "ratelimitRemaining": null,
+     "error": null,
+     "bodyHead": "{\"error\":{\"message\":\"Model 'gpt-4o-mini' is currently unavailable.\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"model_unavailable\"}}",
+     "parsed": false
+    },
+    {
+     "n": 2,
+     "status": 400,
+     "ms": 242,
+     "retryAfter": null,
+     "ratelimitRemaining": null,
+     "error": null,
+     "bodyHead": "{\"error\":{\"message\":\"Model 'gpt-4o-mini' is currently unavailable.\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"model_unavailable\"}}",
+     "parsed": false
+    },
+    {
+     "n": 3,
+     "status": 400,
+     "ms": 231,
+     "retryAfter": null,
+     "ratelimitRemaining": null,
+     "error": null,
+     "bodyHead": "{\"error\":{\"message\":\"Model 'gpt-4o-mini' is currently unavailable.\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"model_unavailable\"}}",
+     "parsed": false
+    },
+    {
+     "n": 4,
+     "status": 400,
+     "ms": 232,
+     "retryAfter": null,
+     "ratelimitRemaining": null,
+     "error": null,
+     "bodyHead": "{\"error\":{\"message\":\"Model 'gpt-4o-mini' is currently unavailable.\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"model_unavailable\"}}",
+     "parsed": false
+    }
+   ],
+   "answered": false,
+   "content": null,
+   "firstAnswerMs": null
+  },
+  {
+   "id": "pollinations",
+   "label": "Pollinations openai-compatible",
+   "url": "https://text.pollinations.ai/openai",
+   "attempts": [
+    {
+     "n": 1,
+     "status": 400,
+     "ms": 459,
+     "retryAfter": null,
+     "ratelimitRemaining": null,
+     "error": null,
+     "bodyHead": "{\"success\":false,\"error\":{\"message\":\"Invalid model or alias: \\\"openai/gpt-6-luna:classic\\\". Must be a valid model name or alias.\",\"code\":\"BAD_REQUEST\",\"timestamp\":\"2026-12-19T17:55:09.008Z\"},\"status\":400}",
+     "parsed": false
+    },
+    {
+     "n": 2,
+     "status": 400,
+     "ms": 441,
+     "retryAfter": null,
+     "ratelimitRemaining": null,
+     "error": null,
+     "bodyHead": "{\"success\":false,\"error\":{\"message\":\"Invalid model or alias: \\\"openai/gpt-6-luna:classic\\\". Must be a valid model name or alias.\",\"code\":\"BAD_REQUEST\",\"timestamp\":\"2026-12-19T17:55:09.008Z\"},\"status\":400}",
+     "parsed": false
+    },
+    {
+     "n": 3,
+     "status": 400,
+     "ms": 265,
+     "retryAfter": null,
+     "ratelimitRemaining": null,
+     "error": null,
+     "bodyHead": "{\"success\":false,\"error\":{\"message\":\"Invalid model or alias: \\\"openai/gpt-6-luna:classic\\\". Must be a valid model name or alias.\",\"code\":\"BAD_REQUEST\",\"timestamp\":\"2026-12-19T17:55:09.008Z\"},\"status\":400}",
+     "parsed": false
+    },
+    {
+     "n": 4,
+     "status": 400,
+     "ms": 274,
+     "retryAfter": null,
+     "ratelimitRemaining": null,
+     "error": null,
+     "bodyHead": "{\"success\":false,\"error\":{\"message\":\"Invalid model or alias: \\\"openai/gpt-6-luna:classic\\\". Must be a valid model name or alias.\",\"code\":\"BAD_REQUEST\",\"timestamp\":\"2026-12-19T17:55:09.008Z\"},\"status\":400}",
+     "parsed": false
+    }
+   ],
+   "answered": false,
+   "content": null,
+   "firstAnswerMs": null
+  }
+ ],
+ "winner": null,
+ "rateTest": null
+}

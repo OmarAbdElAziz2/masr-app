@@ -134,12 +134,13 @@ function extractArticle(html) {
 }
 
 /* ---------- تحليل آلي: مزودون مجانيون بلا حساب، بمحاولات متدرجة ---------- */
-const AI_PROVIDERS = [
-  { id: 'pollinations', label: 'Pollinations anonymous', url: 'https://text.pollinations.ai/openai', model: 'openai-fast' },
-  { id: 'ovh', label: 'OVHcloud anonymous', url: 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions', model: 'Meta-Llama-3_3-70B-Instruct' }
-];
+const GROQ_KEY = process.env.GROQ_API_KEY || '';
+const AI_PROVIDERS = [];
+if (GROQ_KEY) AI_PROVIDERS.push({ id: 'groq', label: 'Groq', url: 'https://api.groq.com/openai/v1/chat/completions', model: 'openai/gpt-oss-120b', auth: GROQ_KEY, json: true });
+AI_PROVIDERS.push({ id: 'pollinations', label: 'Pollinations anonymous', url: 'https://text.pollinations.ai/openai', model: 'openai-fast' });
+AI_PROVIDERS.push({ id: 'ovh', label: 'OVHcloud anonymous', url: 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions', model: 'Meta-Llama-3_3-70B-Instruct' });
 const AI_BATCH = 18;
-const AI_CALLS = 4;
+const AI_CALLS = 2;
 const AI_GAP = 55000;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -160,11 +161,11 @@ async function aiCall(messages) {
       const timer = setTimeout(() => c.abort(), 90000);
       let status = 0, text = '';
       try {
-        const res = await fetch(p.url, {
-          method: 'POST', signal: c.signal,
-          headers: { 'content-type': 'application/json', accept: 'application/json' },
-          body: JSON.stringify({ model: p.model, messages, temperature: 0.2, max_tokens: 2500 })
-        });
+        const hdrs = { 'content-type': 'application/json', accept: 'application/json' };
+        if (p.auth) hdrs.authorization = 'Bearer ' + p.auth;
+        const payload = { model: p.model, messages, temperature: 0.2, max_tokens: 2500 };
+        if (p.json) payload.response_format = { type: 'json_object' };
+        const res = await fetch(p.url, { method: 'POST', signal: c.signal, headers: hdrs, body: JSON.stringify(payload) });
         status = res.status; text = await res.text();
       } catch (e) { text = String((e && e.message) || e); }
       finally { clearTimeout(timer); }

@@ -140,7 +140,7 @@ if (GROQ_KEY) AI_PROVIDERS.push({ id: 'groq', label: 'Groq', url: 'https://api.g
 AI_PROVIDERS.push({ id: 'pollinations', label: 'Pollinations anonymous', url: 'https://text.pollinations.ai/openai', model: 'openai-fast' });
 AI_PROVIDERS.push({ id: 'ovh', label: 'OVHcloud anonymous', url: 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions', model: 'Meta-Llama-3_3-70B-Instruct' });
 const AI_BATCH = 18;
-const AI_CALLS = 3;
+const AI_CALLS = 4;
 const AI_GAP = 55000;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -241,14 +241,16 @@ await Promise.all(Array.from({ length: CONC }, worker));
 /* تحليل آلي: دفعات صغيرة، نداء واحد كل ~55 ثانية، وأقصى 4 نداءات في الدورة */
 const AI_SKIP = new Set(['رياضة', 'فن', 'منوعات']);
 const LIFESTYLE = /حيلة|طريقة|وصفة|أبراج|بالصور|فيديو|نصائح|تفسير|علامات|مشاهير|فنانة|زواج|طلاق|ديكور|مطبخ|رجيم|تخسيس/;
-const aiItems = items
+const aiPool = items
   .filter(it => !AI_SKIP.has(it.cat) && !LIFESTYLE.test(it.title))
-  .slice(0, AI_BATCH * AI_CALLS);
+  .sort((a, b) => (b.ts || 0) - (a.ts || 0));
+const aiItems = aiPool.slice(0, AI_BATCH * AI_CALLS);
+const notSent = aiPool.slice(AI_BATCH * AI_CALLS);
 
 let prev = null;
 try { prev = JSON.parse(await readFile('data/official.json', 'utf8')); } catch (e) {}
 
-let stories = [], attempts = [], used = null, batches = 0;
+let stories = [], attempts = [], used = null, batches = 0, failedBatches = 0;
 if (aiItems.length >= 6) {
   for (let b = 0; b * AI_BATCH < aiItems.length; b++) {
     if (b > 0) await sleep(AI_GAP);
@@ -256,7 +258,7 @@ if (aiItems.length >= 6) {
     batches++;
     const res = await aiCall([{ role: 'system', content: AI_SYS }, { role: 'user', content: aiUser(batch) }]);
     attempts.push(...res.attempts);
-    if (!res.parsed) continue;
+    if (!res.parsed) { failedBatches++; continue; }
     used = { provider: res.provider, model: res.model, latencyMs: res.latencyMs };
     for (const st of (Array.isArray(res.parsed.stories) ? res.parsed.stories : [])) {
       const text = String((st && st.story) || '').trim();
@@ -280,11 +282,17 @@ if (aiItems.length >= 6) {
 const seenT = new Set();
 stories = stories.filter(st => { const k = st.story.replace(/\s+/g, ' ').slice(0, 60); if (seenT.has(k)) return false; seenT.add(k); return true; });
 
+const covered = new Set(stories.flatMap(st => st.itemIds));
+const skipped = [];
+for (const it of aiItems) if (!covered.has(it.id)) skipped.push({ id: it.id, title: it.title.slice(0, 90), src: it.src, reason: 'لم تُجمع في قصة' });
+for (const it of notSent) skipped.push({ id: it.id, title: it.title.slice(0, 90), src: it.src, reason: 'خارج حدود الدورة' });
+const coverage = { pool: aiPool.length, sent: aiItems.length, covered: covered.size, skipped: skipped.length, batches, failedBatches };
+
 let analysis;
 if (stories.length) {
-  analysis = { status: 'ok', provider: used.provider, model: used.model, latencyMs: used.latencyMs, at: new Date().toISOString(), stories: stories.slice(0, 30), attempts, batches };
+  analysis = { status: 'ok', provider: used.provider, model: used.model, latencyMs: used.latencyMs, at: new Date().toISOString(), stories: stories.slice(0, 40), attempts, batches, failedBatches, coverage, skipped: skipped.slice(0, 120) };
 } else if (prev && prev.analysis && (prev.analysis.stories || []).length) {
-  analysis = Object.assign({}, prev.analysis, { status: 'carried', carriedFrom: prev.generatedAt, attempts, batches, note: 'تعذر نداء الموديل في هذه الدورة، تُعرض قصص الدورة السابقة' });
+  analysis = Object.assign({}, prev.analysis, { status: 'carried', carriedFrom: prev.generatedAt, attempts, batches, failedBatches, coverage, note: 'تعذر نداء الموديل في هذه الدورة، تُعرض قصص الدورة السابقة' });
 } else {
   analysis = { status: 'unavailable', at: new Date().toISOString(), stories: [], attempts, batches, reason: 'لم يعد أي مزود JSON صالحاً' };
 }
@@ -297,7 +305,7 @@ const brief = analysis.stories.slice()
 
 const payload = {
   generatedAt: new Date().toISOString(),
-  counts: { items: items.length, sourcesOk: sources.filter(s => s.ok).length, extracted: items.filter(i => i.extracted).length },
+  counts: { items: items.length, sourcesOk: sources.filter(s => s.ok).length, extracted: items.filter(i => i.extracted).length, stories: (analysis.stories || []).length, analysed: (analysis.coverage || {}).covered || 0, skipped: (analysis.coverage || {}).skipped || 0 },
   sources,
   items,
   analysis,

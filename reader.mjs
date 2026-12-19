@@ -319,7 +319,7 @@ const storyToks = st => toks(st.story + ' ' + (st.itemIds || []).map(id => (item
 stories.sort((a, b) => (b.sources.length - a.sources.length) || (b.latest - a.latest));
 const mergedStories = [];
 for (const st of stories) {
-  if (st.sources.length === 1 && mergedStories.length) {
+  if (mergedStories.length) {
     const tk = storyToks(st);
     let best = null, bestScore = 0;
     for (const m of mergedStories) {

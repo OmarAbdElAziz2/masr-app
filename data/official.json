@@ -1,23 +1,53 @@
 {
- "generatedAt": "2026-12-19T13:33:20.857Z",
+ "generatedAt": "2026-12-19T15:40:08.658Z",
  "sources": [
+  {
+   "id": "masryalyoum",
+   "name": "المصري اليوم",
+   "tier": "egy",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "ok": true,
+   "http": 200,
+   "count": 10
+  },
+  {
+   "id": "youm7",
+   "name": "اليوم السابع",
+   "tier": "egy",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "ok": true,
+   "http": 200,
+   "count": 10
+  },
+  {
+   "id": "madamasr",
+   "name": "مدى مصر",
+   "tier": "egy",
+   "cls": "indep",
+   "tag": "مصرية مستقلة",
+   "ok": true,
+   "http": 200,
+   "count": 10
+  },
+  {
+   "id": "shorouk",
+   "name": "الشروق",
+   "tier": "egy",
+   "cls": "indep",
+   "tag": "مصرية مستقلة",
+   "ok": false,
+   "http": 200,
+   "count": 0,
+   "note": "not a feed"
+  },
   {
    "id": "ahram",
    "name": "الأهرام",
-   "site": "https://www.ahram.org.eg",
    "tier": "egy",
    "cls": "semi",
-   "ok": false,
-   "http": 403,
-   "count": 0,
-   "note": "http 403"
-  },
-  {
-   "id": "ahramen",
-   "name": "Ahram Online",
-   "site": "https://english.ahram.org.eg",
-   "tier": "egy",
-   "cls": "semi",
+   "tag": "شبه رسمية",
    "ok": false,
    "http": 403,
    "count": 0,
@@ -26,9 +56,9 @@
   {
    "id": "sis",
    "name": "هيئة الاستعلامات",
-   "site": "https://www.sis.gov.eg",
    "tier": "egy",
    "cls": "state",
+   "tag": "حكومية",
    "ok": false,
    "http": 0,
    "count": 0,
@@ -37,25 +67,766 @@
   {
    "id": "mfa",
    "name": "وزارة الخارجية",
-   "site": "https://www.mfa.gov.eg",
    "tier": "egy",
    "cls": "state",
+   "tag": "حكومية",
    "ok": false,
    "http": 0,
    "count": 0,
    "note": "fetch failed"
   },
   {
+   "id": "cnnar",
+   "name": "CNN بالعربية",
+   "tier": "arab",
+   "cls": "foreign",
+   "tag": "أجنبية",
+   "ok": true,
+   "http": 200,
+   "count": 10
+  },
+  {
+   "id": "skyar",
+   "name": "سكاي نيوز عربية",
+   "tier": "arab",
+   "cls": "arab",
+   "tag": "عربية",
+   "ok": true,
+   "http": 200,
+   "count": 10
+  },
+  {
+   "id": "aawsat",
+   "name": "الشرق الأوسط",
+   "tier": "arab",
+   "cls": "arab",
+   "tag": "عربية",
+   "ok": true,
+   "http": 200,
+   "count": 10
+  },
+  {
+   "id": "dw",
+   "name": "DW عربية",
+   "tier": "arab",
+   "cls": "foreign",
+   "tag": "أجنبية",
+   "ok": true,
+   "http": 200,
+   "count": 10
+  },
+  {
+   "id": "bbcar",
+   "name": "بي بي سي عربية",
+   "tier": "arab",
+   "cls": "foreign",
+   "tag": "أجنبية",
+   "ok": true,
+   "http": 200,
+   "count": 10
+  },
+  {
+   "id": "aljazeera",
+   "name": "الجزيرة",
+   "tier": "arab",
+   "cls": "arab",
+   "tag": "عربية",
+   "ok": true,
+   "http": 200,
+   "count": 10
+  },
+  {
+   "id": "france24",
+   "name": "فرانس 24 عربية",
+   "tier": "arab",
+   "cls": "foreign",
+   "tag": "أجنبية",
+   "ok": true,
+   "http": 200,
+   "count": 10
+  },
+  {
+   "id": "anadolu",
+   "name": "وكالة أناضول",
+   "tier": "arab",
+   "cls": "foreign",
+   "tag": "أجنبية",
+   "ok": true,
+   "http": 200,
+   "count": 10
+  },
+  {
    "id": "las",
    "name": "جامعة الدول العربية",
-   "site": "https://www.leagueofarabstates.net",
-   "tier": "regional",
+   "tier": "arab",
    "cls": "official",
+   "tag": "إقليمي",
    "ok": false,
    "http": 0,
    "count": 0,
    "note": "fetch failed"
   }
  ],
- "items": []
+ "items": [
+  {
+   "src": "masryalyoum",
+   "title": "مفاتيح الكهرباء البيضاء اصفرّت مع الوقت؟.. أسباب تغير لون البلاستيك وحيلة لتنظيفها دون تلف",
+   "link": "https://www.almasryalyoum.com/news/details/4442064",
+   "pub": "Sat, 19 Dec 2026 03:14:48 +0200"
+  },
+  {
+   "src": "masryalyoum",
+   "title": "من «السايس» إلى المطاعم.. عمرو أديب ينتقد انتشار طلب الإكراميات (فيديو)",
+   "link": "https://www.almasryalyoum.com/news/details/4442063",
+   "pub": "Sat, 19 Dec 2026 03:12:27 +0200"
+  },
+  {
+   "src": "masryalyoum",
+   "title": "جيهان الشماشرجي عن انتقادات زواجها: «مش فاهمة العيب في إن واحدة عندها 40 سنة تتجوز»",
+   "link": "https://www.almasryalyoum.com/news/details/4442062",
+   "pub": "Sat, 19 Dec 2026 03:01:00 +0200"
+  },
+  {
+   "src": "masryalyoum",
+   "title": "محاكمة 50 متهمًا بالانضمام لجماعة إرهابية بالتجمع الخامس اليوم",
+   "link": "https://www.almasryalyoum.com/news/details/4442061",
+   "pub": "Sat, 19 Dec 2026 02:58:40 +0200"
+  },
+  {
+   "src": "masryalyoum",
+   "title": "أكثر 5 أبراج تتقن الكذب والمراوغة.. الجوزاء في الصدارة",
+   "link": "https://www.almasryalyoum.com/news/details/4442060",
+   "pub": "Sat, 19 Dec 2026 02:57:00 +0200"
+  },
+  {
+   "src": "masryalyoum",
+   "title": "سعر الفراخ البيضاء والساسو وطبق البيض اليوم السبت 19 ديسمبر 2026",
+   "link": "https://www.almasryalyoum.com/news/details/4442059",
+   "pub": "Sat, 19 Dec 2026 02:56:02 +0200"
+  },
+  {
+   "src": "masryalyoum",
+   "title": "موقف الأهلي من ضم إبراهيم عادل في يناير",
+   "link": "https://www.almasryalyoum.com/news/details/4442058",
+   "pub": "Sat, 19 Dec 2026 02:55:11 +0200"
+  },
+  {
+   "src": "masryalyoum",
+   "title": "«كنت بصرخ والسقا نزل من العربية فجأة».. جيهان الشماشرجي تكشف كواليس «أحمد وأحمد» (فيديو)",
+   "link": "https://www.almasryalyoum.com/news/details/4442057",
+   "pub": "Sat, 19 Dec 2026 02:54:27 +0200"
+  },
+  {
+   "src": "masryalyoum",
+   "title": "ارتفاع الحرارة 5 درجات.. الأرصاد تكشف مفاجأة بشأن الطقس خلال الأيام المقبلة",
+   "link": "https://www.almasryalyoum.com/news/details/4442056",
+   "pub": "Sat, 19 Dec 2026 02:54:25 +0200"
+  },
+  {
+   "src": "masryalyoum",
+   "title": "عودة فتح بازارات الغردقة والتراجع عن زيادة الإيجار",
+   "link": "https://www.almasryalyoum.com/news/details/4442055",
+   "pub": "Sat, 19 Dec 2026 02:51:52 +0200"
+  },
+  {
+   "src": "youm7",
+   "title": "الصحة: انخفاض نشاط الإنفلونزا مقارنة بالعام الماضي.. وإيجابية العينات 15%",
+   "link": "<![CDATA[https://www.youm7.com/story/2026/12/19/الصحة-انخفاض-نشاط-الإنفلونزا-مقارنة-بالعام-الماضي-وإيجابية-العينات-15/7661134]]>",
+   "pub": "السبت، 19 ديسمبر 2026 05:37 م"
+  },
+  {
+   "src": "youm7",
+   "title": "الفريق أشرف سالم زاهر يشهد تنفيذ مشروع مراكز القيادة الاستراتيجى التعبوى للمنطقة الغربية والأسلحة التخصصية بالقوات المسلحة",
+   "link": "<![CDATA[https://www.youm7.com/story/2026/12/19/الفريق-أشرف-سالم-زاهر-يشهد-تنفيذ-مشروع-مراكز-القيادة-الاستراتيجى/7661109]]>",
+   "pub": "السبت، 19 ديسمبر 2026 05:28 م"
+  },
+  {
+   "src": "youm7",
+   "title": "رئيس الوزراء: كل دولة لديها نقاط قوة ومصر تتميز بقطاع التطوير العقارى",
+   "link": "<![CDATA[https://www.youm7.com/story/2026/12/19/رئيس-الوزراء-كل-دولة-لديها-نقاط-قوة-ومصر-تتميز-بقطاع/7661076]]>",
+   "pub": "السبت، 19 ديسمبر 2026 04:29 م"
+  },
+  {
+   "src": "youm7",
+   "title": "مدبولى: الدولة تنشئ 120 ألف وحدة سكنية للشباب ومتوسطى الدخل بحدائق العاصمة",
+   "link": "<![CDATA[https://www.youm7.com/story/2026/12/19/مدبولى-الدولة-تنشئ-120-ألف-وحدة-سكنية-للشباب-ومتوسطى-الدخل/7661062]]>",
+   "pub": "السبت، 19 ديسمبر 2026 04:26 م"
+  },
+  {
+   "src": "youm7",
+   "title": "مدبولى: لدينا 115 مشروع شراكة مع القطاع الخاص بعوائد أكثر من تريليون جنيه مصرى",
+   "link": "<![CDATA[https://www.youm7.com/story/2026/12/19/مدبولى-لدينا-115-مشروع-شراكة-مع-القطاع-الخاص-بعوائد-أكثر/7661053]]>",
+   "pub": "السبت، 19 ديسمبر 2026 04:20 م"
+  },
+  {
+   "src": "youm7",
+   "title": "مدبولى: مجمع المعامل المركزية ببدر أحد المشروعات القومية الصحية الاستراتيجية",
+   "link": "<![CDATA[https://www.youm7.com/story/2026/12/19/مدبولى-مجمع-المعامل-المركزية-ببدر-أحد-المشروعات-القومية-الصحية-الاستراتيجية/7661044]]>",
+   "pub": "السبت، 19 ديسمبر 2026 04:16 م"
+  },
+  {
+   "src": "youm7",
+   "title": "هشام طلعت مصطفى: مدينة نور مجهزة لاستقبال أي تحديثات أو عناصر للاستدامة",
+   "link": "<![CDATA[https://www.youm7.com/story/2026/12/19/هشام-طلعت-مصطفى-مدينة-نور-مجهزة-لاستقبال-أي-تحديثات-أو/7661015]]>",
+   "pub": "السبت، 19 ديسمبر 2026 04:16 م"
+  },
+  {
+   "src": "youm7",
+   "title": "مؤتمر صحفى لرئيس الوزراء بعد جولته فى مدينة بدر وافتتاح مدينة نور",
+   "link": "<![CDATA[https://www.youm7.com/story/2026/12/19/مؤتمر-صحفى-لرئيس-الوزراء-بعد-جولته-فى-مدينة-بدر-وافتتاح/7660990]]>",
+   "pub": "السبت، 19 ديسمبر 2026 03:32 م"
+  },
+  {
+   "src": "youm7",
+   "title": "مصر تدين استهداف محطة توزيع الأحمال الكهربائية بمنطقة جازان بالسعودية",
+   "link": "<![CDATA[https://www.youm7.com/story/2026/12/19/مصر-تدين-استهداف-محطة-توزيع-الأحمال-الكهربائية-بمنطقة-جازان-بالسعودية/7660966]]>",
+   "pub": "السبت، 19 ديسمبر 2026 03:13 م"
+  },
+  {
+   "src": "youm7",
+   "title": "فخامة الرئيس السيسى يوجه بالتوسع في تركيب موفرات المياه بجميع منشآت الحكومة",
+   "link": "<![CDATA[https://www.youm7.com/story/2026/12/19/فخامة-الرئيس-السيسى-يوجه-بالتوسع-في-تركيب-موفرات-المياه-بجميع/7660958]]>",
+   "pub": "السبت، 19 ديسمبر 2026 03:02 م"
+  },
+  {
+   "src": "madamasr",
+   "title": "التعديل الوزاري يفتح باب المحاسبة على استحقاقات «جوبا».. مسيّرات «الدعم السريع» تضرب القضارف بعد أسابيع من الحشد في الجانب الإثيوبي.. الجيش يسترد موقعًا في قيسان وتعزيزات للطرفين في النيل الأزرق.. «الدعم السريع» تصطدم بدفاعات جبل مرة",
+   "link": "https://www.madamasr.com/2026/12/19/news/u/%d8%a7%d9%84%d8%aa%d8%b9%d8%af%d9%8a%d9%84-%d8%a7%d9%84%d9%88%d8%b2%d8%a7%d8%b1%d9%8a-%d9%8a%d9%81%d8%aa%d8%ad-%d8%a8%d8%a7%d8%a8-%d8%a7%d9%84%d9%85%d8%ad%d8%a7%d8%b3%d8%a8%d8%a9-%d8%b9%d9%84%d9%89/",
+   "pub": "Sat, 19 Dec 2026 13:19:27 +0000"
+  },
+  {
+   "src": "madamasr",
+   "title": "اخرج م البيبان",
+   "link": "https://www.madamasr.com/2026/12/18/feature/%d8%ab%d9%82%d8%a7%d9%81%d8%a9/%d8%a7%d8%ae%d8%b1%d8%ac-%d9%85-%d8%a7%d9%84%d8%a8%d9%8a%d8%a8%d8%a7%d9%86/",
+   "pub": "Fri, 18 Dec 2026 12:02:04 +0000"
+  },
+  {
+   "src": "madamasr",
+   "title": "كل الحاجات بتفكرني",
+   "link": "https://www.madamasr.com/2026/12/18/feature/%d8%ab%d9%82%d8%a7%d9%81%d8%a9/%d9%83%d9%84-%d8%a7%d9%84%d8%ad%d8%a7%d8%ac%d8%a7%d8%aa-%d8%a8%d8%aa%d9%81%d9%83%d8%b1%d9%86%d9%8a/",
+   "pub": "Fri, 18 Dec 2026 11:40:57 +0000"
+  },
+  {
+   "src": "madamasr",
+   "title": "بسبب البيئة.. موافقة أوروبية على استيراد مصر خردة الحديد فقط",
+   "link": "https://www.madamasr.com/2026/12/17/news/u/%d8%a8%d8%b3%d8%a8%d8%a8-%d8%a7%d9%84%d8%a8%d9%8a%d8%a6%d8%a9-%d9%85%d9%88%d8%a7%d9%81%d9%82%d8%a9-%d8%a3%d9%88%d8%b1%d9%88%d8%a8%d9%8a%d8%a9-%d8%b9%d9%84%d9%89-%d8%a7%d8%b3%d8%aa%d9%8a%d8%b1%d8%a7/",
+   "pub": "Thu, 17 Dec 2026 15:45:51 +0000"
+  },
+  {
+   "src": "madamasr",
+   "title": "لخفض فاتورة الطاقة.. الحكومة تتفاوض مع المصانع على تعديل تجريبي في منظومة دعم الأسمدة",
+   "link": "https://www.madamasr.com/2026/12/17/feature/%d8%a7%d9%82%d8%aa%d8%b5%d8%a7%d8%af/%d9%84%d8%ae%d9%81%d8%b6-%d9%81%d8%a7%d8%aa%d9%88%d8%b1%d8%a9-%d8%a7%d9%84%d8%b7%d8%a7%d9%82%d8%a9-%d8%a7%d9%84%d8%ad%d9%83%d9%88%d9%85%d8%a9-%d8%aa%d8%aa%d9%81%d8%a7%d9%88%d8%b6-%d9%85%d8%b9-%d8%a7/",
+   "pub": "Thu, 17 Dec 2026 12:08:08 +0000"
+  },
+  {
+   "src": "madamasr",
+   "title": "مُنتهى الأدب #29",
+   "link": "https://www.madamasr.com/2026/12/17/feature/%d8%ab%d9%82%d8%a7%d9%81%d8%a9/%d9%85%d9%8f%d9%86%d8%aa%d9%87%d9%89-%d8%a7%d9%84%d8%a3%d8%af%d8%a8-29/",
+   "pub": "Thu, 17 Dec 2026 08:11:46 +0000"
+  },
+  {
+   "src": "madamasr",
+   "title": "ضحايا جدد على الطريق..",
+   "link": "https://www.madamasr.com/2026/12/16/news/u/%d8%b6%d8%ad%d8%a7%d9%8a%d8%a7-%d8%ac%d8%af%d8%af-%d8%b9%d9%84%d9%89-%d8%a7%d9%84%d8%b7%d8%b1%d9%8a%d9%82/",
+   "pub": "Wed, 16 Dec 2026 15:48:02 +0000"
+  },
+  {
+   "src": "madamasr",
+   "title": "غلبني حب غالب",
+   "link": "https://www.madamasr.com/2026/12/16/feature/%d8%ab%d9%82%d8%a7%d9%81%d8%a9/%d8%ba%d9%84%d8%a8%d9%86%d9%8a-%d8%ad%d8%a8-%d8%ba%d8%a7%d9%84%d8%a8/",
+   "pub": "Wed, 16 Dec 2026 10:02:01 +0000"
+  },
+  {
+   "src": "madamasr",
+   "title": "البحث عن «الدعم» في قمة العشرين.. و«الأزهر» يحتاج مدرسين",
+   "link": "https://www.madamasr.com/2026/12/15/news/u/%d8%a7%d9%84%d8%a8%d8%ad%d8%ab-%d8%b9%d9%86-%d8%a7%d9%84%d8%af%d8%b9%d9%85-%d9%81%d9%8a-%d9%82%d9%85%d8%a9-%d8%a7%d9%84%d8%b9%d8%b4%d8%b1%d9%8a%d9%86-%d9%88%d8%a7%d9%84%d8%a3%d8%b2/",
+   "pub": "Tue, 15 Dec 2026 15:01:29 +0000"
+  },
+  {
+   "src": "madamasr",
+   "title": "ما الذي تخبرنا به صفقة «جبل الزيت» عن ورطة الاستدانة الحكومية؟",
+   "link": "https://www.madamasr.com/2026/12/15/feature/%d8%a7%d9%82%d8%aa%d8%b5%d8%a7%d8%af/%d9%85%d8%a7-%d8%a7%d9%84%d8%b0%d9%8a-%d8%aa%d8%ae%d8%a8%d8%b1%d9%86%d8%a7-%d8%a8%d9%87-%d8%b5%d9%81%d9%82%d8%a9-%d8%ac%d8%a8%d9%84-%d8%a7%d9%84%d8%b2%d9%8a%d8%aa-%d8%b9%d9%86-%d9%88%d8%b1/",
+   "pub": "Tue, 15 Dec 2026 14:48:57 +0000"
+  },
+  {
+   "src": "cnnar",
+   "title": "حشود وشعارات صفراء.. تداول لقطات من استقبال رونالدو ورفاقه في الكويت",
+   "link": "https://arabic.cnn.com/sport/article/2026/12/19/ronaldo-al-nassr-players-kuwait-fans",
+   "pub": "Sat, 19 Dec 2026 13:59:18 +0000"
+  },
+  {
+   "src": "cnnar",
+   "title": "الحوثيون يعلّقون بعد استهداف محطة الكهرباء في جازان السعودية",
+   "link": "https://arabic.cnn.com/middle-east/article/2026/12/19/houthis-comment-targeting-power-station-jazan-saudi-arabia",
+   "pub": "Sat, 19 Dec 2026 13:55:37 +0000"
+  },
+  {
+   "src": "cnnar",
+   "title": "لقطات تُظهر لويجي مانجيوني في موقع الجريمة قبل أيام من مقتل رئيس شركة بنيويورك",
+   "link": "https://arabic.cnn.com/world/video/2026/12/19/v207350-mangione-moments-before-and-after-ceos-killing-cctv-vrtc",
+   "pub": "Sat, 19 Dec 2026 13:37:13 +0000"
+  },
+  {
+   "src": "cnnar",
+   "title": "\"الباب مغلق\".. مورينيو يكشف موقف ريال مدريد من رغبة إندريك بالرحيل",
+   "link": "https://arabic.cnn.com/sport/article/2026/12/19/endrick-jose-mourinho-real-madrid",
+   "pub": "Sat, 19 Dec 2026 12:39:29 +0000"
+  },
+  {
+   "src": "cnnar",
+   "title": "من ورشة سانتا إلى قطار الرنة.. تجربة عيد الميلاد في ويسكونسن",
+   "link": "https://arabic.cnn.com/travel/video/2026/12/19/v207316-meet-santas-reindeer",
+   "pub": "Sat, 19 Dec 2026 12:31:41 +0000"
+  },
+  {
+   "src": "cnnar",
+   "title": "لأول مرة.. جهاز لتنظيم ضربات القلب ينقذ حياة شمبانزي في فلوريدا",
+   "link": "https://arabic.cnn.com/science-and-health/article/2026/12/19/first-chimp-pacemaker-roger",
+   "pub": "Sat, 19 Dec 2026 12:28:34 +0000"
+  },
+  {
+   "src": "cnnar",
+   "title": "عَبَرَ الحدود قبل الانفجار.. كييف تكشف تفاصيل عن المشتبه به في اغتيال جنرال أوكراني",
+   "link": "https://arabic.cnn.com/world/article/2026/12/19/ukraine-suspect-kyiv-car-bombing-absentia-killed-military-commander",
+   "pub": "Sat, 19 Dec 2026 12:26:20 +0000"
+  },
+  {
+   "src": "cnnar",
+   "title": "انقسام داخل البيت الأبيض بسبب فيتو ترامب بشأن ملفات إبستين.. هل كان مستعدًا للتداعيات السياسية؟",
+   "link": "https://arabic.cnn.com/middle-east/article/2026/12/19/epstein-veto-splits-white-house-officials-worry-trump-prepared-political-fallout",
+   "pub": "Sat, 19 Dec 2026 11:32:13 +0000"
+  },
+  {
+   "src": "cnnar",
+   "title": "بعد 21 عامًا.. مذيع CNN يفاجئ مايك جونسون بمقابلة قديمة ورد فعل طريف",
+   "link": "https://arabic.cnn.com/world/video/2026/12/19/v207345-mike-johnson-exit-interview-jake-tapper-digvid",
+   "pub": "Sat, 19 Dec 2026 11:30:47 +0000"
+  },
+  {
+   "src": "cnnar",
+   "title": "منظمة الصحة العالمية: تدخين القنب قد يزيد خطر الإصابة بأورام الخصية",
+   "link": "https://arabic.cnn.com/science-and-health/video/2026/12/19/v207319-smoking-cannabis-cancer",
+   "pub": "Sat, 19 Dec 2026 11:30:42 +0000"
+  },
+  {
+   "src": "skyar",
+   "title": "اختفاء 8 فتية تونسيين في لندن.. والشرطة تستنفر",
+   "link": "https://www.skynewsarabia.com/varieties/1912365-%D8%A7%D8%AE%D8%AA%D9%81%D8%A7%D8%A1-8-%D9%81%D8%AA%D9%8A%D8%A9-%D8%AA%D9%88%D9%86%D8%B3%D9%8A%D9%8A%D9%86-%D9%84%D9%86%D8%AF%D9%86-%D9%88%D8%A7%D9%84%D8%B4%D8%B1%D8%B7%D8%A9-%D8%AA%D8%B3%D8%AA%D9%86%D9%81%D8%B1",
+   "pub": "Sat, 19 Dec 2026 15:33:26 GMT"
+  },
+  {
+   "src": "skyar",
+   "title": "بينهم سودانيون.. رحلة من ليبيا تنتهي بمأساة قبالة إيطاليا",
+   "link": "https://www.skynewsarabia.com/world/1912366-%D8%A8%D9%8A%D9%86%D9%87%D9%85-%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A%D9%88%D9%86-%D8%B1%D8%AD%D9%84%D8%A9-%D9%84%D9%8A%D8%A8%D9%8A%D8%A7-%D8%AA%D9%86%D8%AA%D9%87%D9%8A-%D8%A8%D9%85%D8%A3%D8%B3%D8%A7%D8%A9-%D9%82%D8%A8%D8%A7%D9%84%D8%A9-%D8%A5%D9%8A%D8%B7%D8%A7%D9%84%D9%8A%D8%A7",
+   "pub": "Sat, 19 Dec 2026 15:20:37 GMT"
+  },
+  {
+   "src": "skyar",
+   "title": "غارة إسرائيلية دامية تعيد التوتر إلى جنوب لبنان",
+   "link": "https://www.skynewsarabia.com/middle-east/1912361-%D8%BA%D8%A7%D8%B1%D8%A9-%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84%D9%8A%D8%A9-%D8%AF%D8%A7%D9%85%D9%8A%D8%A9-%D8%AA%D8%B9%D9%8A%D8%AF-%D8%A7%D9%84%D8%AA%D9%88%D8%AA%D8%B1-%D8%AC%D9%86%D9%88%D8%A8-%D9%84%D8%A8%D9%86%D8%A7%D9%86",
+   "pub": "Sat, 19 Dec 2026 15:04:39 GMT"
+  },
+  {
+   "src": "skyar",
+   "title": "بالونات تحمل آلاف علب السجائر تصطدم بطائرة",
+   "link": "https://www.skynewsarabia.com/varieties/1912359-%D8%A8%D8%A7%D9%84%D9%88%D9%86%D8%A7%D8%AA-%D8%AA%D8%AD%D9%85%D9%84-%D8%A2%D9%84%D8%A7%D9%81-%D8%B9%D9%84%D8%A8-%D8%A7%D9%84%D8%B3%D8%AC%D8%A7%D8%A6%D8%B1-%D8%AA%D8%B5%D8%B7%D8%AF%D9%85-%D8%A8%D8%B7%D8%A7%D8%A6%D8%B1%D8%A9",
+   "pub": "Sat, 19 Dec 2026 14:48:23 GMT"
+  },
+  {
+   "src": "skyar",
+   "title": "بعد وفاة طالبة.. ما اضطراب \"فرط الحركة\" الذي أثار جدلا بمصر؟",
+   "link": "https://www.skynewsarabia.com/technology/1912356-%D9%88%D9%81%D8%A7%D8%A9-%D8%B7%D8%A7%D9%84%D8%A8%D8%A9-%D8%A7%D8%B6%D8%B7%D8%B1%D8%A7%D8%A8-%D9%81%D8%B1%D8%B7-%D8%A7%D9%84%D8%AD%D8%B1%D9%83%D8%A9-%D8%A3%D8%AB%D8%A7%D8%B1-%D8%AC%D8%AF%D9%84%D8%A7-%D8%A8%D9%85%D8%B5%D8%B1",
+   "pub": "Sat, 19 Dec 2026 14:41:13 GMT"
+  },
+  {
+   "src": "skyar",
+   "title": "خشب يتوهج في الظلام.. ابتكار علمي يفتح آفاقا جديدة",
+   "link": "https://www.skynewsarabia.com/technology/1912354-%D8%AE%D8%B4%D8%A8-%D9%8A%D8%AA%D9%88%D9%87%D8%AC-%D8%A7%D9%84%D8%B8%D9%84%D8%A7%D9%85-%D8%A7%D8%A8%D8%AA%D9%83%D8%A7%D8%B1-%D8%B9%D9%84%D9%85%D9%8A-%D9%8A%D9%81%D8%AA%D8%AD-%D8%A2%D9%81%D8%A7%D9%82%D8%A7-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9",
+   "pub": "Sat, 19 Dec 2026 14:34:19 GMT"
+  },
+  {
+   "src": "skyar",
+   "title": "أميركا تدرس تسليم الذكاء الاصطناعي مهام المراقبة الجوية",
+   "link": "https://www.skynewsarabia.com/technology/1912352-%D8%A3%D9%85%D9%8A%D8%B1%D9%83%D8%A7-%D8%AA%D8%AF%D8%B1%D8%B3-%D8%AA%D8%B3%D9%84%D9%8A%D9%85-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%85%D9%87%D8%A7%D9%85-%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D9%82%D8%A8%D8%A9-%D8%A7%D9%84%D8%AC%D9%88%D9%8A%D8%A9",
+   "pub": "Sat, 19 Dec 2026 13:30:45 GMT"
+  },
+  {
+   "src": "skyar",
+   "title": "الإمارات تدين بشدة استهداف الحوثيين محطة كهرباء بجازان",
+   "link": "https://www.skynewsarabia.com/middle-east/1912350-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AA%D8%AF%D9%8A%D9%86-%D8%A8%D8%B4%D8%AF%D8%A9-%D8%A7%D8%B3%D8%AA%D9%87%D8%AF%D8%A7%D9%81-%D8%A7%D9%84%D8%AD%D9%88%D8%AB%D9%8A%D9%8A%D9%86-%D9%85%D8%AD%D8%B7%D8%A9-%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1-%D8%A8%D8%AC%D8%A7%D8%B2%D8%A7%D9%86",
+   "pub": "Sat, 19 Dec 2026 13:21:27 GMT"
+  },
+  {
+   "src": "skyar",
+   "title": "اليابان تتأهب لحرب طويلة.. ما الذي تخشاه طوكيو؟",
+   "link": "https://www.skynewsarabia.com/world/1912349-%D8%A7%D9%84%D9%8A%D8%A7%D8%A8%D8%A7%D9%86-%D8%AA%D8%AA%D8%A3%D9%87%D8%A8-%D9%84%D8%AD%D8%B1%D8%A8-%D8%B7%D9%88%D9%8A%D9%84%D8%A9-%D8%A7%D9%84%D8%B0%D9%8A-%D8%AA%D8%AE%D8%B4%D8%A7%D9%87-%D8%B7%D9%88%D9%83%D9%8A%D9%88",
+   "pub": "Sat, 19 Dec 2026 12:36:11 GMT"
+  },
+  {
+   "src": "skyar",
+   "title": "مصر.. خبراء يحذرون من تكرار ظاهرة \"نوسة\" بمناطق أخرى",
+   "link": "https://www.skynewsarabia.com/middle-east/1912345-%D9%85%D8%B5%D8%B1-%D8%AE%D8%A8%D8%B1%D8%A7%D8%A1-%D9%8A%D8%AD%D8%B0%D8%B1%D9%88%D9%86-%D8%AA%D9%83%D8%B1%D8%A7%D8%B1-%D8%B8%D8%A7%D9%87%D8%B1%D8%A9-%D9%86%D9%88%D8%B3%D8%A9-%D8%A8%D9%85%D9%86%D8%A7%D8%B7%D9%82-%D8%A3%D8%AE%D8%B1%D9%89",
+   "pub": "Sat, 19 Dec 2026 12:30:02 GMT"
+  },
+  {
+   "src": "aawsat",
+   "title": "مجلس الشيوخ يعتزم التحقيق في قرار ترمب خوض حرب إيران",
+   "link": "https://aawsat.com/node/5354597",
+   "pub": "Sat, 19 Dec 2026 15:35:32 +0000"
+  },
+  {
+   "src": "aawsat",
+   "title": "جمعية حقوقية مغربية: حصيلة ضحايا أحداث سبتة أكثر من 145 قتيلاً",
+   "link": "https://aawsat.com/node/5354596",
+   "pub": "Sat, 19 Dec 2026 15:35:19 +0000"
+  },
+  {
+   "src": "aawsat",
+   "title": "«وهران السينمائي» يعوّل على استعادة الجمهور ببرنامج عربي ثري",
+   "link": "https://aawsat.com/node/5354595",
+   "pub": "Sat, 19 Dec 2026 15:30:59 +0000"
+  },
+  {
+   "src": "aawsat",
+   "title": "«كوافل» و«متوكل الخالدية» يتوجان في مهرجان كؤوس الملوك والأمراء",
+   "link": "https://aawsat.com/node/5354594",
+   "pub": "Sat, 19 Dec 2026 15:30:19 +0000"
+  },
+  {
+   "src": "aawsat",
+   "title": "باكنغهام: اعتدنا مواجهة الكبار أمام جماهيرهم",
+   "link": "https://aawsat.com/node/5354593",
+   "pub": "Sat, 19 Dec 2026 15:30:05 +0000"
+  },
+  {
+   "src": "aawsat",
+   "title": "فانس يسعى إلى استعادة ثقة الناخبين الشباب تمهيداً لاقتراع 2028",
+   "link": "https://aawsat.com/node/5354592",
+   "pub": "Sat, 19 Dec 2026 15:28:57 +0000"
+  },
+  {
+   "src": "aawsat",
+   "title": "مصر تجدد دعمها لكل ما تتخذه السعودية من إجراءات لحماية أمنها",
+   "link": "https://aawsat.com/node/5354591",
+   "pub": "Sat, 19 Dec 2026 15:27:50 +0000"
+  },
+  {
+   "src": "aawsat",
+   "title": "طهران تكرر سردية «ألغام هرمز»... وخبراء يرجحون هجمات إيرانية",
+   "link": "https://aawsat.com/node/5354590",
+   "pub": "Sat, 19 Dec 2026 15:26:31 +0000"
+  },
+  {
+   "src": "aawsat",
+   "title": "شرطة لندن تبحث عن 8 فتية تونسيين اختفوا خلال رحلة مدرسية",
+   "link": "https://aawsat.com/node/5354588",
+   "pub": "Sat, 19 Dec 2026 15:11:10 +0000"
+  },
+  {
+   "src": "aawsat",
+   "title": "«أرض اللواء» نموذج لتعايش مهاجرين عرب وأفارقة في مصر",
+   "link": "https://aawsat.com/node/5354587",
+   "pub": "Sat, 19 Dec 2026 15:08:05 +0000"
+  },
+  {
+   "src": "dw",
+   "title": "ميرتس في ذكرى هجوم برلين: أسواق عيد الميلاد جزء من ثقافتنا",
+   "link": "https://www.dw.com/ar/ميرتس-في-ذكرى-هجوم-برلين-أسواق-عيد-الميلاد-جزء-من-ثقافتنا/a-80266226?maca=ara-rss-ar-all-1125-rdf",
+   "pub": "2026-12-19T14:18:00Z"
+  },
+  {
+   "src": "dw",
+   "title": "هل يحمي تقليل السكر في سنوات الطفولة من السرطان في الكبر؟",
+   "link": "https://www.dw.com/ar/هل-يحمي-تقليل-السكر-في-سنوات-الطفولة-من-السرطان-في-الكبر؟/a-80250630?maca=ara-rss-ar-all-1125-rdf",
+   "pub": "2026-12-19T14:06:00Z"
+  },
+  {
+   "src": "dw",
+   "title": "منظمة \"برو أزول\" تحذر من سحب الحماية من اللاجئين السوريين في ألمانيا",
+   "link": "https://www.dw.com/ar/منظمة-برو-أزول-تحذر-من-سحب-الحماية-من-اللاجئين-السوريين-في-ألمانيا/a-80266032?maca=ara-rss-ar-all-1125-rdf",
+   "pub": "2026-12-19T12:21:00Z"
+  },
+  {
+   "src": "dw",
+   "title": "الكوكايين للجميع! لماذا يرتفع استهلاكه على مستوى العالم؟",
+   "link": "https://www.dw.com/ar/الكوكايين-للجميع-لماذا-يرتفع-استهلاكه-على-مستوى-العالم؟/a-80228745?maca=ara-rss-ar-all-1125-rdf",
+   "pub": "2026-12-19T11:55:00Z"
+  },
+  {
+   "src": "dw",
+   "title": "رغم صموده.. اقتصاد إيران يواجه اختبارا صعبا مع تراجع عائدات النفط",
+   "link": "https://www.dw.com/ar/رغم-صموده-اقتصاد-إيران-يواجه-اختبارا-صعبا-مع-تراجع-عائدات-النفط/a-80265775?maca=ara-rss-ar-all-1125-rdf",
+   "pub": "2026-12-19T10:28:00Z"
+  },
+  {
+   "src": "dw",
+   "title": "بفارق كبير.. الإسلامويون يتصدرون قائمة المصنفين خطرين أمنيا في ألمانيا",
+   "link": "https://www.dw.com/ar/بفارق-كبير-الإسلامويون-يتصدرون-قائمة-المصنفين-خطرين-أمنيا-في-ألمانيا/a-80265582?maca=ara-rss-ar-all-1125-rdf",
+   "pub": "2026-12-19T08:16:00Z"
+  },
+  {
+   "src": "dw",
+   "title": "فيروس غامض ينتقل من الأبقار إلى البشر.. ماذا يحدث في القارة الأوروبية؟",
+   "link": "https://www.dw.com/ar/فيروس-غامض-ينتقل-من-الأبقار-إلى-البشر-ماذا-يحدث-في-القارة-الأوروبية؟/a-80254815?maca=ara-rss-ar-all-1125-rdf",
+   "pub": "2026-12-19T06:56:00Z"
+  },
+  {
+   "src": "dw",
+   "title": "هجوم سوق عيد الميلاد عام 2016 في برلين.. عشر سنوات من الحزن",
+   "link": "https://www.dw.com/ar/هجوم-سوق-عيد-الميلاد-عام-2016-في-برلين-عشر-سنوات-من-الحزن/a-80261574?maca=ara-rss-ar-all-1125-rdf",
+   "pub": "2026-12-19T06:55:00Z"
+  },
+  {
+   "src": "dw",
+   "title": "سوريا في تقرير سري للخارجية الألمانية.. هل باتت آمنة لعودة اللاجئين؟",
+   "link": "https://www.dw.com/ar/سوريا-في-تقرير-سري-للخارجية-الألمانية-هل-باتت-آمنة-لعودة-اللاجئين؟/a-80265255?maca=ara-rss-ar-all-1125-rdf",
+   "pub": "2026-12-18T22:17:00Z"
+  },
+  {
+   "src": "dw",
+   "title": "المغرب وإسبانيا في كوريا الجنوبية.. سباق تسلح أم صدفة بحتة؟",
+   "link": "https://www.dw.com/ar/المغرب-وإسبانيا-في-كوريا-الجنوبية-سباق-تسلح-أم-صدفة-بحتة؟/a-80263609?maca=ara-rss-ar-all-1125-rdf",
+   "pub": "2026-12-18T18:28:00Z"
+  },
+  {
+   "src": "bbcar",
+   "title": "إسرائيل تقلّص نطاق حالة التأهب في الضفة الغربية وتعيد فتح عدد من الحواجز",
+   "link": "https://www.bbc.com/arabic/articles/cwkgrg4ky7lmo?at_medium=RSS&amp;at_campaign=rss",
+   "pub": "Sat, 19 Dec 2026 15:01:30 GMT"
+  },
+  {
+   "src": "bbcar",
+   "title": "لماذا توظف شركات صينية شباباً أفارقة لممارسة ألعاب الفيديو؟",
+   "link": "https://www.bbc.com/arabic/articles/cwe9k91777xzo?at_medium=RSS&amp;at_campaign=rss",
+   "pub": "Sat, 19 Dec 2026 14:50:11 GMT"
+  },
+  {
+   "src": "bbcar",
+   "title": "الخارجية الأمريكية تمهد لترحيل آلاف اللاجئين الصوماليين من الولايات المتحدة",
+   "link": "https://www.bbc.com/arabic/articles/c920x0kenndeo?at_medium=RSS&amp;at_campaign=rss",
+   "pub": "Sat, 19 Dec 2026 13:12:07 GMT"
+  },
+  {
+   "src": "bbcar",
+   "title": "سلام أم حرب؟ ماذا يعني خروج المينورسو من الصحراء الغربية؟",
+   "link": "https://www.bbc.com/arabic/articles/cm9w97q7y7z1o?at_medium=RSS&amp;at_campaign=rss",
+   "pub": "Sat, 19 Dec 2026 07:02:10 GMT"
+  },
+  {
+   "src": "bbcar",
+   "title": "تحليل: انهيار مفاجئ في ولاء الجمهوريين لترامب داخل الكونغرس",
+   "link": "https://www.bbc.com/arabic/articles/cm8949774172o?at_medium=RSS&amp;at_campaign=rss",
+   "pub": "Sat, 19 Dec 2026 04:26:29 GMT"
+  },
+  {
+   "src": "bbcar",
+   "title": "شجرة عيد ميلاد عمرها 116 عاماً لا تزال تُستخدم كل عام",
+   "link": "https://www.bbc.com/arabic/articles/c5dj1jy7djpyo?at_medium=RSS&amp;at_campaign=rss",
+   "pub": "Sat, 19 Dec 2026 10:26:13 GMT"
+  },
+  {
+   "src": "bbcar",
+   "title": "هجمات حوثية على مرافق نفط وطاقة في السعودية، وتحذير أممي من \"كارثة إنسانية\" في تعز",
+   "link": "https://www.bbc.com/arabic/articles/crjwjjx5w7y3o?at_medium=RSS&amp;at_campaign=rss",
+   "pub": "Sat, 19 Dec 2026 10:10:11 GMT"
+  },
+  {
+   "src": "bbcar",
+   "title": "توجه في مجلس الأمن الدولي نحو تعيين أمين عام مؤقت للأمم المتحدة",
+   "link": "https://www.bbc.com/arabic/articles/c68j4je0zdgdo?at_medium=RSS&amp;at_campaign=rss",
+   "pub": "Sat, 19 Dec 2026 00:36:50 GMT"
+  },
+  {
+   "src": "bbcar",
+   "title": "بيرنهام يدافع عن خططه لإلغاء مجلس اللوردات: لا ينبغي لبريطانيا أن تفضّل المظاهر على الثقة في نظامها السياسي",
+   "link": "https://www.bbc.com/arabic/articles/ckd61645v444o?at_medium=RSS&amp;at_campaign=rss",
+   "pub": "Fri, 18 Dec 2026 23:01:27 GMT"
+  },
+  {
+   "src": "bbcar",
+   "title": "ألبانيا.. إرث عثماني في قلب أوروبا",
+   "link": "https://www.bbc.com/arabic/watch/cwn707k0xglno?at_medium=RSS&amp;at_campaign=rss",
+   "pub": "Sat, 19 Dec 2026 12:36:00 GMT"
+  },
+  {
+   "src": "aljazeera",
+   "title": "الأهلي يتصدر الأندية الأعلى قيمة في كأس السوبر السعودي",
+   "link": "https://www.aljazeera.net/sport/2026/12/19/%d8%a7%d9%84%d8%a3%d9%87%d9%84%d9%8a-%d9%8a%d8%aa%d8%b5%d8%af%d8%b1-%d8%a7%d9%84%d8%a3%d9%86%d8%af%d9%8a%d8%a9-%d8%a7%d9%84%d8%a3%d8%b9%d9%84%d9%89-%d9%82%d9%8a%d9%85%d8%a9-%d9%81%d9%8a?traffic_source=rss",
+   "pub": "Sat, 19 Dec 2026 15:16:31 +0300"
+  },
+  {
+   "src": "aljazeera",
+   "title": "بين السجن والبراءة.. الأرجنتين تترقب الحكم النهائي في قضية وفاة مارادونا",
+   "link": "https://www.aljazeera.net/sport/2026/12/19/%d8%a8%d9%8a%d9%86-%d8%a7%d9%84%d8%b3%d8%ac%d9%86-%d9%88%d8%a7%d9%84%d8%a8%d8%b1%d8%a7%d8%a1%d8%a9-%d8%a7%d9%84%d8%a3%d8%b1%d8%ac%d9%86%d8%aa%d9%8a%d9%86-%d8%aa%d8%aa%d8%b1%d9%82%d8%a8?traffic_source=rss",
+   "pub": "Sat, 19 Dec 2026 15:01:46 +0300"
+  },
+  {
+   "src": "aljazeera",
+   "title": "السودان.. تحذير طبي من تفاقم أوضاع أكثر من 5 آلاف نازح في النيل الأزرق",
+   "link": "https://www.aljazeera.net/news/2026/12/19/%d8%a7%d9%84%d8%b3%d9%88%d8%af%d8%a7%d9%86-%d8%aa%d8%ad%d8%b0%d9%8a%d8%b1-%d8%b7%d8%a8%d9%8a-%d9%85%d9%86-%d8%aa%d9%81%d8%a7%d9%82%d9%85-%d8%a3%d9%88%d8%b6%d8%a7%d8%b9-%d8%a3%d9%83%d8%ab%d8%b1?traffic_source=rss",
+   "pub": "Sat, 19 Dec 2026 14:38:08 +0300"
+  },
+  {
+   "src": "aljazeera",
+   "title": "ألغام أم ضربات مباشرة؟.. تحقيق يشكك في رواية إيران بشأن انفجارات السفن في هرمز",
+   "link": "https://www.aljazeera.net/news/2026/12/19/%d8%a3%d9%84%d8%ba%d8%a7%d9%85-%d8%a3%d9%85-%d8%b6%d8%b1%d8%a8%d8%a7%d8%aa-%d9%85%d8%a8%d8%a7%d8%b4%d8%b1%d8%a9-%d8%aa%d8%ad%d9%82%d9%8a%d9%82-%d9%8a%d8%b4%d9%83%d9%83-%d9%81%d9%8a?traffic_source=rss",
+   "pub": "Sat, 19 Dec 2026 14:33:05 +0300"
+  },
+  {
+   "src": "aljazeera",
+   "title": "مباشر.. مباراة الزمالك ضد يانغ أفريكانز في دوري أبطال أفريقيا",
+   "link": "https://www.aljazeera.net/sport/liveblog/2026/12/19/%d9%85%d8%a8%d8%a7%d8%b4%d8%b1-%d9%85%d8%a8%d8%a7%d8%b1%d8%a7%d8%a9-%d8%a7%d9%84%d8%b2%d9%85%d8%a7%d9%84%d9%83-%d8%b6%d8%af-%d9%8a%d8%a7%d9%86%d8%ba-%d8%a3%d9%81%d8%b1%d9%8a%d9%83%d8%a7%d9%86%d8%b2?traffic_source=rss",
+   "pub": "Sat, 19 Dec 2026 14:27:29 +0300"
+  },
+  {
+   "src": "aljazeera",
+   "title": "تباين قرارات الفائدة عالميا وفرنسا تخفض توقعات النمو مع تصاعد ضغوط الطاقة",
+   "link": "https://www.aljazeera.net/ebusiness/2026/12/19/%d8%aa%d8%a8%d8%a7%d9%8a%d9%86-%d9%82%d8%b1%d8%a7%d8%b1%d8%a7%d8%aa-%d8%a7%d9%84%d9%81%d8%a7%d8%a6%d8%af%d8%a9-%d8%b9%d8%a7%d9%84%d9%85%d9%8a%d8%a7-%d9%88%d9%81%d8%b1%d9%86%d8%b3%d8%a7?traffic_source=rss",
+   "pub": "Sat, 19 Dec 2026 14:23:46 +0300"
+  },
+  {
+   "src": "aljazeera",
+   "title": "وزير الداخلية التركي يدعو لإلغاء \"الحماية المؤقتة\" للسوريين.. ما البدائل؟",
+   "link": "https://www.aljazeera.net/news/2026/12/19/%d9%88%d8%b2%d9%8a%d8%b1-%d8%a7%d9%84%d8%af%d8%a7%d8%ae%d9%84%d9%8a%d8%a9-%d8%a7%d9%84%d8%aa%d8%b1%d9%83%d9%8a-%d9%8a%d8%af%d8%b9%d9%88-%d9%84%d8%a5%d9%84%d8%ba%d8%a7%d8%a1?traffic_source=rss",
+   "pub": "Sat, 19 Dec 2026 14:21:21 +0300"
+  },
+  {
+   "src": "aljazeera",
+   "title": "الحارس المحجوب.. قصة نموذج سيبراني لغوغل لا يأمنه الجميع",
+   "link": "https://www.aljazeera.net/tech/2026/12/19/%d8%a7%d9%84%d8%ad%d8%a7%d8%b1%d8%b3-%d8%a7%d9%84%d9%85%d8%ad%d8%ac%d9%88%d8%a8-%d9%82%d8%b5%d8%a9-%d9%86%d9%85%d9%88%d8%b0%d8%ac-%d8%ba%d9%88%d8%ba%d9%84?traffic_source=rss",
+   "pub": "Sat, 19 Dec 2026 14:09:56 +0300"
+  },
+  {
+   "src": "aljazeera",
+   "title": "مباشر.. النادي الأفريقي ضد مولودية الجزائر في دوري أبطال أفريقيا.. لحظة بلحظة",
+   "link": "https://www.aljazeera.net/sport/liveblog/2026/12/19/%d9%85%d8%a8%d8%a7%d8%b4%d8%b1-%d8%a7%d9%84%d9%86%d8%a7%d8%af%d9%8a-%d8%a7%d9%84%d8%a3%d9%81%d8%b1%d9%8a%d9%82%d9%8a-%d8%b6%d8%af-%d8%a7%d9%84%d9%85%d9%88%d9%84%d9%88%d8%af%d9%8a%d8%a9?traffic_source=rss",
+   "pub": "Sat, 19 Dec 2026 14:08:06 +0300"
+  },
+  {
+   "src": "aljazeera",
+   "title": "باطن القمر انقلب رأسا على عقب في الماضي.. والعلماء يبحثون عن السبب",
+   "link": "https://www.aljazeera.net/science/2026/12/19/%d8%a8%d8%a7%d8%b7%d9%86-%d8%a7%d9%84%d9%82%d9%85%d8%b1-%d8%a7%d9%86%d9%82%d9%84%d8%a8-%d8%b1%d8%a3%d8%b3%d8%a7-%d8%b9%d9%84%d9%89-%d8%b9%d9%82%d8%a8-%d9%81%d9%8a-%d8%a7%d9%84%d9%85%d8%a7%d8%b6%d9%8a?traffic_source=rss",
+   "pub": "Sat, 19 Dec 2026 14:01:14 +0300"
+  },
+  {
+   "src": "france24",
+   "title": "فرنسا: تعبئة ضعيفة وتأهب أمني مكثف",
+   "link": "https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20261219-%D9%81%D8%B1%D9%86%D8%B3%D8%A7-%D8%AA%D8%B9%D8%A8%D8%A6%D8%A9-%D8%B6%D8%B9%D9%8A%D9%81%D8%A9-%D9%88%D8%AA%D8%A3%D9%87%D8%A8-%D8%A3%D9%85%D9%86%D9%8A-%D9%85%D9%83%D8%AB%D9%81",
+   "pub": "Sat, 19 Dec 2026 15:10:14 GMT"
+  },
+  {
+   "src": "france24",
+   "title": "\"أنتم منفصلون عن الواقع\".. لوكورنو يهاجم المعارضة ويقر الموازنة بـ\"القوة\"",
+   "link": "https://www.france24.com/ar/%D8%A8%D8%B1%D8%A7%D9%85%D8%AC/%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF-%D8%A7%D9%84%D9%8A%D9%88%D9%85/20261219-%D8%A3%D9%86%D8%AA%D9%85-%D9%85%D9%86%D9%81%D8%B5%D9%84%D9%88%D9%86-%D8%B9%D9%86-%D8%A7%D9%84%D9%88%D8%A7%D9%82%D8%B9-%D9%84%D9%8A%D9%83%D9%88%D8%B1%D9%86%D9%88-%D9%8A%D9%87%D8%A7%D8%AC%D9%85-%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D8%B1%D8%B6%D8%A9-%D9%88%D9%8A%D9%82%D8%B1-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B2%D9%86%D8%A9-%D8%A8%D9%80-%D8%A7%D9%84%D9%82%D9%88%D8%A9",
+   "pub": "Sat, 19 Dec 2026 14:32:54 GMT"
+  },
+  {
+   "src": "france24",
+   "title": "متحف جورج لوكاس: لوس أنجلس تحتفي بفن السرد البصري",
+   "link": "https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20261219-%D9%85%D8%AA%D8%AD%D9%81-%D8%AC%D9%88%D8%B1%D8%AC-%D9%84%D9%88%D9%83%D8%A7%D8%B3-%D9%84%D9%88%D8%B3-%D8%A3%D9%86%D8%AC%D9%84%D8%B3-%D8%AA%D8%AD%D8%AA%D9%81%D9%8A-%D8%A8%D9%81%D9%86-%D8%A7%D9%84%D8%B3%D8%B1%D8%AF-%D8%A7%D9%84%D8%A8%D8%B5%D8%B1%D9%8A",
+   "pub": "Sat, 19 Dec 2026 14:03:59 GMT"
+  },
+  {
+   "src": "france24",
+   "title": "فرنسا: بداية تجمعات احتجاجية في باريس وسط انتشار أمني مكثف",
+   "link": "https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20261219-%D9%81%D8%B1%D9%86%D8%B3%D8%A7-%D8%A8%D8%AF%D8%A7%D9%8A%D8%A9-%D8%AA%D8%AC%D9%85%D8%B9%D8%A7%D8%AA-%D8%A7%D8%AD%D8%AA%D8%AC%D8%A7%D8%AC%D9%8A%D8%A9-%D9%81%D9%8A-%D8%A8%D8%A7%D8%B1%D9%8A%D8%B3-%D9%88%D8%B3%D8%B7-%D8%A7%D9%86%D8%AA%D8%B4%D8%A7%D8%B1-%D8%A3%D9%85%D9%86%D9%8A-%D9%85%D9%83%D8%AB%D9%81",
+   "pub": "Sat, 19 Dec 2026 13:54:55 GMT"
+  },
+  {
+   "src": "france24",
+   "title": "هايتي: الأمم المتحدة تحذر من تفاقم العنف في البلاد وتطالب بفتح ممر إنساني",
+   "link": "https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20261219-%D9%87%D8%A7%D9%8A%D8%AA%D9%8A-%D8%A7%D9%84%D8%A3%D9%85%D9%85-%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D8%AF%D8%A9-%D8%AA%D8%AD%D8%B0%D8%B1-%D9%85%D9%86-%D8%AA%D9%81%D8%A7%D9%82%D9%85-%D8%A7%D9%84%D8%B9%D9%86%D9%81-%D9%81%D9%8A-%D8%A7%D9%84%D8%A8%D9%84%D8%A7%D8%AF-%D9%88%D8%AA%D8%B7%D8%A7%D9%84%D8%A8-%D8%A8%D9%81%D8%AA%D8%AD-%D9%85%D9%85%D8%B1-%D8%A5%D9%86%D8%B3%D8%A7%D9%86%D9%8A",
+   "pub": "Sat, 19 Dec 2026 13:49:11 GMT"
+  },
+  {
+   "src": "france24",
+   "title": "غزة: الأمم المتحدة تحذر من تدهور حاد في الوضع الإنساني",
+   "link": "https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20261219-%D8%BA%D8%B2%D8%A9-%D8%A7%D9%84%D8%A3%D9%85%D9%85-%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D8%AF%D8%A9-%D8%AA%D8%AD%D8%B0%D8%B1-%D9%85%D9%86-%D8%AA%D8%AF%D9%87%D9%88%D8%B1-%D8%AD%D8%A7%D8%AF-%D9%81%D9%8A-%D8%A7%D9%84%D9%88%D8%B6%D8%B9-%D8%A7%D9%84%D8%A5%D9%86%D8%B3%D8%A7%D9%86%D9%8A",
+   "pub": "Sat, 19 Dec 2026 12:39:57 GMT"
+  },
+  {
+   "src": "france24",
+   "title": "باريس: عدد قليل من المحتجين وسط حضور أمني مكثف",
+   "link": "https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20261219-%D8%A8%D8%A7%D8%B1%D9%8A%D8%B3-%D8%AD%D8%B6%D9%88%D8%B1%D8%B9%D8%AF%D8%AF-%D9%82%D9%84%D9%8A%D9%84-%D9%85%D9%86-%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D8%AC%D9%8A%D9%86-%D9%88%D8%A7%D9%86%D8%AA%D8%B4%D8%A7%D8%B1-%D8%A3%D9%85%D9%86%D9%8A-%D9%85%D9%83%D8%AB%D9%81",
+   "pub": "Sat, 19 Dec 2026 12:33:12 GMT"
+  },
+  {
+   "src": "france24",
+   "title": "مباشر- الاحتجاجات في فرنسا: استنفار أمني ومخاوف من تجدد أعمال الشغب والنهب",
+   "link": "https://www.france24.com/ar/%D9%81%D8%B1%D9%86%D8%B3%D8%A7/20261219-%D9%85%D8%A8%D8%A7%D8%B4%D8%B1-%D8%A7%D8%B3%D8%AA%D9%86%D9%81%D8%A7%D8%B1-%D8%A3%D9%85%D9%86%D9%8A-%D9%81%D9%8A-%D9%81%D8%B1%D9%86%D8%B3%D8%A7-%D9%82%D8%A8%D9%8A%D9%84-%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82-%D8%A7%D8%AD%D8%AA%D8%AC%D8%A7%D8%AC%D8%A7%D8%AA-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%88%D9%85%D8%AE%D8%A7%D9%88%D9%81-%D9%85%D9%86-%D8%AA%D8%AC%D8%AF%D8%AF-%D8%A7%D9%84%D8%B4%D8%BA%D8%A8-%D8%AE%D9%84%D8%A7%D9%84-%D9%85%D9%88%D8%B3%D9%85-%D8%B9%D9%8A%D8%AF-%D8%A7%D9%84%D9%85%D9%8A%D9%84%D8%A7%D8%AF",
+   "pub": "Sat, 19 Dec 2026 12:09:51 GMT"
+  },
+  {
+   "src": "france24",
+   "title": "إسرائيل: مظاهرات جديدة لأنصار نتانياهو في تل أبيب ضد حكومة آيزنكوت",
+   "link": "https://www.france24.com/ar/%D8%A7%D9%84%D8%B4%D8%B1%D9%82-%D8%A7%D9%84%D8%A3%D9%88%D8%B3%D8%B7/20261219-%D9%86%D8%AA%D8%A7%D9%86%D9%8A%D8%A7%D9%87%D9%88-%D8%AF%D8%B9%D9%88%D8%A9-%D8%A3%D9%86%D8%B5%D8%A7%D8%B1-%D9%85%D8%B8%D8%A7%D9%87%D8%B1%D8%A7%D8%AA-%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%A2%D9%8A%D8%B2%D9%86%D9%83%D9%88%D8%AA-%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84",
+   "pub": "Sat, 19 Dec 2026 11:40:32 GMT"
+  },
+  {
+   "src": "france24",
+   "title": "أعياد الميلاد في لبنان: رسالة أمل من مدينة جبيل التاريخية",
+   "link": "https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20261219-%D8%A3%D8%B9%D9%8A%D8%A7%D8%AF%D8%AC-%D8%A7%D9%84%D9%85%D9%8A%D9%84%D8%A7%D8%AF-%D9%81%D9%8A-%D9%84%D8%A8%D9%86%D8%A7%D9%86-%D8%B1%D8%B3%D8%A7%D9%84%D8%A9-%D8%A3%D9%85%D9%84-%D9%85%D9%86-%D9%85%D8%AF%D9%8A%D9%86%D8%A9-%D8%AC%D8%A8%D9%8A%D9%84-%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A%D8%A9",
+   "pub": "Sat, 19 Dec 2026 10:58:07 GMT"
+  },
+  {
+   "src": "anadolu",
+   "title": "العراق.. القضاء يعلن توقيف نواب ومسؤولين على خلفية قضايا فساد",
+   "link": "https://www.aa.com.tr/ar/%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82/%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82-%D8%A7%D9%84%D9%82%D8%B6%D8%A7%D8%A1-%D9%8A%D8%B9%D9%84%D9%86-%D8%AA%D9%88%D9%82%D9%8A%D9%81-%D9%86%D9%88%D8%A7%D8%A8-%D9%88%D9%85%D8%B3%D8%A4%D9%88%D9%84%D9%8A%D9%86-%D8%B9%D9%84%D9%89-%D8%AE%D9%84%D9%81%D9%8A%D8%A9-%D9%82%D8%B6%D8%A7%D9%8A%D8%A7-%D9%81%D8%B3%D8%A7%D8%AF/4164691",
+   "pub": "Sat, 19 Dec 2026 18:35:05 +0300"
+  },
+  {
+   "src": "anadolu",
+   "title": "أنطاليا... فيدان يلقي كلمة في مؤتمر السفراء السابع عشر",
+   "link": "https://www.aa.com.tr/ar/%D8%AA%D8%B1%D9%83%D9%8A%D8%A7/%D8%A3%D9%86%D8%B7%D8%A7%D9%84%D9%8A%D8%A7-%D9%81%D9%8A%D8%AF%D8%A7%D9%86-%D9%8A%D9%84%D9%82%D9%8A-%D9%83%D9%84%D9%85%D8%A9-%D9%81%D9%8A-%D9%85%D8%A4%D8%AA%D9%85%D8%B1-%D8%A7%D9%84%D8%B3%D9%81%D8%B1%D8%A7%D8%A1-%D8%A7%D9%84%D8%B3%D8%A7%D8%A8%D8%B9-%D8%B9%D8%B4%D8%B1/4164690",
+   "pub": "Sat, 19 Dec 2026 18:35:00 +0300"
+  },
+  {
+   "src": "anadolu",
+   "title": "السودان يدفع بتعزيزات عسكرية على الشريط الحدودي الشرقي للبلاد",
+   "link": "https://www.aa.com.tr/ar/%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86/%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86-%D9%8A%D8%AF%D9%81%D8%B9-%D8%A8%D8%AA%D8%B9%D8%B2%D9%8A%D8%B2%D8%A7%D8%AA-%D8%B9%D8%B3%D9%83%D8%B1%D9%8A%D8%A9-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B4%D8%B1%D9%8A%D8%B7-%D8%A7%D9%84%D8%AD%D8%AF%D9%88%D8%AF%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D9%82%D9%8A-%D9%84%D9%84%D8%A8%D9%84%D8%A7%D8%AF/4164665",
+   "pub": "Sat, 19 Dec 2026 17:32:20 +0300"
+  },
+  {
+   "src": "anadolu",
+   "title": "أسيرة فلسطينية: فقدت 8 كيلوغرامات ونُحرم من رؤية أطفالنا",
+   "link": "https://www.aa.com.tr/ar/%D8%AF%D9%88%D9%84%D9%8A/%D8%A3%D8%B3%D9%8A%D8%B1%D8%A9-%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86%D9%8A%D8%A9-%D9%81%D9%82%D8%AF%D8%AA-8-%D9%83%D9%8A%D9%84%D9%88%D8%BA%D8%B1%D8%A7%D9%85%D8%A7%D8%AA-%D9%88%D9%86%D9%8F%D8%AD%D8%B1%D9%85-%D9%85%D9%86-%D8%B1%D8%A4%D9%8A%D8%A9-%D8%A3%D8%B7%D9%81%D8%A7%D9%84%D9%86%D8%A7/4164664",
+   "pub": "Sat, 19 Dec 2026 17:32:15 +0300"
+  },
+  {
+   "src": "anadolu",
+   "title": "قطر والإمارات والأردن تدين هجوما حوثيا على محطة كهرباء بالسعودية",
+   "link": "https://www.aa.com.tr/ar/%D8%A7%D9%84%D8%AF%D9%88%D9%84-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/%D9%82%D8%B7%D8%B1-%D9%88%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%A3%D8%B1%D8%AF%D9%86-%D8%AA%D8%AF%D9%8A%D9%86-%D9%87%D8%AC%D9%88%D9%85%D8%A7-%D8%AD%D9%88%D8%AB%D9%8A%D8%A7-%D8%B9%D9%84%D9%89-%D9%85%D8%AD%D8%B7%D8%A9-%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1-%D8%A8%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9/4164662",
+   "pub": "Sat, 19 Dec 2026 17:32:05 +0300"
+  },
+  {
+   "src": "anadolu",
+   "title": "ترامب يسعى للتوصل مع آيزنكوت لتفاهمات بشأن جبهات الشرق الأوسط",
+   "link": "https://www.aa.com.tr/ar/%D8%AF%D9%88%D9%84%D9%8A/%D8%AA%D8%B1%D8%A7%D9%85%D8%A8-%D9%8A%D8%B3%D8%B9%D9%89-%D9%84%D9%84%D8%AA%D9%88%D8%B5%D9%84-%D9%85%D8%B9-%D8%A2%D9%8A%D8%B2%D9%86%D9%83%D9%88%D8%AA-%D9%84%D8%AA%D9%81%D8%A7%D9%87%D9%85%D8%A7%D8%AA-%D8%A8%D8%B4%D8%A3%D9%86-%D8%AC%D8%A8%D9%87%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%B1%D9%82-%D8%A7%D9%84%D8%A3%D9%88%D8%B3%D8%B7-%D8%AA%D9%82%D8%B1%D9%8A%D8%B1-%D8%A5%D8%AE%D8%A8%D8%A7%D8%B1%D9%8A/4164663",
+   "pub": "Sat, 19 Dec 2026 17:32:11 +0300"
+  },
+  {
+   "src": "anadolu",
+   "title": "الحوثي تتحدث عن استهداف 3 محطات كهرباء بجازان السعودية",
+   "link": "https://www.aa.com.tr/ar/%D8%A7%D9%84%D8%AF%D9%88%D9%84-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/%D8%A7%D9%84%D8%AD%D9%88%D8%AB%D9%8A-%D8%AA%D8%AA%D8%AD%D8%AF%D8%AB-%D8%B9%D9%86-%D8%A7%D8%B3%D8%AA%D9%87%D8%AF%D8%A7%D9%81-3-%D9%85%D8%AD%D8%B7%D8%A7%D8%AA-%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1-%D8%A8%D8%AC%D8%A7%D8%B2%D8%A7%D9%86-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9/4164648",
+   "pub": "Sat, 19 Dec 2026 17:04:33 +0300"
+  },
+  {
+   "src": "anadolu",
+   "title": "إرهاب المستوطنين.. إصابة فلسطيني واقتحام منازل شمالي الضفة",
+   "link": "https://www.aa.com.tr/ar/%D8%A7%D9%84%D8%AF%D9%88%D9%84-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/%D8%A5%D8%B1%D9%87%D8%A7%D8%A8-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%88%D8%B7%D9%86%D9%8A%D9%86-%D8%A5%D8%B5%D8%A7%D8%A8%D8%A9-%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86%D9%8A-%D9%88%D8%A7%D9%82%D8%AA%D8%AD%D8%A7%D9%85-%D9%85%D9%86%D8%A7%D8%B2%D9%84-%D8%B4%D9%85%D8%A7%D9%84%D9%8A-%D8%A7%D9%84%D8%B6%D9%81%D8%A9/4164640",
+   "pub": "Sat, 19 Dec 2026 16:53:27 +0300"
+  },
+  {
+   "src": "anadolu",
+   "title": "\"توسياد\" تحذر من تداعيات استبعاد تركيا من \"صنع في الاتحاد الأوروبي\"",
+   "link": "https://www.aa.com.tr/ar/%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF/%D8%AA%D9%88%D8%B3%D9%8A%D8%A7%D8%AF-%D8%AA%D8%AD%D8%B0%D8%B1-%D9%85%D9%86-%D8%AA%D8%AF%D8%A7%D8%B9%D9%8A%D8%A7%D8%AA-%D8%A7%D8%B3%D8%AA%D8%A8%D8%B9%D8%A7%D8%AF-%D8%AA%D8%B1%D9%83%D9%8A%D8%A7-%D9%85%D9%86-%D8%B5%D9%86%D8%B9-%D9%81%D9%8A-%D8%A7%D9%84%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF-%D8%A7%D9%84%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D9%8A/4164646",
+   "pub": "Sat, 19 Dec 2026 16:58:48 +0300"
+  },
+  {
+   "src": "anadolu",
+   "title": "الجيش الإسرائيلي يدعي قتل عنصرين من \"حزب الله\" جنوبي لبنان",
+   "link": "https://www.aa.com.tr/ar/%D8%AF%D9%88%D9%84%D9%8A/%D8%A7%D9%84%D8%AC%D9%8A%D8%B4-%D8%A7%D9%84%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84%D9%8A-%D9%8A%D8%AF%D8%B9%D9%8A-%D9%82%D8%AA%D9%84-%D8%B9%D9%86%D8%B5%D8%B1%D9%8A%D9%86-%D9%85%D9%86-%D8%AD%D8%B2%D8%A8-%D8%A7%D9%84%D9%84%D9%87-%D8%AC%D9%86%D9%88%D8%A8%D9%8A-%D9%84%D8%A8%D9%86%D8%A7%D9%86/4164639",
+   "pub": "Sat, 19 Dec 2026 16:52:12 +0300"
+  }
+ ]
 }

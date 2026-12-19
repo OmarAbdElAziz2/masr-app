@@ -17,6 +17,8 @@ jobs:
         with:
           node-version: '20'
       - name: Fetch news feeds
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: node reader.mjs
       - name: Commit if changed
         run: |

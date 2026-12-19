@@ -140,7 +140,7 @@ if (GROQ_KEY) AI_PROVIDERS.push({ id: 'groq', label: 'Groq', url: 'https://api.g
 AI_PROVIDERS.push({ id: 'pollinations', label: 'Pollinations anonymous', url: 'https://text.pollinations.ai/openai', model: 'openai-fast' });
 AI_PROVIDERS.push({ id: 'ovh', label: 'OVHcloud anonymous', url: 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions', model: 'Meta-Llama-3_3-70B-Instruct' });
 const AI_BATCH = 18;
-const AI_CALLS = 2;
+const AI_CALLS = 3;
 const AI_GAP = 55000;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -164,7 +164,6 @@ async function aiCall(messages) {
         const hdrs = { 'content-type': 'application/json', accept: 'application/json' };
         if (p.auth) hdrs.authorization = 'Bearer ' + p.auth;
         const payload = { model: p.model, messages, temperature: 0.2, max_tokens: 2500 };
-        if (p.json) payload.response_format = { type: 'json_object' };
         const res = await fetch(p.url, { method: 'POST', signal: c.signal, headers: hdrs, body: JSON.stringify(payload) });
         status = res.status; text = await res.text();
       } catch (e) { text = String((e && e.message) || e); }
@@ -175,7 +174,7 @@ async function aiCall(messages) {
       const parsed = firstJson(content);
       attempts.push({ provider: p.id, model: p.model, attempt: attempt + 1, status, ms, ok: !!parsed, bodyHead: parsed ? null : String(text).slice(0, 200) });
       if (parsed) return { parsed, provider: p.id, model: p.model, latencyMs: ms, attempts };
-      const retryable = !status || status === 429 || status === 402 || status >= 500;
+      const retryable = !status || status === 429 || status === 402 || status >= 500 || (p.id === 'groq' && status === 400);
       if (!retryable || attempt === 1) break;
       let wait = 20000;
       if (status === 402 || status === 429) { const m = /retry after (\d+)/i.exec(text); if (m) wait = Math.min(70000, (Number(m[1]) + 5) * 1000); }

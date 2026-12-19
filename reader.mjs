@@ -201,7 +201,8 @@ function aiUser(items) {
     '\n\nالمطلوب: جمّع العناوين التي تتحدث عن الحدث نفسه في قصة واحدة. لا تضع عنوانين عن حدثين مختلفين في قصة واحدة، ولا تترك عنواناً مهماً خارج القصص إن كان يستحق.\n' +
     'أعد JSON فقط بهذا الشكل:\n' +
     '{"stories":[{"story":"عنوان مختصر للحدث بالعربية الفصحى","sources":[1,4,9],"category":"سياسة|اقتصاد|أمن|خارجية|رياضة|فن|صحة|تكنولوجيا|أخرى","what":"جملة واحدة: ما الذي حدث","benefit":"جملة واحدة: من يستفيد ومن يخسر","next":"جملة واحدة: ما المتوقع بعد ذلك"}]}\n' +
-    'قواعد: sources أرقام العناوين فقط. كل جملة قصيرة ومباشرة. لا تخترع أسماء أو أرقاماً أو نتائج غير موجودة في العناوين.';
+    'قواعد: sources أرقام العناوين فقط. كل جملة قصيرة ومباشرة. لا تخترع أسماء أو أرقاماً أو نتائج غير موجودة في العناوين.\n' +
+    'اجمع كل العناوين التي تخص الحدث نفسه في قصة واحدة، ولا تُنشئ قصة لعنوان منفرد إلا إذا كان خبراً مستقلاً لا يشبه غيره.';
 }
 
 /* ---------- التشغيل ---------- */
@@ -290,6 +291,31 @@ if (aiItems.length >= 6) {
 }
 const seenT = new Set();
 stories = stories.filter(st => { const k = st.story.replace(/\s+/g, ' ').slice(0, 60); if (seenT.has(k)) return false; seenT.add(k); return true; });
+
+/* دمج القصص المفردة التي تخص حدثاً أكبر: نفس القسم + كلمتان مشتركتان على الأقل */
+const toks = t => new Set(String(t || '').replace(/[^\u0600-\u06FF\s]/g, ' ').split(/\s+/).filter(w => w.length > 3));
+const storyToks = st => toks(st.story + ' ' + (st.itemIds || []).map(id => (items.find(i => i.id === id) || {}).title || '').join(' '));
+stories.sort((a, b) => (b.sources.length - a.sources.length) || (b.latest - a.latest));
+const mergedStories = [];
+for (const st of stories) {
+  if (st.sources.length === 1 && mergedStories.length) {
+    const tk = storyToks(st);
+    let best = null, bestScore = 0;
+    for (const m of mergedStories) {
+      if (m.category !== st.category) continue;
+      let shared = 0; for (const w of storyToks(m)) if (tk.has(w)) shared++;
+      if (shared > bestScore) { bestScore = shared; best = m; }
+    }
+    if (best && bestScore >= 2) {
+      best.itemIds = [...new Set(best.itemIds.concat(st.itemIds))];
+      best.sources = [...new Set(best.sources.concat(st.sources))];
+      best.latest = Math.max(best.latest, st.latest);
+      continue;
+    }
+  }
+  mergedStories.push(st);
+}
+stories = mergedStories.map((st, i) => Object.assign({}, st, { id: 'st' + i }));
 
 const covered = new Set(stories.flatMap(st => st.itemIds));
 const skipped = [];

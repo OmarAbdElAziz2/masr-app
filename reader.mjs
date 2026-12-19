@@ -144,12 +144,20 @@ const AI_CALLS = 4;
 const AI_GAP = 55000;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
+function repairJson(t) {
+  for (let cut = t.length; cut > 200; cut = t.lastIndexOf(',', cut - 1)) {
+    if (cut <= 0) break;
+    try { const j = JSON.parse(t.slice(0, cut) + '}]}'); if (j && Array.isArray(j.stories)) return j; } catch (e) {}
+  }
+  return null;
+}
 function firstJson(text) {
   if (!text) return null;
   let t = String(text).trim().replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
   const a = t.indexOf('{'), b = t.lastIndexOf('}');
-  if (a < 0 || b <= a) return null;
-  try { return JSON.parse(t.slice(a, b + 1)); } catch (e) { return null; }
+  if (a < 0) return null;
+  if (b > a) { try { return JSON.parse(t.slice(a, b + 1)); } catch (e) {} }
+  return repairJson(t.slice(a));
 }
 
 async function aiCall(messages) {
@@ -163,7 +171,8 @@ async function aiCall(messages) {
       try {
         const hdrs = { 'content-type': 'application/json', accept: 'application/json' };
         if (p.auth) hdrs.authorization = 'Bearer ' + p.auth;
-        const payload = { model: p.model, messages, temperature: 0.2, max_tokens: 2500 };
+        const payload = { model: p.model, messages, temperature: 0.2, max_tokens: p.id === 'groq' ? 6000 : 2500 };
+        if (p.id === 'groq') payload.reasoning_effort = 'low';
         const res = await fetch(p.url, { method: 'POST', signal: c.signal, headers: hdrs, body: JSON.stringify(payload) });
         status = res.status; text = await res.text();
       } catch (e) { text = String((e && e.message) || e); }

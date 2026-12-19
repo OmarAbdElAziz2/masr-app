@@ -1,8 +1,8 @@
-import { writeFile, mkdir } from 'node:fs/promises';
+import { writeFile, mkdir, readFile } from 'node:fs/promises';
 
 /* مصر اليوم — خط الإنتاج: يجمع الأخبار، يفتح كل مقال ويستخرج نصه، ثم يحللها مرة واحدة بموديل مجاني بلا حساب. */
 
-const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36';
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const PER_SOURCE = 6;
 const BODY_MAX = 1500;
 const AI_INPUT_MAX = 44;
@@ -44,7 +44,20 @@ async function get(url, asText = true, ms = TIMEOUT) {
   const c = new AbortController();
   const t = setTimeout(() => c.abort(), ms);
   try {
-    const res = await fetch(url, { signal: c.signal, redirect: 'follow', headers: { 'user-agent': UA, accept: asText ? 'application/rss+xml,application/xml,text/xml,text/html,*/*' : 'application/json' } });
+    const headers = asText ? {
+      'user-agent': UA,
+      'accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
+      'accept-language': 'ar,en-US;q=0.9,en;q=0.8',
+      'sec-ch-ua': '"Chromium";v="131", "Not_A Brand";v="24"',
+      'sec-ch-ua-mobile': '?0',
+      'sec-ch-ua-platform': '"Windows"',
+      'sec-fetch-dest': 'document',
+      'sec-fetch-mode': 'navigate',
+      'sec-fetch-site': 'none',
+      'sec-fetch-user': '?1',
+      'upgrade-insecure-requests': '1'
+    } : { 'user-agent': UA, 'accept': 'application/json' };
+    const res = await fetch(url, { signal: c.signal, redirect: 'follow', headers });
     const body = await res.text();
     return { ok: res.ok, status: res.status, body, finalUrl: res.url };
   } catch (e) {
@@ -60,8 +73,8 @@ function parseFeed(xml) {
     const p = (b.match(/<(pubDate|dc:date|published|updated)[^>]*>([\s\S]*?)<\/\1>/i) || [])[2] || '';
     const d = (b.match(/<(description|summary)[^>]*>([\s\S]*?)<\/\1>/i) || [])[2] || '';
     const media = (b.match(/<media:content[^>]+url="([^"]+)"/i) || b.match(/<enclosure[^>]+url="([^"]+)"/i) || [])[1] || '';
-    const title = clean(t), link = String(l || '').trim();
-    if (!title || !link || !p) return null;
+    const title = clean(t), link = clean(l);
+    if (!title || !/^https?:\/\//.test(link) || !p) return null;
     const ts = Date.parse(clean(p));
     return { title, link, ts: isFinite(ts) ? ts : 0, desc: clean(d).slice(0, 240), img: media || null };
   }).filter(Boolean);
@@ -111,6 +124,10 @@ function extractArticle(html) {
     const ps = [...scope.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)].map(m => clean(m[1])).filter(t => t.length > 60 && !/^(شارك|تابع|اقرأ أيضا|اقرأ أيضاً|موضوعات|الأكثر قراءة)/.test(t));
     if (ps.length) { out.body = ps.join('\n\n'); out.how = art ? 'article' : 'p'; }
   }
+  if (!out.body) {
+    const ogd = html.match(/property=["']og:description["'][^>]*content=["']([^"']{60,})/i) || html.match(/name=["']description["'][^>]*content=["']([^"']{60,})/i);
+    if (ogd) { out.body = clean(ogd[1]); out.how = 'og'; }
+  }
   out.body = trimBody(out.body);
   if (out.img && out.img.startsWith('//')) out.img = 'https:' + out.img;
   return out;
@@ -118,11 +135,12 @@ function extractArticle(html) {
 
 /* ---------- تحليل آلي: مزودون مجانيون بلا حساب، بمحاولات متدرجة ---------- */
 const AI_PROVIDERS = [
-  { id: 'ovh', label: 'OVHcloud anonymous', url: 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions', model: 'Meta-Llama-3_3-70B-Instruct' },
   { id: 'pollinations', label: 'Pollinations anonymous', url: 'https://text.pollinations.ai/openai', model: 'openai-fast' },
-  { id: 'llm7', label: 'llm7.io anonymous', url: 'https://api.llm7.io/v1/chat/completions', model: 'Qwen3.8-Flash' }
+  { id: 'ovh', label: 'OVHcloud anonymous', url: 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions', model: 'Meta-Llama-3_3-70B-Instruct' }
 ];
-const BACKOFF = [0, 10000, 25000];
+const AI_BATCH = 18;
+const AI_CALLS = 4;
+const AI_GAP = 55000;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 function firstJson(text) {
@@ -136,34 +154,35 @@ function firstJson(text) {
 async function aiCall(messages) {
   const attempts = [];
   for (const p of AI_PROVIDERS) {
-    for (let i = 0; i < BACKOFF.length; i++) {
-      if (BACKOFF[i]) await sleep(BACKOFF[i]);
+    for (let attempt = 0; attempt < 2; attempt++) {
       const t0 = Date.now();
       const c = new AbortController();
-      const timer = setTimeout(() => c.abort(), 70000);
+      const timer = setTimeout(() => c.abort(), 90000);
       let status = 0, text = '';
       try {
         const res = await fetch(p.url, {
           method: 'POST', signal: c.signal,
           headers: { 'content-type': 'application/json', accept: 'application/json' },
-          body: JSON.stringify({ model: p.model, messages, temperature: 0.2, max_tokens: 4000 })
+          body: JSON.stringify({ model: p.model, messages, temperature: 0.2, max_tokens: 2500 })
         });
         status = res.status; text = await res.text();
-      } catch (e) {
-        text = String((e && e.message) || e);
-      } finally { clearTimeout(timer); }
+      } catch (e) { text = String((e && e.message) || e); }
+      finally { clearTimeout(timer); }
       const ms = Date.now() - t0;
       let content = null;
-      try { const j = JSON.parse(text); content = j && j.choices && j.choices[0] && j.choices[0].message ? j.choices[0].message.content : (typeof j === 'string' ? j : null); } catch (e) {}
+      try { const j = JSON.parse(text); content = j && j.choices && j.choices[0] && j.choices[0].message ? j.choices[0].message.content : null; } catch (e) {}
       const parsed = firstJson(content);
-      attempts.push({ provider: p.id, model: p.model, n: i + 1, status, ms, ok: !!parsed });
-      if (parsed) return { provider: p.id, model: p.model, latencyMs: ms, parsed, attempts, raw: String(content || '').slice(0, 2000) };
+      attempts.push({ provider: p.id, model: p.model, attempt: attempt + 1, status, ms, ok: !!parsed, bodyHead: parsed ? null : String(text).slice(0, 200) });
+      if (parsed) return { parsed, provider: p.id, model: p.model, latencyMs: ms, attempts };
       const retryable = !status || status === 429 || status === 402 || status >= 500;
-      if (status === 402) { const m = /retry after (\d+)/i.exec(text); if (m) await sleep(Math.min(60000, (Number(m[1]) + 3) * 1000)); }
-      if (!retryable) break; // خطأ دائم عند هذا المزود: انتقل للتالي
+      if (!retryable || attempt === 1) break;
+      let wait = 20000;
+      if (status === 402 || status === 429) { const m = /retry after (\d+)/i.exec(text); if (m) wait = Math.min(70000, (Number(m[1]) + 5) * 1000); }
+      attempts.push({ provider: p.id, backoffMs: wait });
+      await sleep(wait);
     }
   }
-  return { attempts, parsed: null };
+  return { parsed: null, attempts };
 }
 
 const AI_SYS = 'أنت محرر أخبار عربي في غرفة أخبار. مهمتك تجميع العناوين التي تغطي الحدث نفسه في قصة واحدة. لا تخترع أي معلومة غير موجودة في العناوين. أعد JSON فقط بدون أي نص خارجه.';
@@ -219,40 +238,55 @@ async function worker() {
 }
 await Promise.all(Array.from({ length: CONC }, worker));
 
-/* تحليل آلي: نداء واحد لكل دورة */
+/* تحليل آلي: دفعات صغيرة، نداء واحد كل ~55 ثانية، وأقصى 4 نداءات في الدورة */
 const AI_SKIP = new Set(['رياضة', 'فن', 'منوعات']);
-const LIFESTYLE = /حيلة|طريقة|وصفة|أبراج|بالصور|صور |فيديو|نصائح|تفسير|أسباب|علامات|مشاهير|فنانة|زواج|طلاق|ديكور|مطبخ|رجيم|تخسيس/;
+const LIFESTYLE = /حيلة|طريقة|وصفة|أبراج|بالصور|فيديو|نصائح|تفسير|علامات|مشاهير|فنانة|زواج|طلاق|ديكور|مطبخ|رجيم|تخسيس/;
 const aiItems = items
   .filter(it => !AI_SKIP.has(it.cat) && !LIFESTYLE.test(it.title))
-  .slice(0, AI_INPUT_MAX);
+  .slice(0, AI_BATCH * AI_CALLS);
 
-let analysis = { status: 'unavailable', at: null, stories: [], attempts: [], reason: null };
-if (aiItems.length >= 8) {
-  const res = await aiCall([{ role: 'system', content: AI_SYS }, { role: 'user', content: aiUser(aiItems) }]);
-  const rawStories = res.parsed && Array.isArray(res.parsed.stories) ? res.parsed.stories : [];
-  const stories = rawStories.map((s, idx) => {
-    const idxs = (Array.isArray(s.sources) ? s.sources : []).map(n => Number(n) - 1).filter(n => n >= 0 && n < aiItems.length);
-    const its = idxs.map(n => aiItems[n]).filter(Boolean);
-    if (!its.length || !s.story) return null;
-    return {
-      id: 'st' + idx,
-      story: String(s.story).slice(0, 200),
-      category: String(s.category || 'أخرى').slice(0, 20),
-      what: String(s.what || '').slice(0, 300),
-      benefit: String(s.benefit || '').slice(0, 300),
-      next: String(s.next || '').slice(0, 300),
-      itemIds: its.map(x => x.id),
-      sources: [...new Set(its.map(x => x.srcName))],
-      latest: Math.max(...its.map(x => x.ts || 0))
-    };
-  }).filter(Boolean);
-  if (stories.length) {
-    analysis = { status: 'ok', provider: res.provider, model: res.model, latencyMs: res.latencyMs, at: new Date().toISOString(), attempts: res.attempts, stories, raw: res.raw };
-  } else {
-    analysis = { status: 'unavailable', at: new Date().toISOString(), stories: [], attempts: res.attempts, reason: 'لم يعد الموديل JSON صالحاً' };
+let prev = null;
+try { prev = JSON.parse(await readFile('data/official.json', 'utf8')); } catch (e) {}
+
+let stories = [], attempts = [], used = null, batches = 0;
+if (aiItems.length >= 6) {
+  for (let b = 0; b * AI_BATCH < aiItems.length; b++) {
+    if (b > 0) await sleep(AI_GAP);
+    const batch = aiItems.slice(b * AI_BATCH, (b + 1) * AI_BATCH);
+    batches++;
+    const res = await aiCall([{ role: 'system', content: AI_SYS }, { role: 'user', content: aiUser(batch) }]);
+    attempts.push(...res.attempts);
+    if (!res.parsed) continue;
+    used = { provider: res.provider, model: res.model, latencyMs: res.latencyMs };
+    for (const st of (Array.isArray(res.parsed.stories) ? res.parsed.stories : [])) {
+      const text = String((st && st.story) || '').trim();
+      const idxs = (Array.isArray(st && st.sources) ? st.sources : []).map(n => Number(n) - 1).filter(n => n >= 0 && n < batch.length);
+      const its = idxs.map(n => batch[n]).filter(Boolean);
+      if (!text || !its.length || !st.what || !st.benefit || !st.next) continue;
+      stories.push({
+        id: 'st' + stories.length,
+        story: text.slice(0, 200),
+        category: String(st.category || 'أخرى').slice(0, 20),
+        what: String(st.what).slice(0, 300),
+        benefit: String(st.benefit).slice(0, 300),
+        next: String(st.next).slice(0, 300),
+        itemIds: its.map(x => x.id),
+        sources: [...new Set(its.map(x => x.srcName))],
+        latest: Math.max(...its.map(x => x.ts || 0))
+      });
+    }
   }
+}
+const seenT = new Set();
+stories = stories.filter(st => { const k = st.story.replace(/\s+/g, ' ').slice(0, 60); if (seenT.has(k)) return false; seenT.add(k); return true; });
+
+let analysis;
+if (stories.length) {
+  analysis = { status: 'ok', provider: used.provider, model: used.model, latencyMs: used.latencyMs, at: new Date().toISOString(), stories: stories.slice(0, 30), attempts, batches };
+} else if (prev && prev.analysis && (prev.analysis.stories || []).length) {
+  analysis = Object.assign({}, prev.analysis, { status: 'carried', carriedFrom: prev.generatedAt, attempts, batches, note: 'تعذر نداء الموديل في هذه الدورة، تُعرض قصص الدورة السابقة' });
 } else {
-  analysis.reason = 'لا توجد عناوين كافية للتحليل';
+  analysis = { status: 'unavailable', at: new Date().toISOString(), stories: [], attempts, batches, reason: 'لم يعد أي مزود JSON صالحاً' };
 }
 
 /* الموجز اليومي: أهم خمس قصص */

@@ -119,10 +119,10 @@ function extractArticle(html) {
 /* ---------- تحليل آلي: مزودون مجانيون بلا حساب، بمحاولات متدرجة ---------- */
 const AI_PROVIDERS = [
   { id: 'ovh', label: 'OVHcloud anonymous', url: 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions', model: 'Meta-Llama-3_3-70B-Instruct' },
-  { id: 'llm7', label: 'llm7.io anonymous', url: 'https://api.llm7.io/v1/chat/completions', model: 'gpt-4o-mini' },
-  { id: 'pollinations', label: 'Pollinations', url: 'https://text.pollinations.ai/openai', model: 'openai' }
+  { id: 'pollinations', label: 'Pollinations anonymous', url: 'https://text.pollinations.ai/openai', model: 'openai-fast' },
+  { id: 'llm7', label: 'llm7.io anonymous', url: 'https://api.llm7.io/v1/chat/completions', model: 'Qwen3.8-Flash' }
 ];
-const BACKOFF = [0, 12000, 35000];
+const BACKOFF = [0, 10000, 25000];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 function firstJson(text) {
@@ -158,7 +158,9 @@ async function aiCall(messages) {
       const parsed = firstJson(content);
       attempts.push({ provider: p.id, model: p.model, n: i + 1, status, ms, ok: !!parsed });
       if (parsed) return { provider: p.id, model: p.model, latencyMs: ms, parsed, attempts, raw: String(content || '').slice(0, 2000) };
-      if (status && status !== 429 && status < 500) break; // خطأ دائم عند هذا المزود: انتقل للتالي
+      const retryable = !status || status === 429 || status === 402 || status >= 500;
+      if (status === 402) { const m = /retry after (\d+)/i.exec(text); if (m) await sleep(Math.min(60000, (Number(m[1]) + 3) * 1000)); }
+      if (!retryable) break; // خطأ دائم عند هذا المزود: انتقل للتالي
     }
   }
   return { attempts, parsed: null };

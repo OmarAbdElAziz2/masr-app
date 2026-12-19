@@ -1,0 +1,22 @@
+name: AI probe
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Probe anonymous providers
+        run: node probe-ai.mjs
+      - name: Commit probe result
+        run: |
+          git config user.name "ai-probe-bot"
+          git config user.email "probe@local"
+          git add data/ai-probe.json
+          git commit -m "ai probe $(date -u +%FT%TZ)" || echo "nothing to commit"
+          git push

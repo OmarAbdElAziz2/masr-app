@@ -1,0 +1,495 @@
+'use strict';
+/* مصر اليوم — لوحة عمر. كل رقم وخبر على الشاشة يأتي من مصدر مذكور بجانبه. */
+
+const LS = 'misr.v2.';
+const CFG = {
+  fx: 'https://open.er-api.com/v6/latest/USD',
+  fxDaily: 'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@{d}/v1/currencies/usd.json',
+  gold: 'https://api.gold-api.com/price/XAU',
+  wx: { lat: 30.0444, lon: 31.2357, place: 'القاهرة' },
+  intervals: { fx: 5 * 60e3, wx: 10 * 60e3, news: 4 * 60e3 }
+};
+
+const SRC = [
+  { id:'masryalyoum', name:'المصري اليوم', cls:'indep', tag:'مصرية خاصة', stream:'eg', site:'https://www.almasryalyoum.com' },
+  { id:'youm7', name:'اليوم السابع', cls:'indep', tag:'مصرية خاصة', stream:'eg', site:'https://www.youm7.com' },
+  { id:'madamasr', name:'مدى مصر', cls:'indep', tag:'مصرية مستقلة', stream:'eg', site:'https://www.madamasr.com' },
+  { id:'shorouk', name:'الشروق', cls:'indep', tag:'مصرية مستقلة', stream:'eg', site:'https://www.shorouknews.com' },
+  { id:'ahram', name:'الأهرام', cls:'semi', tag:'شبه رسمية', stream:'eg', site:'https://www.ahram.org.eg' },
+  { id:'sis', name:'هيئة الاستعلامات', cls:'state', tag:'حكومية', stream:'eg', site:'https://www.sis.gov.eg' },
+  { id:'mfa', name:'وزارة الخارجية', cls:'state', tag:'حكومية', stream:'eg', site:'https://www.mfa.gov.eg' },
+  { id:'cnnar', name:'CNN بالعربية', cls:'foreign', tag:'أجنبية', stream:'world', site:'https://arabic.cnn.com' },
+  { id:'skyar', name:'سكاي نيوز عربية', cls:'arab', tag:'عربية', stream:'world', site:'https://www.skynewsarabia.com' },
+  { id:'aawsat', name:'الشرق الأوسط', cls:'arab', tag:'عربية', stream:'world', site:'https://aawsat.com' },
+  { id:'dw', name:'DW عربية', cls:'foreign', tag:'أجنبية', stream:'world', site:'https://www.dw.com/ar' },
+  { id:'bbcar', name:'بي بي سي عربية', cls:'foreign', tag:'أجنبية', stream:'world', site:'https://www.bbc.com/arabic' },
+  { id:'aljazeera', name:'الجزيرة', cls:'arab', tag:'عربية', stream:'world', site:'https://www.aljazeera.net' },
+  { id:'france24', name:'فرانس 24 عربية', cls:'foreign', tag:'أجنبية', stream:'world', site:'https://www.france24.com/ar' },
+  { id:'anadolu', name:'وكالة أناضول', cls:'foreign', tag:'أجنبية', stream:'world', site:'https://www.aa.com.tr/ar' },
+  { id:'las', name:'جامعة الدول العربية', cls:'official', tag:'إقليمي', stream:'world', site:'https://www.leagueofarabstates.net' }
+];
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = (n, d) => (n == null || !isFinite(n)) ? '—' : Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const clock = ts => new Date(ts).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+const ago = ts => {
+  if (!ts) return '—';
+  const m = Math.round((Date.now() - ts) / 60000);
+  if (m < 1) return 'الآن';
+  if (m < 60) return 'قبل ' + m + ' دقيقة';
+  const h = Math.round(m / 60);
+  if (h < 24) return 'قبل ' + h + ' ساعة';
+  return 'قبل ' + Math.round(h / 24) + ' يوم';
+};
+const srcById = id => SRC.find(s => s.id === id) || { id: id, name: id, tag: '', cls: 'foreign', stream: 'world', site: '#' };
+
+const state = {
+  view: 'brief', items: [], sources: [], analysis: null, brief: [], gen: null, counts: null,
+  fx: null, fxHist: null, gold: null, wx: null, air: null, status: {}, ts: {},
+  openSrc: null, q: '', cat: 'all', outlet: 'all', range: 'all', sort: 'new', recent: []
+};
+const ui = { text: 17, stream: 'all', recent: [] };
+
+/* ---------- أدوات ---------- */
+const normAr = s => String(s || '').toLowerCase()
+  .replace(/[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g, '')
+  .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/گ/g, 'ك').replace(/ڤ/g, 'ف');
+
+const fetchJson = async (url, ms = 14000) => {
+  const c = new AbortController(); const t = setTimeout(() => c.abort(), ms);
+  try { const r = await fetch(url, { signal: c.signal, cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); }
+  finally { clearTimeout(t); }
+};
+
+function loadCache() {
+  try {
+    const c = JSON.parse(localStorage.getItem(LS + 'cache') || 'null');
+    if (c && c.items && c.items.length) {
+      state.items = c.items; state.sources = c.sources || []; state.analysis = c.analysis || null;
+      state.brief = c.brief || []; state.gen = c.gen || null; state.counts = c.counts || null; state.cacheAt = c.at || 0;
+    }
+    const s = JSON.parse(localStorage.getItem(LS + 'state') || 'null');
+    if (s) { state.fx = s.fx || null; state.fxHist = s.fxHist || null; state.gold = s.gold || null; state.wx = s.wx || null; state.air = s.air || null; }
+    const u = JSON.parse(localStorage.getItem(LS + 'ui') || 'null');
+    if (u) { Object.assign(ui, u); state.recent = u.recent || []; }
+  } catch (e) {}
+}
+function saveCache() {
+  try { localStorage.setItem(LS + 'cache', JSON.stringify({ items: state.items.slice(0, 160), sources: state.sources, analysis: state.analysis, brief: state.brief, gen: state.gen, counts: state.counts, at: Date.now() })); } catch (e) {}
+}
+function saveState() {
+  try {
+    localStorage.setItem(LS + 'state', JSON.stringify({ fx: state.fx, fxHist: state.fxHist, gold: state.gold, wx: state.wx, air: state.air }));
+    localStorage.setItem(LS + 'ui', JSON.stringify({ text: ui.text, stream: ui.stream, recent: state.recent }));
+  } catch (e) {}
+}
+
+/* ---------- السوق ---------- */
+async function refreshFx() {
+  const j = await fetchJson(CFG.fx);
+  if (!j || j.result !== 'success' || !j.rates) throw new Error('bad payload');
+  const ts = (j.time_last_update_unix ? j.time_last_update_unix * 1000 : Date.now());
+  state.fx = { usd: j.rates.EGP, eur: j.rates.EUR ? j.rates.EGP / j.rates.EUR : null, sar: j.rates.SAR ? j.rates.EGP / j.rates.SAR : null, ts: ts, provider: 'open.er-api.com' };
+  state.ts.fx = Date.now();
+  try {
+    const today = await fetchJson(CFG.fxDaily.replace('{d}', 'latest'));
+    const prev = new Date(today.date + 'T00:00:00Z'); prev.setUTCDate(prev.getUTCDate() - 1);
+    const y = await fetchJson(CFG.fxDaily.replace('{d}', prev.toISOString().slice(0, 10)));
+    const u = today.usd || {}, p = y.usd || {};
+    state.fxHist = { date: today.date, prevDate: prev.toISOString().slice(0, 10),
+      usd: (u.egp && p.egp) ? { now: u.egp, prev: p.egp } : null,
+      eur: (u.eur && p.eur) ? { now: u.eur, prev: p.eur } : null,
+      sar: (u.sar && p.sar) ? { now: u.sar, prev: p.sar } : null };
+  } catch (e) {}
+  saveState();
+}
+function fxChange(key) {
+  const h = state.fxHist; if (!h || !h[key] || !h[key].prev || h.date === h.prevDate) return null;
+  return (h[key].now - h[key].prev) / h[key].prev * 100;
+}
+const OZ_G = 31.1034768;
+async function refreshGold() {
+  const j = await fetchJson(CFG.gold);
+  if (!j || !j.price) throw new Error('bad payload');
+  state.gold = { usdOz: j.price, ts: Date.parse(j.updatedAt || '') || Date.now(), provider: 'gold-api.com' };
+  state.ts.gold = Date.now(); saveState();
+}
+const goldGram = (karat, egp) => (state.gold && egp) ? state.gold.usdOz / OZ_G * (karat / 24) * egp : null;
+
+/* ---------- الطقس ---------- */
+const WMO = { 0:['صافٍ','☀️'],1:['صافٍ غالبًا','🌤️'],2:['غيوم متفرقة','⛅'],3:['غائم','☁️'],45:['شبورة','🌫️'],48:['شبورة متجمدة','🌫️'],51:['رذاذ خفيف','🌦️'],53:['رذاذ','🌦️'],55:['رذاذ كثيف','🌦️'],61:['مطر خفيف','🌧️'],63:['مطر','🌧️'],65:['مطر غزير','🌧️'],71:['ثلج خفيف','🌨️'],73:['ثلج','🌨️'],75:['ثلج غزير','🌨️'],80:['زخات مطر','🌦️'],81:['زخات قوية','🌧️'],82:['زخات عنيفة','⛈️'],95:['عاصفة رعدية','⛈️'],96:['عاصفة مع برد','⛈️'],99:['عاصفة شديدة','⛈️'] };
+const wmo = c => WMO[c] || ['—','•'];
+const DIRS = ['شمال','شمال شرق','شرق','جنوب شرق','جنوب','جنوب غرب','غرب','شمال غرب'];
+const dirName = d => DIRS[Math.round(((d || 0) % 360) / 45) % 8];
+function dustLabel(pm10) {
+  if (pm10 == null) return { t: '—', c: 'dim' };
+  if (pm10 < 50) return { t: 'منخفض', c: 'up' };
+  if (pm10 < 100) return { t: 'متوسط', c: 'flat' };
+  if (pm10 < 200) return { t: 'مرتفع (أتربة)', c: 'down' };
+  return { t: 'شديد (عاصفة ترابية)', c: 'down' };
+}
+async function refreshWeather() {
+  const { lat, lon } = CFG.wx;
+  const u = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon +
+    '&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m,is_day' +
+    '&hourly=temperature_2m,apparent_temperature,precipitation_probability,weather_code,wind_speed_10m,relative_humidity_2m' +
+    '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,uv_index_max,sunrise,sunset' +
+    '&timezone=Africa%2FCairo&forecast_days=7';
+  const j = await fetchJson(u, 16000);
+  if (!j || !j.current) throw new Error('bad payload');
+  state.wx = { current: j.current, hourly: j.hourly, daily: j.daily, ts: Date.now(), provider: 'Open-Meteo' };
+  state.ts.wx = Date.now();
+  try {
+    const a = await fetchJson('https://air-quality-api.open-meteo.com/v1/air-quality?latitude=' + lat + '&longitude=' + lon + '&current=pm10,pm2_5,dust,uv_index&timezone=Africa%2FCairo', 14000);
+    state.air = { current: a.current, ts: Date.now() }; state.ts.air = Date.now();
+  } catch (e) {}
+  saveState();
+}
+
+/* ---------- الأخبار (من الخادم) ---------- */
+async function refreshOfficial() {
+  const r = await fetch('./data/official.json?t=' + Date.now(), { cache: 'no-store' });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const j = await r.json();
+  state.items = (j.items || []).map(it => ({ ...it, ts: it.ts || Date.parse(it.pub) || 0, cat: it.cat || 'أخرى' }));
+  state.sources = j.sources || [];
+  state.analysis = j.analysis || null;
+  state.brief = j.brief || [];
+  state.gen = j.generatedAt ? Date.parse(j.generatedAt) : null;
+  state.counts = j.counts || null;
+  state.cacheAt = Date.now();
+  saveCache();
+}
+
+/* ---------- فهرسة ---------- */
+function itemById(id) { return state.items.find(i => i.id === id); }
+function storyOf(itemId) { const a = state.analysis; if (!a || !a.stories) return null; return a.stories.find(s => (s.itemIds || []).includes(itemId)) || null; }
+function importance(item) { const s = storyOf(item.id); return s ? (s.sources || []).length : 0; }
+function storyById(id) { return ((state.analysis && state.analysis.stories) || []).find(s => s.id === id) || null; }
+const CAT_ORDER = ['سياسة', 'اقتصاد', 'أمن', 'خارجية', 'دولي', 'رياضة', 'فن', 'صحة', 'تكنولوجيا', 'منوعات', 'أخرى'];
+
+/* ---------- واجهة ---------- */
+function aiBadge() { return '<span class="badge ai">تحليل آلي</span>'; }
+
+function cardHtml(it) {
+  const s = srcById(it.src);
+  const snip = it.extracted ? String(it.body || '').slice(0, 150) : (it.desc || '');
+  const thumb = it.img ? '<img class="thumb" src="' + esc(it.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '';
+  return '<article class="card" data-act="open" data-id="' + esc(it.id) + '">' + thumb +
+    '<div class="body"><h3>' + esc(it.title) + '</h3>' +
+    '<div class="meta"><span class="badge">' + esc(s.name) + '</span><span>' + esc(s.tag) + '</span><span>·</span><span>' + ago(it.ts) + '</span>' +
+    (it.extracted ? '<span class="badge">نص كامل</span>' : '') + '</div>' +
+    (snip ? '<div class="snippet">' + esc(snip) + '</div>' : '') +
+    '</div></article>';
+}
+
+function renderBrief() {
+  const a = state.analysis;
+  const cards = state.brief || [];
+  let html = '<div class="wrap">';
+  html += '<div class="sec-head"><h2>موجز اليوم</h2><span class="hint">' + (state.gen ? 'تحديث ' + clock(state.gen) + ' · ' + ago(state.gen) : '—') + '</span></div>';
+  if (a && a.status === 'ok' && cards.length) {
+    html += '<div class="row" style="margin-bottom:10px">' + aiBadge() + '<span class="small dim">' + esc(a.model || '') + ' · ' + (a.stories || []).length + ' قصة من ' + state.items.length + ' خبر</span></div>';
+    html += cards.map(c => '<article class="card" data-act="story" data-id="' + esc(c.storyId || '') + '"><div class="story">' +
+      '<div class="top"><span class="badge">' + esc(c.category || 'أخرى') + '</span>' + aiBadge() + '</div>' +
+      '<h3>' + esc(c.story) + '</h3><p>' + esc(c.line || '') + '</p>' +
+      '<div class="foot"><span class="srcs">' + (c.sourceCount || (c.sources || []).length) + ' مصدر · ' + esc((c.sources || []).slice(0, 3).join('، ')) + '</span><span class="badge gold">التفاصيل</span></div>' +
+      '</div></article>').join('');
+  } else {
+    html += '<div class="reader-note">التحليل الآلي غير متاح في هذه الدورة' + (a && a.reason ? ' (' + esc(a.reason) + ')' : '') + '. الأخبار نفسها محدَّثة بالكامل بالأسفل — التحليل يتعطل، الخبر لا.</div>';
+    html += state.items.slice().sort((x, y) => y.ts - x.ts).slice(0, 5).map(it => cardHtml(it)).join('');
+  }
+  if (state.wx && state.wx.current) {
+    const c = state.wx.current, w = wmo(c.weather_code);
+    html += '<div class="sec-head"><h2>الطقس الآن</h2><span class="hint">' + esc(CFG.wx.place) + '</span></div>';
+    html += '<div class="card" data-act="go" data-view="weather"><div class="pad row" style="justify-content:space-between">' +
+      '<div><div style="font-size:26px;font-weight:700">' + num(c.temperature_2m, 0) + '°</div><div class="small muted">' + esc(w[0]) + ' · محسوسة ' + num(c.apparent_temperature, 0) + '°</div></div>' +
+      '<div style="font-size:34px">' + w[1] + '</div></div></div>';
+  }
+  html += '<div class="sec-head"><h2>آخر الأخبار</h2><span class="hint">' + state.items.length + ' خبر من ' + (state.counts ? state.counts.sourcesOk : state.sources.filter(s => s.ok).length) + ' مصدر</span></div>';
+  html += state.items.slice().sort((x, y) => y.ts - x.ts).slice(0, 6).map(it => cardHtml(it)).join('');
+  html += '</div>';
+  return html;
+}
+
+function renderNews() {
+  const streams = { all: 'الكل', eg: 'مصر', world: 'العالم' };
+  let list = state.items.slice();
+  if (ui.stream !== 'all') list = list.filter(i => (srcById(i.src).stream || 'world') === ui.stream);
+  if (state.cat !== 'all') list = list.filter(i => i.cat === state.cat);
+  list.sort((a, b) => b.ts - a.ts);
+  const cats = ['all'].concat(CAT_ORDER.filter(c => state.items.some(i => i.cat === c)));
+  let html = '<div class="wrap">';
+  html += '<div class="seg">' + Object.keys(streams).map(k => '<button data-act="stream" data-v="' + k + '" class="' + (ui.stream === k ? 'on' : '') + '">' + streams[k] + '</button>').join('') + '</div>';
+  html += '<div class="chips">' + cats.map(c => '<button data-act="cat" data-v="' + esc(c) + '" class="' + (state.cat === c ? 'on' : '') + '">' + (c === 'all' ? 'كل الأقسام' : esc(c)) + '</button>').join('') + '</div>';
+  html += list.length ? list.map(it => cardHtml(it)).join('') : '<div class="empty">لا أخبار في هذا القسم الآن.</div>';
+  html += '</div>';
+  return html;
+}
+
+function renderSources() {
+  const ok = state.sources.filter(s => s.ok);
+  const bad = state.sources.filter(s => !s.ok);
+  let html = '<div class="wrap">';
+  html += '<div class="sec-head"><h2>المصادر</h2><span class="hint">' + ok.length + ' يعمل · ' + bad.length + ' غير متاح</span></div>';
+  if (bad.length) {
+    html += '<div class="card"><div class="pad"><div class="small" style="color:var(--red);font-weight:700;margin-bottom:8px">مصادر غير متاحة الآن (لا نضع بديلاً عنها)</div>' +
+      bad.map(s => '<div class="row" style="justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)"><span>' + esc(s.name) + '</span><span class="small dim">' + esc(s.note || ('HTTP ' + s.http)) + '</span></div>').join('') +
+      '</div></div>';
+  }
+  for (const s of ok) {
+    const items = state.items.filter(i => i.src === s.id).sort((a, b) => b.ts - a.ts);
+    const isOpen = state.openSrc === s.id;
+    const withText = items.filter(i => i.extracted).length;
+    html += '<div class="srcblock' + (isOpen ? ' open' : '') + '">' +
+      '<div class="head" data-act="src" data-id="' + esc(s.id) + '">' +
+      '<div class="nm"><strong>' + esc(s.name) + '</strong><span>' + esc(s.tag) + ' · نص كامل ' + withText + '/' + items.length + '</span></div>' +
+      '<div class="row"><span class="ct">' + items.length + '</span><span class="badge">' + (isOpen ? 'إغلاق' : 'فتح') + '</span></div>' +
+      '</div>';
+    if (isOpen) html += '<div class="items">' + (items.length ? items.map(it => cardHtml(it)).join('') : '<div class="empty">لا عناصر.</div>') + '</div>';
+    html += '</div>';
+  }
+  html += '</div>';
+  return html;
+}
+
+function matchQuery(it, q) {
+  if (!q) return true;
+  const hay = normAr([it.title, it.body || '', it.desc || '', srcById(it.src).name, it.cat].join(' '));
+  return q.split(/\s+/).filter(Boolean).every(w => hay.includes(normAr(w)));
+}
+function searchList() {
+  const q = state.q.trim();
+  const now = Date.now();
+  const span = state.range === 'day' ? 24 * 3600e3 : state.range === '3d' ? 3 * 24 * 3600e3 : state.range === 'week' ? 7 * 24 * 3600e3 : 0;
+  let list = state.items.filter(it => matchQuery(it, q));
+  if (state.outlet !== 'all') list = list.filter(it => it.src === state.outlet);
+  if (state.cat !== 'all') list = list.filter(it => it.cat === state.cat);
+  if (span) list = list.filter(it => now - it.ts <= span);
+  list.sort((a, b) => state.sort === 'imp' ? (importance(b) - importance(a)) || (b.ts - a.ts) : b.ts - a.ts);
+  return list;
+}
+function resultsHtml() {
+  const list = searchList();
+  const q = state.q.trim();
+  let html = '<div class="sec-head"><h2>' + (q ? 'نتائج البحث' : 'كل الأخبار') + '</h2><span class="hint">' + list.length + ' نتيجة</span></div>';
+  if (!list.length) return html + '<div class="empty">لا نتائج مطابقة. جرّب كلمة أقصر أو أزل الفلاتر.</div>';
+  return html + list.slice(0, 80).map(it => {
+    const s = srcById(it.src);
+    return '<article class="card" data-act="open" data-id="' + esc(it.id) + '"><div class="body"><h3>' + esc(it.title) + '</h3>' +
+      '<div class="meta"><span class="badge">' + esc(s.name) + '</span><span class="badge">' + esc(it.cat) + '</span><span>' + ago(it.ts) + '</span>' + (it.extracted ? '<span class="badge">نص كامل</span>' : '') + '</div></div></article>';
+  }).join('');
+}
+function renderSearch() {
+  const outlets = state.sources.filter(s => s.ok);
+  let html = '<div class="wrap">';
+  html += '<div class="sec-head"><h2>البحث</h2><span class="hint">في العناوين والنصوص الكاملة</span></div>';
+  html += '<div class="field"><span class="dim">⌕</span><input id="q" type="search" inputmode="search" placeholder="كلمة أو اسم…" value="' + esc(state.q) + '"><button data-act="clear" class="dim" style="font-size:16px">✕</button></div>';
+  html += '<div class="selects">' +
+    '<select id="f-outlet"><option value="all">كل المصادر</option>' + outlets.map(s => '<option value="' + esc(s.id) + '"' + (state.outlet === s.id ? ' selected' : '') + '>' + esc(s.name) + '</option>').join('') + '</select>' +
+    '<select id="f-cat"><option value="all">كل الأقسام</option>' + CAT_ORDER.map(c => '<option value="' + esc(c) + '"' + (state.cat === c ? ' selected' : '') + '>' + esc(c) + '</option>').join('') + '</select>' +
+    '<select id="f-range"><option value="all">كل التواريخ</option><option value="day"' + (state.range === 'day' ? ' selected' : '') + '>آخر 24 ساعة</option><option value="3d"' + (state.range === '3d' ? ' selected' : '') + '>آخر 3 أيام</option><option value="week"' + (state.range === 'week' ? ' selected' : '') + '>آخر أسبوع</option></select>' +
+    '</div>';
+  html += '<div class="seg"><button data-act="sort" data-v="new" class="' + (state.sort === 'new' ? 'on' : '') + '">الأحدث</button><button data-act="sort" data-v="imp" class="' + (state.sort === 'imp' ? 'on' : '') + '">الأهم (عدد المصادر)</button></div>';
+  if (state.recent.length) html += '<div class="chips">' + state.recent.map(r => '<button data-act="recent" data-v="' + esc(r) + '">' + esc(r) + '</button>').join('') + '</div>';
+  html += '<div id="results">' + resultsHtml() + '</div></div>';
+  return html;
+}
+
+function chipHtml(label, value, sub, cls) {
+  return '<div class="chip"><div class="lbl">' + esc(label) + '</div><div class="val">' + esc(value) + '</div><div class="chg ' + (cls || 'flat') + '">' + esc(sub || '') + '</div></div>';
+}
+function renderStrip() {
+  const el = $('#rate-strip'); if (!el) return;
+  const f = state.fx, g = state.gold;
+  const chg = k => { const v = fxChange(k); return v == null ? '' : (v > 0 ? '▲ ' : v < 0 ? '▼ ' : '') + num(Math.abs(v), 2) + '%'; };
+  const chgCls = k => { const v = fxChange(k); return v == null ? 'flat' : v > 0 ? 'up' : v < 0 ? 'down' : 'flat'; };
+  const g21 = goldGram(21, f && f.usd);
+  let h = '';
+  h += chipHtml('دولار / جنيه', f ? num(f.usd, 2) : '—', f ? chg('usd') + ' ' + ago(f.ts) : 'غير متاح', chgCls('usd'));
+  h += chipHtml('يورو / جنيه', f ? num(f.eur, 2) : '—', f ? chg('eur') : 'غير متاح', chgCls('eur'));
+  h += chipHtml('ريال / جنيه', f ? num(f.sar, 2) : '—', f ? chg('sar') : 'غير متاح', chgCls('sar'));
+  h += chipHtml('ذهب عيار 21', g21 ? num(g21, 0) + ' ج' : '—', g ? 'أونصة ' + num(g.usdOz, 0) + '$ · ' + ago(g.ts) : 'غير متاح');
+  el.innerHTML = h;
+}
+function renderMarket() {
+  const f = state.fx, g = state.gold;
+  let html = '<div class="wrap">';
+  html += '<div class="sec-head"><h2>السوق</h2><span class="hint">' + (f ? esc(f.provider) + ' · ' + clock(f.ts) : 'جارٍ التحميل') + '</span></div>';
+  html += '<div class="card"><div class="pad">';
+  html += '<div class="row" style="justify-content:space-between;padding:8px 0"><span>الدولار الأمريكي</span><strong style="font-size:19px">' + num(f && f.usd, 2) + ' ج</strong></div>';
+  html += '<div class="row" style="justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)"><span>اليورو</span><strong style="font-size:19px">' + num(f && f.eur, 2) + ' ج</strong></div>';
+  html += '<div class="row" style="justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)"><span>الريال السعودي</span><strong style="font-size:19px">' + num(f && f.sar, 2) + ' ج</strong></div>';
+  html += '</div></div>';
+  html += '<div class="sec-head"><h2>الذهب</h2><span class="hint">' + (g ? 'أونصة ' + num(g.usdOz, 0) + '$ · ' + ago(g.ts) : 'غير متاح') + '</span></div>';
+  html += '<div class="card"><div class="pad">' + [24, 22, 21, 18].map(k => {
+    const v = goldGram(k, f && f.usd);
+    return '<div class="row" style="justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><span>عيار ' + k + '</span><strong style="font-size:19px">' + (v ? num(v, 0) + ' ج' : '—') + '</strong></div>';
+  }).join('') + '<div class="small dim" style="margin-top:10px">سعر الجرام محسوب من سعر الأونصة العالمي وسعر الدولار، وليس سعر الصاغة المحلي.</div></div></div>';
+  html += '</div>';
+  return html;
+}
+
+function renderWeather() {
+  const w = state.wx;
+  let html = '<div class="wrap">';
+  if (!w) return html + '<div class="empty">جارٍ تحميل الطقس…</div></div>';
+  const c = w.current, cur = wmo(c.weather_code);
+  const d = w.daily || {}, days = (d.time || []).slice(0, 7);
+  html += '<div class="sec-head"><h2>الطقس · ' + esc(CFG.wx.place) + '</h2><span class="hint">' + ago(w.ts) + '</span></div>';
+  html += '<div class="card"><div class="pad">' +
+    '<div class="row" style="justify-content:space-between;align-items:flex-start">' +
+    '<div><div style="font-size:44px;font-weight:700;line-height:1">' + num(c.temperature_2m, 0) + '°</div>' +
+    '<div class="muted" style="margin-top:4px">' + esc(cur[0]) + ' · محسوسة ' + num(c.apparent_temperature, 0) + '°</div></div>' +
+    '<div style="font-size:52px;line-height:1">' + cur[1] + '</div></div>' +
+    '<div class="row" style="margin-top:14px;gap:14px">' +
+    '<span class="small muted">رطوبة ' + num(c.relative_humidity_2m, 0) + '%</span>' +
+    '<span class="small muted">ريح ' + num(c.wind_speed_10m, 0) + ' كم/س ' + dirName(c.wind_direction_10m) + '</span>' +
+    '<span class="small muted">هبات ' + num(c.wind_gusts_10m, 0) + '</span></div>' +
+    (state.air && state.air.current ? '<div class="row" style="margin-top:10px"><span class="small muted">أتربة PM10 ' + num(state.air.current.pm10, 0) + ' · ' + dustLabel(state.air.current.pm10).t + '</span></div>' : '') +
+    '</div></div>';
+  html += '<div class="sec-head"><h2>سبعة أيام</h2><span class="hint">' + esc(w.provider || '') + '</span></div>';
+  html += '<div class="card"><div class="pad">' + days.map((t, i) => {
+    const ww = wmo((d.weather_code || [])[i]);
+    return '<div class="row" style="justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)">' +
+      '<span style="min-width:88px">' + new Date(t + 'T12:00:00').toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric' }) + '</span>' +
+      '<span>' + ww[1] + ' <span class="small muted">' + esc(ww[0]) + '</span></span>' +
+      '<span class="small"><strong>' + num((d.temperature_2m_max || [])[i], 0) + '°</strong> / <span class="dim">' + num((d.temperature_2m_min || [])[i], 0) + '°</span></span></div>';
+  }).join('') + '</div></div></div>';
+  return html;
+}
+
+/* ---------- الشاشات ---------- */
+function openReader(id) {
+  const it = itemById(id); if (!it) return;
+  const s = srcById(it.src);
+  const paras = (it.extracted && it.body) ? it.body.split(/\n{1,}/).filter(Boolean).map(p => '<p>' + esc(p) + '</p>').join('') : '';
+  const html = '<div class="reader-bar"><button class="back" data-act="close-reader">→</button><span class="t">' + esc(s.name) + '</span>' +
+    '<span class="sizebtns"><button data-act="font" data-v="-1">أ-</button><button data-act="font" data-v="1">أ+</button></span></div>' +
+    '<div class="reader-body">' +
+    '<div class="row" style="margin-bottom:10px"><span class="badge">' + esc(s.name) + '</span><span class="badge">' + esc(s.tag) + '</span><span class="small dim">' + ago(it.ts) + ' · ' + clock(it.ts) + '</span></div>' +
+    '<h1>' + esc(it.title) + '</h1>' +
+    (it.img ? '<img class="lead" src="' + esc(it.img) + '" alt="" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
+    (paras ? '<div class="txt">' + paras + '</div>' : '<div class="reader-note">لم نتمكن من جلب نص هذا المقال من الموقع.' + (it.desc ? '<br><br>' + esc(it.desc) : '') + '</div>') +
+    '<a class="btn" href="' + esc(it.link) + '" target="_blank" rel="noopener">اقرأ الأصل في ' + esc(s.name) + ' ↗</a>' +
+    '<div class="small dim" style="margin-top:12px;text-align:center">' + (it.extracted ? 'النص مقتطف من صفحة المقال (حتى ' + num(it.bodyChars || 0, 0) + ' حرف).' : 'النص الكامل متاح على الموقع الأصلي فقط.') + '</div>' +
+    '</div>';
+  const el = $('#reader'); el.innerHTML = html; el.hidden = false; el.scrollTop = 0;
+}
+function openStory(id) {
+  const s = storyById(id); if (!s) return;
+  const a = state.analysis || {};
+  const its = (s.itemIds || []).map(itemById).filter(Boolean);
+  const html = '<div class="reader-bar"><button class="back" data-act="close-story">→</button><span class="t">قصة من عدة مصادر</span>' + aiBadge() + '</div>' +
+    '<div class="reader-body">' +
+    '<div class="row" style="margin-bottom:10px"><span class="badge">' + esc(s.category) + '</span>' + aiBadge() + '<span class="small dim">' + esc(a.model || '') + ' · ' + ago(Date.parse(a.at || 0) || 0) + '</span></div>' +
+    '<h1>' + esc(s.story) + '</h1>' +
+    '<div class="an"><div class="q">ما حدث</div><div class="a">' + esc(s.what) + '</div></div>' +
+    '<div class="an"><div class="q">من يستفيد ومن يخسر</div><div class="a">' + esc(s.benefit) + '</div></div>' +
+    '<div class="an"><div class="q">ما بعد ذلك</div><div class="a">' + esc(s.next) + '</div></div>' +
+    '<div class="reader-note">هذا تحليل آلي مبني على عناوين المصادر أدناه فقط، وقد يخطئ. الخبر الأصلي هو المرجع.</div>' +
+    '<div class="sec-head"><h2>المصادر (' + its.length + ')</h2></div>' +
+    its.map(it => { const src = srcById(it.src); return '<article class="card" data-act="open" data-id="' + esc(it.id) + '"><div class="body"><h3>' + esc(it.title) + '</h3><div class="meta"><span class="badge">' + esc(src.name) + '</span><span>' + ago(it.ts) + '</span></div></div></article>'; }).join('') +
+    '</div>';
+  const el = $('#story'); el.innerHTML = html; el.hidden = false; el.scrollTop = 0;
+}
+function openSheet() {
+  const ok = state.sources.filter(s => s.ok), bad = state.sources.filter(s => !s.ok);
+  const a = state.analysis || {};
+  const html = '<div class="inner"><div class="grab"></div><div class="pad">' +
+    '<div class="row" style="justify-content:space-between"><h3>حالة المصادر</h3><button class="badge" data-act="close-sheet">إغلاق ✕</button></div>' +
+    '<div class="small muted" style="margin:10px 0">آخر بناء للبيانات: ' + (state.gen ? clock(state.gen) + ' · ' + ago(state.gen) : '—') + '</div>' +
+    '<div class="small muted">التحليل الآلي: ' + (a.status === 'ok' ? 'يعمل · ' + esc(a.model || '') + ' · ' + num(a.latencyMs || 0, 0) + ' مللي' : 'غير متاح' + (a.reason ? ' (' + esc(a.reason) + ')' : '')) + '</div>' +
+    '<div class="sec-head"><h2>يعمل (' + ok.length + ')</h2></div>' +
+    ok.map(s => '<div class="row" style="justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><span><span class="dot ok"></span> ' + esc(s.name) + '</span><span class="small dim">' + (s.count || 0) + ' خبر · نص ' + (s.bodyOk || 0) + '</span></div>').join('') +
+    '<div class="sec-head"><h2>غير متاح (' + bad.length + ')</h2></div>' +
+    (bad.length ? bad.map(s => '<div class="row" style="justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><span><span class="dot bad"></span> ' + esc(s.name) + '</span><span class="small dim">' + esc(s.note || ('HTTP ' + s.http)) + '</span></div>').join('') : '<div class="small dim">لا شيء</div>') +
+    '</div></div>';
+  const el = $('#sheet'); el.innerHTML = html; el.hidden = false;
+}
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(() => { t.hidden = true; }, 3000); }
+
+/* ---------- الرسم ---------- */
+function render() {
+  const v = state.view;
+  const html = v === 'brief' ? renderBrief() : v === 'news' ? renderNews() : v === 'sources' ? renderSources() : v === 'search' ? renderSearch() : v === 'market' ? renderMarket() : renderWeather();
+  $('#view').innerHTML = html;
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+  renderStrip();
+  const sub = $('#brand-sub');
+  if (sub) sub.textContent = state.gen ? 'آخر تحديث ' + clock(state.gen) + ' · ' + state.items.length + ' خبر' : 'جارٍ التحميل…';
+  document.documentElement.style.setProperty('--read', ui.text + 'px');
+  if (v === 'search') {
+    const q = $('#q');
+    if (q) {
+      q.addEventListener('input', () => { state.q = q.value; $('#results').innerHTML = resultsHtml(); });
+      q.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); remember(q.value); q.blur(); } });
+      $('#f-outlet').addEventListener('change', e => { state.outlet = e.target.value; $('#results').innerHTML = resultsHtml(); });
+      $('#f-cat').addEventListener('change', e => { state.cat = e.target.value; $('#results').innerHTML = resultsHtml(); });
+      $('#f-range').addEventListener('change', e => { state.range = e.target.value; $('#results').innerHTML = resultsHtml(); });
+    }
+  }
+}
+function remember(q) {
+  const v = String(q || '').trim();
+  if (!v) return;
+  state.recent = [v].concat(state.recent.filter(x => x !== v)).slice(0, 6);
+  saveState();
+  render();
+}
+
+/* ---------- الأحداث ---------- */
+document.addEventListener('click', e => {
+  const tab = e.target.closest('.tab');
+  if (tab) { state.view = tab.dataset.view; window.scrollTo(0, 0); render(); return; }
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const act = el.dataset.act, id = el.dataset.id, v = el.dataset.v;
+  if (act === 'open') openReader(id);
+  else if (act === 'story') openStory(id);
+  else if (act === 'close-reader') $('#reader').hidden = true;
+  else if (act === 'close-story') $('#story').hidden = true;
+  else if (act === 'close-sheet') $('#sheet').hidden = true;
+  else if (act === 'src') { state.openSrc = state.openSrc === id ? null : id; render(); }
+  else if (act === 'stream') { ui.stream = v; saveState(); render(); }
+  else if (act === 'cat') { state.cat = v; render(); }
+  else if (act === 'sort') { state.sort = v; render(); }
+  else if (act === 'recent') { state.q = v; render(); }
+  else if (act === 'clear') { state.q = ''; render(); }
+  else if (act === 'go') { state.view = v; render(); }
+  else if (act === 'font') { ui.text = Math.max(14, Math.min(23, ui.text + Number(v))); saveState(); document.documentElement.style.setProperty('--read', ui.text + 'px'); }
+});
+$('#btn-refresh').addEventListener('click', () => refreshAll(true));
+$('#btn-status').addEventListener('click', openSheet);
+$('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') $('#sheet').hidden = true; });
+
+/* ---------- التحديث ---------- */
+async function refreshAll(manual) {
+  state.status = {};
+  await Promise.allSettled([
+    refreshFx().catch(e => { state.status.fx = String(e.message || e); }),
+    refreshGold().catch(e => { state.status.gold = String(e.message || e); }),
+    refreshWeather().catch(e => { state.status.wx = String(e.message || e); }),
+    refreshOfficial().catch(e => { state.status.news = String(e.message || e); })
+  ]);
+  render();
+  if (manual) {
+    const bad = Object.keys(state.status);
+    toast(bad.length ? 'تم التحديث · تعذر: ' + bad.join('، ') : 'تم التحديث');
+  }
+}
+function schedule() {
+  setInterval(() => refreshOfficial().then(render).catch(() => {}), CFG.intervals.news);
+  setInterval(() => refreshFx().then(render).catch(() => {}), CFG.intervals.fx);
+  setInterval(() => refreshWeather().then(render).catch(() => {}), CFG.intervals.wx);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshOfficial().then(render).catch(() => {}); });
+}
+
+/* ---------- البدء ---------- */
+loadCache();
+document.documentElement.style.setProperty('--read', ui.text + 'px');
+render();
+refreshAll(false);
+schedule();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});

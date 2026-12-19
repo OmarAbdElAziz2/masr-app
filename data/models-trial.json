@@ -1,0 +1,31 @@
+{
+ "startedAt": "2026-12-19T17:44:23.057Z",
+ "steps": [],
+ "catalog": {
+  "error": "SyntaxError: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
+ },
+ "model": "openai/gpt-4o-mini",
+ "modelFoundInCatalog": false,
+ "picked": 20,
+ "pickedSample": [
+  {
+   "src": "المصري اليوم",
+   "title": "مفاتيح الكهرباء البيضاء اصفرّت مع الوقت؟.. أسباب تغير لون البلاستيك وحيلة لتنظيفها دون تلف",
+   "pub": "Sat, 19 Dec 2026 03:14:48 +0200"
+  },
+  {
+   "src": "المصري اليوم",
+   "title": "جيهان الشماشرجي عن انتقادات زواجها: «مش فاهمة العيب في إن واحدة عندها 40 سنة تتجوز»",
+   "pub": "Sat, 19 Dec 2026 03:01:00 +0200"
+  },
+  {
+   "src": "المصري اليوم",
+   "title": "محاكمة 50 متهمًا بالانضمام لجماعة إرهابية بالتجمع الخامس اليوم",
+   "pub": "Sat, 19 Dec 2026 02:58:40 +0200"
+  }
+ ],
+ "status": 200,
+ "durationMs": 180,
+ "rawBody": "OK\r\n",
+ "bodyParseError": "SyntaxError: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
+}

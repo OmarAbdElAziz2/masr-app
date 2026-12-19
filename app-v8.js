@@ -189,8 +189,9 @@ function renderBrief() {
   const cards = state.brief || [];
   let html = '<div class="wrap">';
   html += '<div class="sec-head"><h2>موجز اليوم</h2><span class="hint">' + (state.gen ? 'تحديث ' + clock(state.gen) + ' · ' + ago(state.gen) : '—') + '</span></div>';
-  if (a && a.status === 'ok' && cards.length) {
+  if (a && (a.status === 'ok' || a.status === 'carried') && cards.length) {
     html += '<div class="row" style="margin-bottom:10px">' + aiBadge() + '<span class="small dim">' + esc(a.model || '') + ' · ' + (a.stories || []).length + ' قصة من ' + state.items.length + ' خبر</span></div>';
+    if (a.status === 'carried') html += '<div class="reader-note">التحليل المعروض من الدورة السابقة (' + (a.carriedFrom ? ago(Date.parse(a.carriedFrom)) : '—') + ') لأن نداء الموديل لم يكتمل في هذه الدورة. الأخبار محدَّثة.</div>';
     html += cards.map(c => '<article class="card" data-act="story" data-id="' + esc(c.storyId || '') + '"><div class="story">' +
       '<div class="top"><span class="badge">' + esc(c.category || 'أخرى') + '</span>' + aiBadge() + '</div>' +
       '<h3>' + esc(c.story) + '</h3><p>' + esc(c.line || '') + '</p>' +
@@ -383,14 +384,14 @@ function openStory(id) {
   const its = (s.itemIds || []).map(itemById).filter(Boolean);
   const html = '<div class="reader-bar"><button class="back" data-act="close-story">→</button><span class="t">قصة من عدة مصادر</span>' + aiBadge() + '</div>' +
     '<div class="reader-body">' +
-    '<div class="row" style="margin-bottom:10px"><span class="badge">' + esc(s.category) + '</span>' + aiBadge() + '<span class="small dim">' + esc(a.model || '') + ' · ' + ago(Date.parse(a.at || 0) || 0) + '</span></div>' +
+    '<div class="row" style="margin-bottom:10px"><span class="badge">' + esc(s.category) + '</span>' + aiBadge() + '<span class="small dim">' + esc(a.model || '') + ' · ' + ago(Date.parse(a.at || 0) || 0) + (a.status === 'carried' ? ' · من الدورة السابقة' : '') + '</span></div>' +
     '<h1>' + esc(s.story) + '</h1>' +
     '<div class="an"><div class="q">ما حدث</div><div class="a">' + esc(s.what) + '</div></div>' +
     '<div class="an"><div class="q">من يستفيد ومن يخسر</div><div class="a">' + esc(s.benefit) + '</div></div>' +
     '<div class="an"><div class="q">ما بعد ذلك</div><div class="a">' + esc(s.next) + '</div></div>' +
     '<div class="reader-note">هذا تحليل آلي مبني على عناوين المصادر أدناه فقط، وقد يخطئ. الخبر الأصلي هو المرجع.</div>' +
     '<div class="sec-head"><h2>المصادر (' + its.length + ')</h2></div>' +
-    its.map(it => { const src = srcById(it.src); return '<article class="card" data-act="open" data-id="' + esc(it.id) + '"><div class="body"><h3>' + esc(it.title) + '</h3><div class="meta"><span class="badge">' + esc(src.name) + '</span><span>' + ago(it.ts) + '</span></div></div></article>'; }).join('') +
+    (its.length ? its.map(it => { const src = srcById(it.src); return '<article class="card" data-act="open" data-id="' + esc(it.id) + '"><div class="body"><h3>' + esc(it.title) + '</h3><div class="meta"><span class="badge">' + esc(src.name) + '</span><span>' + ago(it.ts) + '</span></div></div></article>'; }).join('') : '<div class="reader-note">المصادر التي غطّت القصة: ' + esc((s.sources || []).join('، ')) + '. الأخبار المرتبطة بها لم تعد في قائمة هذه الدورة.</div>') +
     '</div>';
   const el = $('#story'); el.innerHTML = html; el.hidden = false; el.scrollTop = 0;
 }

@@ -202,7 +202,7 @@ function aiUser(items) {
     'أعد JSON فقط بهذا الشكل:\n' +
     '{"stories":[{"story":"عنوان مختصر للحدث بالعربية الفصحى","sources":[1,4,9],"category":"سياسة|اقتصاد|أمن|خارجية|رياضة|فن|صحة|تكنولوجيا|أخرى","what":"جملة واحدة: ما الذي حدث","benefit":"جملة واحدة: من يستفيد ومن يخسر","next":"جملة واحدة: ما المتوقع بعد ذلك"}]}\n' +
     'قواعد: sources أرقام العناوين فقط. كل جملة قصيرة ومباشرة. لا تخترع أسماء أو أرقاماً أو نتائج غير موجودة في العناوين.\n' +
-    'اجمع كل العناوين التي تخص الحدث نفسه في قصة واحدة، ولا تُنشئ قصة لعنوان منفرد إلا إذا كان خبراً مستقلاً لا يشبه غيره.';
+    'اجمع كل العناوين التي تخص الحدث نفسه في قصة واحدة. كل عنوان يجب أن يظهر في قصة واحدة على الأقل: لا تترك أي عنوان بدون قصة، وأضفه إلى أقرب قصة في نفس الدفعة بدل تركه.';
 }
 
 /* ---------- التشغيل ---------- */
@@ -261,34 +261,55 @@ let prev = null;
 try { prev = JSON.parse(await readFile('data/official.json', 'utf8')); } catch (e) {}
 
 let stories = [], attempts = [], used = null, batches = 0, failedBatches = 0;
-if (aiItems.length >= 6) {
-  for (let b = 0; b * AI_BATCH < aiItems.length; b++) {
-    if (b > 0) await sleep(AI_GAP);
-    const batch = aiItems.slice(b * AI_BATCH, (b + 1) * AI_BATCH);
-    batches++;
-    const res = await aiCall([{ role: 'system', content: AI_SYS }, { role: 'user', content: aiUser(batch) }]);
-    attempts.push(...res.attempts);
-    if (!res.parsed) { failedBatches++; continue; }
-    used = { provider: res.provider, model: res.model, latencyMs: res.latencyMs };
-    for (const st of (Array.isArray(res.parsed.stories) ? res.parsed.stories : [])) {
-      const text = String((st && st.story) || '').trim();
-      const idxs = (Array.isArray(st && st.sources) ? st.sources : []).map(n => Number(n) - 1).filter(n => n >= 0 && n < batch.length);
-      const its = idxs.map(n => batch[n]).filter(Boolean);
-      if (!text || !its.length || !st.what || !st.benefit || !st.next) continue;
-      stories.push({
-        id: 'st' + stories.length,
-        story: text.slice(0, 200),
-        category: String(st.category || 'أخرى').slice(0, 20),
-        what: String(st.what).slice(0, 300),
-        benefit: String(st.benefit).slice(0, 300),
-        next: String(st.next).slice(0, 300),
-        itemIds: its.map(x => x.id),
-        sources: [...new Set(its.map(x => x.srcName))],
-        latest: Math.max(...its.map(x => x.ts || 0))
-      });
-    }
+
+function absorb(parsed, batch) {
+  for (const st of (Array.isArray(parsed.stories) ? parsed.stories : [])) {
+    const text = String((st && st.story) || '').trim();
+    const idxs = (Array.isArray(st && st.sources) ? st.sources : []).map(n => Number(n) - 1).filter(n => n >= 0 && n < batch.length);
+    const its = idxs.map(n => batch[n]).filter(Boolean);
+    if (!text || !its.length || !st.what || !st.benefit || !st.next) continue;
+    stories.push({
+      id: 'st' + stories.length,
+      story: text.slice(0, 200),
+      category: String(st.category || 'أخرى').slice(0, 20),
+      what: String(st.what).slice(0, 300),
+      benefit: String(st.benefit).slice(0, 300),
+      next: String(st.next).slice(0, 300),
+      itemIds: its.map(x => x.id),
+      sources: [...new Set(its.map(x => x.srcName))],
+      latest: Math.max(...its.map(x => x.ts || 0))
+    });
   }
 }
+
+async function runBatch(batch, extraNote) {
+  batches++;
+  const user = aiUser(batch) + (extraNote ? '\n' + extraNote : '');
+  const res = await aiCall([{ role: 'system', content: AI_SYS }, { role: 'user', content: user }]);
+  attempts.push(...res.attempts);
+  if (!res.parsed) { failedBatches++; return; }
+  used = { provider: res.provider, model: res.model, latencyMs: res.latencyMs };
+  absorb(res.parsed, batch);
+}
+
+if (aiItems.length >= 6) {
+  for (let b = 0; b * AI_BATCH < aiItems.length; b++) {
+    if (batches > 0) await sleep(AI_GAP);
+    await runBatch(aiItems.slice(b * AI_BATCH, (b + 1) * AI_BATCH));
+  }
+  /* مرور ثانٍ على العناوين التي بقيت بلا قصة */
+  let covNow = new Set(stories.flatMap(st => st.itemIds));
+  let leftovers = aiItems.filter(it => !covNow.has(it.id));
+  let extra = 0;
+  while (leftovers.length >= 2 && extra < 2) {
+    await sleep(AI_GAP);
+    extra++;
+    await runBatch(leftovers.slice(0, 12), 'ملاحظة: هذه عناوين لم تُدرج في قصة بعد. أنشئ لها قصصاً أو أضفها إلى قصص موجودة، ولا تترك أي عنوان بدون قصة.');
+    covNow = new Set(stories.flatMap(st => st.itemIds));
+    leftovers = aiItems.filter(it => !covNow.has(it.id));
+  }
+}
+
 const seenT = new Set();
 stories = stories.filter(st => { const k = st.story.replace(/\s+/g, ' ').slice(0, 60); if (seenT.has(k)) return false; seenT.add(k); return true; });
 

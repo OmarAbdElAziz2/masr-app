@@ -16,8 +16,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Fetch official feeds
-        run: node scripts/fetch-official.mjs
+      - name: Fetch news feeds
+        run: node reader.mjs
       - name: Commit if changed
         run: |
           git config user.name "official-feeds-bot"
@@ -26,6 +26,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "no change"
           else
-            git commit -m "official feeds $(date -u +%FT%TZ)"
+            git commit -m "feeds $(date -u +%FT%TZ)"
             git push
           fi

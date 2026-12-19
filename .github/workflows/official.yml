@@ -27,5 +27,8 @@ jobs:
             echo "no change"
           else
             git commit -m "feeds $(date -u +%FT%TZ)"
-            git push
+            for i in 1 2 3 4 5; do
+              git pull --rebase --autostash origin main && git push && break
+              sleep 5
+            done
           fi

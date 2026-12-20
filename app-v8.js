@@ -26,7 +26,18 @@ const SRC = [
   { id:'aljazeera', name:'الجزيرة', cls:'arab', tag:'عربية', stream:'world', site:'https://www.aljazeera.net' },
   { id:'france24', name:'فرانس 24 عربية', cls:'foreign', tag:'أجنبية', stream:'world', site:'https://www.france24.com/ar' },
   { id:'anadolu', name:'وكالة أناضول', cls:'foreign', tag:'أجنبية', stream:'world', site:'https://www.aa.com.tr/ar' },
-  { id:'las', name:'جامعة الدول العربية', cls:'official', tag:'إقليمي', stream:'world', site:'https://www.leagueofarabstates.net' }
+  { id:'las', name:'جامعة الدول العربية', cls:'official', tag:'إقليمي', stream:'world', site:'https://www.lasportal.org' },
+  { id:'ahramen', name:'Ahram Online', cls:'semi', tag:'شبه رسمية', stream:'eg', site:'https://english.ahram.org.eg' },
+  { id:'masrawy', name:'مصراوي', cls:'indep', tag:'مصرية خاصة', stream:'eg', site:'https://www.masrawy.com' },
+  { id:'dostor', name:'الدستور', cls:'indep', tag:'مصرية مستقلة', stream:'eg', site:'https://www.dostor.org' },
+  { id:'watan', name:'الوطن', cls:'indep', tag:'مصرية خاصة', stream:'eg', site:'https://www.elwatannews.com' },
+  { id:'akhbarelyom', name:'أخبار اليوم', cls:'semi', tag:'شبه رسمية', stream:'eg', site:'https://www.akhbarelyom.com' },
+  { id:'wafd', name:'الوفد', cls:'indep', tag:'مصرية خاصة', stream:'eg', site:'https://www.alwafd.news' },
+  { id:'bawaba', name:'البوابة نيوز', cls:'indep', tag:'مصرية خاصة', stream:'eg', site:'https://www.albawabhnews.com' },
+  { id:'elfagr', name:'الفجر', cls:'indep', tag:'مصرية خاصة', stream:'eg', site:'https://www.elfagr.org' },
+  { id:'veto', name:'فيتو', cls:'indep', tag:'مصرية خاصة', stream:'eg', site:'https://www.vetogate.com' },
+  { id:'sada', name:'صدى البلد', cls:'indep', tag:'مصرية خاصة', stream:'eg', site:'https://www.elbalad.news' },
+  { id:'rosa', name:'روزاليوسف', cls:'indep', tag:'مصرية خاصة', stream:'eg', site:'https://www.rosaelyoussef.com' }
 ];
 
 const $ = s => document.querySelector(s);
@@ -42,7 +53,7 @@ const ago = ts => {
   if (h < 24) return 'قبل ' + h + ' ساعة';
   return 'قبل ' + Math.round(h / 24) + ' يوم';
 };
-const srcById = id => SRC.find(s => s.id === id) || { id: id, name: id, tag: '', cls: 'foreign', stream: 'world', site: '#' };
+const srcById = id => SRC.find(s => s.id === id) || (state.sources || []).find(s => s.id === id) || { id: id, name: id, tag: '', cls: 'foreign', stream: 'world', site: '#' };
 
 const state = {
   view: 'brief', items: [], sources: [], analysis: null, brief: [], gen: null, counts: null,
@@ -245,7 +256,7 @@ function renderSources() {
     const withText = items.filter(i => i.extracted).length;
     html += '<div class="srcblock' + (isOpen ? ' open' : '') + '">' +
       '<div class="head" data-act="src" data-id="' + esc(s.id) + '">' +
-      '<div class="nm"><strong>' + esc(s.name) + '</strong><span>' + esc(s.tag) + ' · نص كامل ' + withText + '/' + items.length + '</span></div>' +
+      '<div class="nm"><strong>' + esc(s.name) + '</strong><span>' + esc(s.tag) + ' · نص كامل ' + withText + '/' + items.length + (s.scraped ? ' · سكرابر' : '') + '</span></div>' +
       '<div class="row"><span class="ct">' + items.length + '</span><span class="badge">' + (isOpen ? 'إغلاق' : 'فتح') + '</span></div>' +
       '</div>';
     if (isOpen) html += '<div class="items">' + (items.length ? items.map(it => cardHtml(it)).join('') : '<div class="empty">لا عناصر.</div>') + '</div>';

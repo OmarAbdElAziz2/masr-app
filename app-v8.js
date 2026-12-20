@@ -190,43 +190,59 @@ function aiBadge() { return '<span class="badge ai">تحليل آلي</span>'; }
 
 function cardHtml(it) {
   const s = srcById(it.src);
-  const snip = it.extracted ? String(it.body || '').slice(0, 150) : (it.desc || '');
-  const thumb = it.img ? '<img class="thumb" src="' + esc(it.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '';
-  return '<article class="card" data-act="open" data-id="' + esc(it.id) + '">' + thumb +
-    '<div class="body"><h3>' + esc(it.title) + '</h3>' +
-    '<div class="meta"><span class="badge">' + esc(s.name) + '</span><span>' + esc(s.tag) + '</span><span>·</span><span>' + ago(it.ts) + '</span>' +
-    (it.extracted ? '<span class="badge">نص كامل</span>' : '') + '</div>' +
-    (snip ? '<div class="snippet">' + esc(snip) + '</div>' : '') +
-    '</div></article>';
+  const thumb = it.img ? '<img src="' + esc(it.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '';
+  return '<article class="row-item' + (it.img ? '' : ' noimg') + '" data-act="open" data-id="' + esc(it.id) + '">' +
+    '<div><h3>' + esc(it.title) + '</h3>' +
+    '<div class="meta"><span>' + esc(s.name) + '</span><span>·</span><span>' + ago(it.ts) + '</span>' +
+    (it.extracted ? '<span>· نص كامل</span>' : '') + '</div></div>' + thumb + '</article>';
+}
+
+function heroHtml(c) {
+  const its = (c.itemIds || []).map(itemById).filter(Boolean);
+  const withImg = its.filter(i => i.img);
+  const img = withImg.length ? withImg[0].img : null;
+  const body = '<div class="hero-body"><h1>' + esc(c.story) + '</h1>' +
+    (c.line ? '<p>' + esc(c.line) + '</p>' : '') +
+    '<div class="meta"><span class="badge gold">' + esc(c.category || 'أخرى') + '</span>' +
+    '<span>' + (c.sourceCount || (c.sources || []).length) + ' مصدر</span>' +
+    (c.latest ? '<span>· ' + ago(c.latest) + '</span>' : '') + '</div></div>';
+  return '<article class="hero' + (img ? '' : ' noimg') + '" data-act="story" data-id="' + esc(c.storyId || '') + '">' +
+    (img ? '<div class="hero-img"><img src="' + esc(img) + '" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></div>' : '') +
+    body + '</article>';
+}
+function subHtml(c) {
+  const its = (c.itemIds || []).map(itemById).filter(Boolean);
+  const img = its.map(i => i.img).find(Boolean);
+  return '<article class="sub' + (img ? '' : ' noimg') + '" data-act="story" data-id="' + esc(c.storyId || '') + '">' +
+    '<div><h3>' + esc(c.story) + '</h3><div class="meta"><span>' + esc(c.category || 'أخرى') + '</span><span>·</span><span>' +
+    (c.sourceCount || (c.sources || []).length) + ' مصدر</span>' + (c.latest ? '<span>· ' + ago(c.latest) + '</span>' : '') + '</div></div>' +
+    (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '</article>';
 }
 
 function renderBrief() {
   const a = state.analysis;
-  const cards = state.brief || [];
-  let html = '<div class="wrap">';
-  html += '<div class="sec-head"><h2>موجز اليوم</h2><span class="hint">' + (state.gen ? 'تحديث ' + clock(state.gen) + ' · ' + ago(state.gen) : '—') + '</span></div>';
-  if (a && (a.status === 'ok' || a.status === 'carried') && cards.length) {
-    html += '<div class="row" style="margin-bottom:10px">' + aiBadge() + '<span class="small dim">' + esc(a.model || '') + ' · ' + (a.stories || []).length + ' قصة من ' + state.items.length + ' خبر</span></div>';
-    if (a.status === 'carried') html += '<div class="reader-note">التحليل المعروض من الدورة السابقة (' + (a.carriedFrom ? ago(Date.parse(a.carriedFrom)) : '—') + ') لأن نداء الموديل لم يكتمل في هذه الدورة. الأخبار محدَّثة.</div>';
-    html += cards.map(c => '<article class="card" data-act="story" data-id="' + esc(c.storyId || '') + '"><div class="story">' +
-      '<div class="top"><span class="badge">' + esc(c.category || 'أخرى') + '</span>' + aiBadge() + '</div>' +
-      '<h3>' + esc(c.story) + '</h3><p>' + esc(c.line || '') + '</p>' +
-      '<div class="foot"><span class="srcs">' + (c.sourceCount || (c.sources || []).length) + ' مصدر · ' + esc((c.sources || []).slice(0, 3).join('، ')) + '</span><span class="badge gold">التفاصيل</span></div>' +
-      '</div></article>').join('');
+  const cards = (state.brief || []).slice();
+  let html = '';
+  const live = a && (a.status === 'ok' || a.status === 'carried') && cards.length;
+
+  if (live) {
+    const hero = cards[0];
+    const subs = cards.slice(1, 4);
+    const restCards = cards.slice(4);
+    html += heroHtml(hero);
+    if (subs.length) html += '<div class="subs">' + subs.map(subHtml).join('') + '</div>';
+    const used = new Set(cards.flatMap(c => c.itemIds || []));
+    const feed = state.items.slice().sort((x, y) => y.ts - x.ts).filter(it => !used.has(it.id)).slice(0, 14);
+    if (restCards.length) html += '<div class="sec-head"><h2>قصص أخرى</h2><span class="hint">' + restCards.length + '</span></div><div class="list">' + restCards.map(c => subHtml(c)).join('') + '</div>';
+    html += '<div class="sec-head"><h2>آخر الأخبار</h2><span class="hint">' + state.items.length + ' خبر · ' + (state.counts ? state.counts.sourcesOk : state.sources.filter(x => x.ok).length) + ' مصدر</span></div>';
+    html += '<div class="list">' + (feed.length ? feed.map(cardHtml).join('') : '<div class="empty">لا أخبار جديدة بعد.</div>') + '</div>';
+    if (a.status === 'carried') html += '<div class="reader-note">القصص المعروضة من الدورة السابقة (' + (a.carriedFrom ? ago(Date.parse(a.carriedFrom)) : '—') + ') لأن نداء الموديل لم يكتمل في هذه الدورة. الأخبار محدَّثة.</div>';
   } else {
-    html += '<div class="reader-note">التحليل الآلي غير متاح في هذه الدورة' + (a && a.reason ? ' (' + esc(a.reason) + ')' : '') + '. الأخبار نفسها محدَّثة بالكامل بالأسفل — التحليل يتعطل، الخبر لا.</div>';
-    html += state.items.slice().sort((x, y) => y.ts - x.ts).slice(0, 5).map(it => cardHtml(it)).join('');
+    const feed = state.items.slice().sort((x, y) => y.ts - x.ts);
+    if (a && a.status && a.status !== 'ok') html += '<div class="reader-note">التحليل الآلي غير متاح في هذه الدورة' + (a.reason ? ' (' + esc(a.reason) + ')' : '') + '. الأخبار نفسها محدَّثة — التحليل يتعطل، الخبر لا.</div>';
+    html += '<div class="sec-head"><h2>آخر الأخبار</h2><span class="hint">' + feed.length + ' خبر</span></div>';
+    html += '<div class="list">' + (feed.length ? feed.slice(0, 24).map(cardHtml).join('') : '<div class="empty">جارٍ تحميل الأخبار…</div>') + '</div>';
   }
-  if (state.wx && state.wx.current) {
-    const c = state.wx.current, w = wmo(c.weather_code);
-    html += '<div class="sec-head"><h2>الطقس الآن</h2><span class="hint">' + esc(CFG.wx.place) + '</span></div>';
-    html += '<div class="card" data-act="go" data-view="weather"><div class="pad row" style="justify-content:space-between">' +
-      '<div><div style="font-size:26px;font-weight:700">' + num(c.temperature_2m, 0) + '°</div><div class="small muted">' + esc(w[0]) + ' · محسوسة ' + num(c.apparent_temperature, 0) + '°</div></div>' +
-      '<div style="font-size:34px">' + w[1] + '</div></div></div>';
-  }
-  html += '<div class="sec-head"><h2>آخر الأخبار</h2><span class="hint">' + state.items.length + ' خبر من ' + (state.counts ? state.counts.sourcesOk : state.sources.filter(s => s.ok).length) + ' مصدر</span></div>';
-  html += state.items.slice().sort((x, y) => y.ts - x.ts).slice(0, 6).map(it => cardHtml(it)).join('');
-  html += '</div>';
   return html;
 }
 
@@ -626,9 +642,31 @@ function openSheet() {
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(() => { t.hidden = true; }, 3000); }
 
 /* ---------- الرسم ---------- */
+function renderMore() {
+  const ok = state.sources.filter(s => s.ok).length, bad = state.sources.length - ok;
+  let html = '<div class="wrap">';
+  html += '<div class="sec-head"><h2>المزيد</h2><span class="hint">' + state.items.length + ' خبر · ' + ok + ' مصدر يعمل</span></div>';
+  html += '<div class="menu">' +
+    '<button data-act="go" data-view="sources"><span class="lbl"><span class="ic">❏</span>المصادر</span><span class="arw">' + ok + ' يعمل · ' + bad + ' غير متاح ›</span></button>' +
+    '<button data-act="go" data-view="search"><span class="lbl"><span class="ic">⌕</span>البحث</span><span class="arw">›</span></button>' +
+    '<button data-act="go" data-view="weather"><span class="lbl"><span class="ic">☀</span>الطقس</span><span class="arw">›</span></button>' +
+    '<button data-act="go" data-view="market"><span class="lbl"><span class="ic">₤</span>السوق والحاسبة</span><span class="arw">›</span></button>' +
+    '</div>';
+  if (state.wx && state.wx.current) {
+    const c = state.wx.current, w = wmo(c.weather_code);
+    html += '<div class="sec-head"><h2>الطقس الآن</h2><span class="hint">' + esc(CFG.wx.place) + '</span></div>';
+    html += '<div class="card" data-act="go" data-view="weather"><div class="pad row" style="justify-content:space-between">' +
+      '<div><div style="font-size:26px;font-weight:800">' + num(c.temperature_2m, 0) + '°</div><div class="small muted">' + esc(w[0]) + ' · محسوسة ' + num(c.apparent_temperature, 0) + '°</div></div>' +
+      '<div style="font-size:32px">' + w[1] + '</div></div></div>';
+  }
+  html += '<div class="small dim" style="padding:6px 16px 0">مصر اليوم — كل خبر بجانبه مصدره. التحليل الآلي يُجمع من العناوين ولا يضيف معلومة غير منشورة.</div>';
+  html += '</div>';
+  return html;
+}
+
 function render() {
   const v = state.view;
-  const html = v === 'brief' ? renderBrief() : v === 'news' ? renderNews() : v === 'sources' ? renderSources() : v === 'search' ? renderSearch() : v === 'market' ? renderMarket() : renderWeather();
+  const html = v === 'brief' ? renderBrief() : v === 'news' ? renderNews() : v === 'sources' ? renderSources() : v === 'search' ? renderSearch() : v === 'market' ? renderMarket() : v === 'more' ? renderMore() : renderWeather();
   $('#view').innerHTML = html;
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.view === v));
   renderStrip();

@@ -343,7 +343,6 @@ function renderStrip() {
   let h = '';
   h += chipHtml('دولار', f ? num(f.usd, 2) : '—', f ? chg('usd') : 'غير متاح', chgCls('usd'));
   h += chipHtml('يورو', f ? num(f.eur, 2) : '—', f ? chg('eur') : '', chgCls('eur'));
-  h += chipHtml('ريال', f ? num(f.sar, 2) : '—', f ? chg('sar') : '', chgCls('sar'));
   h += chipHtml('ذهب ٢١', g21 ? num(g21, 0) : '—', g ? num(g.usdOz, 0) + '$' : '', 'flat');
   el.innerHTML = h;
 }

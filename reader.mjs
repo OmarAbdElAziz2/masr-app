@@ -223,7 +223,58 @@ await Promise.all(FEEDS.map(async ([id, name, cls, tag, stream, feed, site]) => 
   sources.push(rec);
 }));
 
-sources.sort((a, b) => FEEDS.findIndex(f => f[0] === a.id) - FEEDS.findIndex(f => f[0] === b.id));
+/* ---------- دمج السكرابر: المواقع التي لا تعطي RSS ---------- */
+/* scraper.mjs يكتب data/scraped.json قبل هذا الملف في نفس دورة العمل.
+   المصدر الذي فشل في RSS ويوجد له سكرابر ناجح يُعلَّم ok ويأخذ عناصره،
+   والمصدر الجديد كلياً (لا RSS عنده من الأصل) يُضاف إلى قائمة المصادر. */
+let scrapeInfo = null;
+try {
+  scrapeInfo = JSON.parse(await readFile('data/scraped.json', 'utf8'));
+} catch (e) { scrapeInfo = null; }
+
+const scrapedOrder = new Map();
+if (scrapeInfo && Array.isArray(scrapeInfo.sources)) {
+  scrapeInfo.sources.forEach((sc, i) => scrapedOrder.set(sc.id, i));
+  for (const sc of scrapeInfo.sources) {
+    const rec = sources.find(x => x.id === sc.id);
+    if (rec) {
+      if (sc.ok) {
+        rec.ok = true; rec.count = sc.count; rec.scraped = sc.route; rec.note = null;
+        rec.bodyTried = rec.bodyTried || 0; rec.bodyOk = rec.bodyOk || 0;
+      } else {
+        const last = (sc.tried || []).slice(-1)[0];
+        rec.note = (rec.note ? rec.note + ' · ' : '') + 'سكرابر: ' + (last ? (last.note || last.http || 'فشل') : 'فشل');
+      }
+    } else if (sc.ok) {
+      sources.push({ id: sc.id, name: sc.name, cls: sc.cls, tag: sc.tag, stream: sc.stream, site: sc.site, ok: true, http: 0, count: sc.count, bodyTried: 0, bodyOk: 0, scraped: sc.route });
+    }
+  }
+  const feedOk = new Set(sources.filter(x => x.ok && !x.scraped).map(x => x.id));
+  const have = new Set(items.map(it => it.link));
+  const perSrc = new Map();
+  let added = 0;
+  for (const it of (scrapeInfo.items || [])) {
+    if (!it.link || !it.title || have.has(it.link)) continue;
+    const src = sources.find(x => x.id === it.src);
+    if (!src || !src.ok) continue;
+    if (feedOk.has(it.src)) continue;
+    const n = perSrc.get(it.src) || 0;
+    if (n >= 10) continue;
+    perSrc.set(it.src, n + 1);
+    have.add(it.link);
+    items.push({ src: it.src, srcName: it.name || it.srcName, cls: it.cls, tag: it.tag, stream: it.stream, title: it.title, link: it.link, ts: it.ts || 0, desc: it.desc || '', img: it.img || null, scraped: it.via || 'scrape' });
+    added++;
+  }
+  console.log('scraper: +' + added + ' خبر من ' + sources.filter(x => x.scraped).length + ' مصدر مسكوب');
+}
+
+sources.sort((a, b) => {
+  const ia = FEEDS.findIndex(f => f[0] === a.id);
+  const ib = FEEDS.findIndex(f => f[0] === b.id);
+  const ka = ia >= 0 ? ia : 100 + (scrapedOrder.get(a.id) ?? 0);
+  const kb = ib >= 0 ? ib : 100 + (scrapedOrder.get(b.id) ?? 0);
+  return ka - kb;
+});
 
 items.sort((a, b) => b.ts - a.ts);
 items = items.map(it => ({ ...it, id: hash(it.link), cat: category(it.title) }));
@@ -292,7 +343,8 @@ async function runBatch(batch, extraNote) {
   absorb(res.parsed, batch);
 }
 
-if (aiItems.length >= 6) {
+const NO_AI = process.env.MASR_NO_AI === '1';
+if (!NO_AI && aiItems.length >= 6) {
   for (let b = 0; b * AI_BATCH < aiItems.length; b++) {
     if (batches > 0) await sleep(AI_GAP);
     await runBatch(aiItems.slice(b * AI_BATCH, (b + 1) * AI_BATCH));

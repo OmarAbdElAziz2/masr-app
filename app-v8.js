@@ -10,7 +10,7 @@ const CFG = {
   fxTable: 'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/egp.json',
   fxFallback: 'https://open.er-api.com/v6/latest/EGP',
   /* عنوان واجهة التعليقات على Vercel. فارغ = التعليقات مخفية بلطف حتى يُربط الخادم. */
-  commentsApi: '',
+  commentsApi: 'https://masr-app.vercel.app',
   wx: { lat: 30.0444, lon: 31.2357, place: 'القاهرة' },
   intervals: { fx: 5 * 60e3, wx: 10 * 60e3, news: 4 * 60e3 }
 };

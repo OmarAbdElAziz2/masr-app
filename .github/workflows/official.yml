@@ -11,11 +11,16 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      # السكرابر أولاً: المواقع التي لا تعطي RSS. لو فشل لا نوقف الأخبار كلها.
+      - name: Scrape outlets without RSS
+        continue-on-error: true
+        run: node scraper.mjs
       - name: Fetch news feeds
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -24,7 +29,7 @@ jobs:
         run: |
           git config user.name "official-feeds-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/official.json
+          git add data/official.json data/scraped.json
           if git diff --cached --quiet; then
             echo "no change"
           else

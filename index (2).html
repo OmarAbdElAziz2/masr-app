@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=5">
+<meta name="theme-color" content="#070b14">
+<meta name="description" content="مصر اليوم — لوحة عمر: الأخبار، الموجز، السوق والطقس من مصادر معلنة.">
+<title>مصر اليوم — لوحة عمر</title>
+<link rel="manifest" href="./app.webmanifest">
+<link rel="icon" href="./logo-192.png">
+<link rel="apple-touch-icon" href="./logo-192.png">
+<link rel="stylesheet" href="./styles.css?v=20261220f">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <div class="brand-text">
+        <strong>مصر اليوم</strong>
+        <small id="brand-sub">جارٍ التحميل…</small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="btn-refresh" aria-label="تحديث">⟳</button>
+      <button class="icon-btn" id="btn-status" aria-label="حالة المصادر">⚑</button>
+    </div>
+  </header>
+
+  <div class="rate-strip" id="rate-strip"></div>
+
+  <main id="view"></main>
+
+  <nav class="tabbar" id="tabbar">
+    <button class="tab" data-view="brief"><span class="ic">◧</span><span>الرئيسية</span></button>
+    <button class="tab" data-view="news"><span class="ic">▤</span><span>الأخبار</span></button>
+    <button class="tab" data-view="market"><span class="ic">₤</span><span>السوق</span></button>
+    <button class="tab" data-view="more"><span class="ic">☰</span><span>المزيد</span></button>
+  </nav>
+</div>
+
+<section id="reader" class="screen" hidden aria-label="قراءة المقال"></section>
+<section id="story" class="screen" hidden aria-label="تفاصيل القصة"></section>
+<section id="sheet" class="sheet" hidden aria-label="حالة المصادر"></section>
+<div id="toast" class="toast" hidden></div>
+<footer class="credit">تصميم وتطوير: عمر</footer>
+
+<script src="./app-v8.js?v=20261220f" defer></script>
+</body>
+</html>

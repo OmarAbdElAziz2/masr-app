@@ -190,7 +190,7 @@ function aiBadge() { return '<span class="badge ai">تحليل آلي</span>'; }
 
 function cardHtml(it) {
   const s = srcById(it.src);
-  const thumb = it.img ? '<img src="' + esc(it.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '';
+  const thumb = it.img ? '<img src="' + esc(it.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'noimg\');this.remove()">' : '';
   return '<article class="row-item' + (it.img ? '' : ' noimg') + '" data-act="open" data-id="' + esc(it.id) + '">' +
     '<div><h3>' + esc(it.title) + '</h3>' +
     '<div class="meta"><span>' + esc(s.name) + '</span><span>·</span><span>' + ago(it.ts) + '</span>' +
@@ -199,15 +199,16 @@ function cardHtml(it) {
 
 function heroHtml(c) {
   const its = (c.itemIds || []).map(itemById).filter(Boolean);
-  const withImg = its.filter(i => i.img);
-  const img = withImg.length ? withImg[0].img : null;
+  const cands = [...new Set(its.map(i => i.img).filter(Boolean))].slice(0, 3);
+  const img = cands.length ? cands[0] : null;
+  const alt = JSON.stringify(cands.slice(1)).replace(/"/g, '&quot;');
   const body = '<div class="hero-body"><h1>' + esc(c.story) + '</h1>' +
     (c.line ? '<p>' + esc(c.line) + '</p>' : '') +
     '<div class="meta"><span class="badge gold">' + esc(c.category || 'أخرى') + '</span>' +
     '<span>' + (c.sourceCount || (c.sources || []).length) + ' مصدر</span>' +
     (c.latest ? '<span>· ' + ago(c.latest) + '</span>' : '') + '</div></div>';
   return '<article class="hero' + (img ? '' : ' noimg') + '" data-act="story" data-id="' + esc(c.storyId || '') + '">' +
-    (img ? '<div class="hero-img"><img src="' + esc(img) + '" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></div>' : '') +
+    (img ? '<div class="hero-img"><img src="' + esc(img) + '" alt="" referrerpolicy="no-referrer" data-alt="' + alt + '" onerror="var a=this.dataset.alt?JSON.parse(this.dataset.alt):[];if(a.length){this.src=a.shift();this.dataset.alt=JSON.stringify(a);}else{this.parentNode.remove();}"></div>' : '') +
     body + '</article>';
 }
 function subHtml(c) {
@@ -216,7 +217,7 @@ function subHtml(c) {
   return '<article class="sub' + (img ? '' : ' noimg') + '" data-act="story" data-id="' + esc(c.storyId || '') + '">' +
     '<div><h3>' + esc(c.story) + '</h3><div class="meta"><span>' + esc(c.category || 'أخرى') + '</span><span>·</span><span>' +
     (c.sourceCount || (c.sources || []).length) + ' مصدر</span>' + (c.latest ? '<span>· ' + ago(c.latest) + '</span>' : '') + '</div></div>' +
-    (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '</article>';
+    (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'noimg\');this.remove()">' : '') + '</article>';
 }
 
 function renderBrief() {
@@ -340,10 +341,10 @@ function renderStrip() {
   const chgCls = k => { const v = fxChange(k); return v == null ? 'flat' : v > 0 ? 'up' : v < 0 ? 'down' : 'flat'; };
   const g21 = goldGram(21, f && f.usd);
   let h = '';
-  h += chipHtml('دولار / جنيه', f ? num(f.usd, 2) : '—', f ? chg('usd') + ' ' + ago(f.ts) : 'غير متاح', chgCls('usd'));
-  h += chipHtml('يورو / جنيه', f ? num(f.eur, 2) : '—', f ? chg('eur') : 'غير متاح', chgCls('eur'));
-  h += chipHtml('ريال / جنيه', f ? num(f.sar, 2) : '—', f ? chg('sar') : 'غير متاح', chgCls('sar'));
-  h += chipHtml('ذهب عيار 21', g21 ? num(g21, 0) + ' ج' : '—', g ? 'أونصة ' + num(g.usdOz, 0) + '$ · ' + ago(g.ts) : 'غير متاح');
+  h += chipHtml('دولار', f ? num(f.usd, 2) : '—', f ? chg('usd') : 'غير متاح', chgCls('usd'));
+  h += chipHtml('يورو', f ? num(f.eur, 2) : '—', f ? chg('eur') : '', chgCls('eur'));
+  h += chipHtml('ريال', f ? num(f.sar, 2) : '—', f ? chg('sar') : '', chgCls('sar'));
+  h += chipHtml('ذهب ٢١', g21 ? num(g21, 0) : '—', g ? num(g.usdOz, 0) + '$' : '', 'flat');
   el.innerHTML = h;
 }
 /* ---------- حاسبة العملات والأسعار ---------- */

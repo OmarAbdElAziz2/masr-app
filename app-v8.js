@@ -9,6 +9,8 @@ const CFG = {
   naharda: 'https://api.naharda.com/v1/fx',
   fxTable: 'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/egp.json',
   fxFallback: 'https://open.er-api.com/v6/latest/EGP',
+  /* عنوان واجهة التعليقات على Vercel. فارغ = التعليقات مخفية بلطف حتى يُربط الخادم. */
+  commentsApi: '',
   wx: { lat: 30.0444, lon: 31.2357, place: 'القاهرة' },
   intervals: { fx: 5 * 60e3, wx: 10 * 60e3, news: 4 * 60e3 }
 };
@@ -605,8 +607,63 @@ function openReader(id) {
     (paras ? '<div class="txt">' + paras + '</div>' : '<div class="reader-note">هذا ما نشره ' + esc(s.name) + '؛ بقية الخبر على موقعهم.' + (it.desc ? '<br><br>' + esc(it.desc) : '') + '</div>') +
     ((paras && (it.bodyChars || 0) < 420) ? '<div class="small dim" style="margin:4px 0 0">هذا ما نشره ' + esc(s.name) + '؛ بقية الخبر على موقعهم.</div>' : '') +
     '<a class="btn" href="' + esc(it.link) + '" target="_blank" rel="noopener">اقرأ الأصل في ' + esc(s.name) + ' ↗</a>' +
+    commentsHtml(it.id) +
     '</div>';
   const el = $('#reader'); el.innerHTML = html; el.hidden = false; el.scrollTop = 0;
+  loadComments(it.id);
+}
+
+/* ---------- التعليقات ---------- */
+function commentsHtml(slug) {
+  let h = '<section class="cmts" id="cmts" data-slug="' + esc(slug) + '">';
+  h += '<div class="cmts-head"><strong>التعليقات</strong><span class="small dim" id="cmts-count"></span></div>';
+  if (!CFG.commentsApi) {
+    h += '<div class="cmts-empty">التعليقات ستظهر هنا بعد ربط الخادم. لا شيء مكسور: الخبر يُقرأ عادي.</div>';
+    return h + '</section>';
+  }
+  h += '<div id="cmts-list" class="cmts-list"><div class="cmts-empty">جارٍ التحميل…</div></div>';
+  h += '<div class="cmts-form">' +
+    '<input id="cmts-name" type="text" maxlength="40" placeholder="اسمك (اختياري)" autocomplete="nickname">' +
+    '<textarea id="cmts-body" maxlength="1200" rows="3" placeholder="اكتب تعليقاً…"></textarea>' +
+    '<input id="cmts-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">' +
+    '<div class="row" style="justify-content:space-between;align-items:center;margin-top:8px">' +
+    '<span class="small dim">بلا حساب. يُنشر باسمك أو «زائر».</span>' +
+    '<button class="btn" style="width:auto;padding:10px 18px;margin:0" data-act="cmts-send">أرسل</button></div>' +
+    '</div></section>';
+  return h;
+}
+async function loadComments(slug) {
+  if (!CFG.commentsApi) return;
+  const box = $('#cmts-list'); if (!box) return;
+  try {
+    const r = await fetch(CFG.commentsApi.replace(/\/$/, '') + '/api/comments?slug=' + encodeURIComponent(slug), { cache: 'no-store' });
+    const j = await r.json();
+    const list = (j && j.comments) || [];
+    const c = $('#cmts-count'); if (c) c.textContent = list.length ? list.length + ' تعليق' : '';
+    box.innerHTML = list.length ? list.map(x => '<div class="cmt"><div class="cmt-h"><strong>' + esc(x.name || 'زائر') + '</strong><span>' + ago(Date.parse(x.createdAt)) + '</span></div><div class="cmt-b">' + esc(x.body) + '</div></div>').join('')
+      : '<div class="cmts-empty">لا تعليقات بعد. كن أول من يعلّق.</div>';
+  } catch (e) {
+    box.innerHTML = '<div class="cmts-empty">تعذّر تحميل التعليقات الآن. الخبر كما هو.</div>';
+  }
+}
+async function sendComment() {
+  const slug = ($('#cmts') || {}).dataset ? $('#cmts').dataset.slug : '';
+  const nameEl = $('#cmts-name'), bodyEl = $('#cmts-body'), hpEl = $('#cmts-hp');
+  if (!bodyEl) return;
+  const body = String(bodyEl.value || '').trim();
+  if (body.length < 2) { toast('اكتب تعليقاً أولاً'); return; }
+  const btn = document.querySelector('[data-act=cmts-send]');
+  if (btn) { btn.disabled = true; btn.textContent = '…'; }
+  try {
+    const r = await fetch(CFG.commentsApi.replace(/\/$/, '') + '/api/comments', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ slug, name: nameEl ? nameEl.value : '', body, hp: hpEl ? hpEl.value : '' })
+    });
+    if (r.status === 429) { toast('كثير من التعليقات — استرح قليلاً'); }
+    else if (!r.ok) { toast('لم يُرسل التعليق'); }
+    else { bodyEl.value = ''; toast('تم إرسال التعليق'); await loadComments(slug); }
+  } catch (e) { toast('تعذّر الإرسال'); }
+  if (btn) { btn.disabled = false; btn.textContent = 'أرسل'; }
 }
 function openStory(id) {
   const s = storyById(id); if (!s) return;
@@ -724,6 +781,7 @@ document.addEventListener('click', e => {
   else if (act === 'alert-add') addAlert();
   else if (act === 'alert-del') delAlert(Number(v));
   else if (act === 'hit-clear') { state.hit = null; render(); }
+  else if (act === 'cmts-send') sendComment();
   else if (act === 'font') { ui.text = Math.max(14, Math.min(23, ui.text + Number(v))); saveState(); document.documentElement.style.setProperty('--read', ui.text + 'px'); }
 });
 $('#btn-refresh').addEventListener('click', () => refreshAll(true));

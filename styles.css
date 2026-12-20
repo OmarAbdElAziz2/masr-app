@@ -22,13 +22,13 @@ img{background:var(--paper2)}
 .topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;
  padding:calc(8px + var(--safe-t)) 16px 8px;background:rgba(8,10,15,.94);backdrop-filter:blur(14px);
  border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.brand{display:flex;align-items:center;gap:9px;min-width:0;flex:1 1 auto}
 .logo{width:26px;height:26px;border-radius:8px;flex:0 0 auto;background:linear-gradient(145deg,#e8b84b,#b8862c);position:relative}
 .logo::after{content:"";position:absolute;inset:7px 6px auto 6px;height:2px;border-radius:2px;background:rgba(8,10,15,.8);box-shadow:0 5px 0 rgba(8,10,15,.8),0 10px 0 rgba(8,10,15,.8)}
 .brand-text{display:flex;flex-direction:column;min-width:0}
 .brand-text strong{font-size:15px;letter-spacing:.2px}
 .brand-text small{font-size:10.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.top-actions{display:flex;gap:6px;flex:0 0 auto}
+.top-actions{display:flex;gap:6px;flex:0 0 auto;flex-wrap:nowrap;min-width:76px}
 .icon-btn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:1px solid var(--line);color:var(--muted);font-size:15px}
 .icon-btn:active{transform:scale(.94)}
 

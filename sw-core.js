@@ -1,5 +1,5 @@
-const CACHE = 'misr-v7';
-const SHELL = ['./', './index.html', './styles.css?v=20261220c', './app-v8.js?v=20261220c', './app.webmanifest', './logo-192.png', './logo-512.png'];
+const CACHE = 'misr-v11';
+const SHELL = ['./', './index.html', './styles.css?v=20261220g', './app-v8.js?v=20261220g', './app.webmanifest', './logo-192.png', './logo-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });

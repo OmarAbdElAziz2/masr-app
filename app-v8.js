@@ -6,6 +6,9 @@ const CFG = {
   fx: 'https://open.er-api.com/v6/latest/USD',
   fxDaily: 'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@{d}/v1/currencies/usd.json',
   gold: 'https://api.gold-api.com/price/XAU',
+  naharda: 'https://api.naharda.com/v1/fx',
+  fxTable: 'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/egp.json',
+  fxFallback: 'https://open.er-api.com/v6/latest/EGP',
   wx: { lat: 30.0444, lon: 31.2357, place: 'القاهرة' },
   intervals: { fx: 5 * 60e3, wx: 10 * 60e3, news: 4 * 60e3 }
 };
@@ -58,6 +61,7 @@ const srcById = id => SRC.find(s => s.id === id) || (state.sources || []).find(s
 const state = {
   view: 'brief', items: [], sources: [], analysis: null, brief: [], gen: null, counts: null,
   fx: null, fxHist: null, gold: null, wx: null, air: null, status: {}, ts: {},
+  rates: null, par: null, alerts: [], hit: null,
   openSrc: null, q: '', cat: 'all', outlet: 'all', range: 'all', sort: 'new', recent: []
 };
 const ui = { text: 17, stream: 'all', recent: [] };
@@ -81,7 +85,8 @@ function loadCache() {
       state.brief = c.brief || []; state.gen = c.gen || null; state.counts = c.counts || null; state.cacheAt = c.at || 0;
     }
     const s = JSON.parse(localStorage.getItem(LS + 'state') || 'null');
-    if (s) { state.fx = s.fx || null; state.fxHist = s.fxHist || null; state.gold = s.gold || null; state.wx = s.wx || null; state.air = s.air || null; }
+    if (s) { state.fx = s.fx || null; state.fxHist = s.fxHist || null; state.gold = s.gold || null; state.wx = s.wx || null; state.air = s.air || null;
+      state.rates = s.rates || null; state.par = s.par || null; state.alerts = s.alerts || []; }
     const u = JSON.parse(localStorage.getItem(LS + 'ui') || 'null');
     if (u) { Object.assign(ui, u); state.recent = u.recent || []; }
   } catch (e) {}
@@ -91,7 +96,7 @@ function saveCache() {
 }
 function saveState() {
   try {
-    localStorage.setItem(LS + 'state', JSON.stringify({ fx: state.fx, fxHist: state.fxHist, gold: state.gold, wx: state.wx, air: state.air }));
+    localStorage.setItem(LS + 'state', JSON.stringify({ fx: state.fx, fxHist: state.fxHist, gold: state.gold, wx: state.wx, air: state.air, rates: state.rates, par: state.par, alerts: state.alerts }));
     localStorage.setItem(LS + 'ui', JSON.stringify({ text: ui.text, stream: ui.stream, recent: state.recent }));
   } catch (e) {}
 }
@@ -325,20 +330,218 @@ function renderStrip() {
   h += chipHtml('ذهب عيار 21', g21 ? num(g21, 0) + ' ج' : '—', g ? 'أونصة ' + num(g.usdOz, 0) + '$ · ' + ago(g.ts) : 'غير متاح');
   el.innerHTML = h;
 }
+/* ---------- حاسبة العملات والأسعار ---------- */
+const CUR_NAMES = {
+  egp: 'جنيه مصري', usd: 'دولار أمريكي', eur: 'يورو', gbp: 'جنيه إسترليني', sar: 'ريال سعودي',
+  aed: 'درهم إماراتي', kwd: 'دينار كويتي', qar: 'ريال قطري', omr: 'ريال عماني', bhd: 'دينار بحريني',
+  jod: 'دينار أردني', iqd: 'دينار عراقي', lyd: 'دينار ليبي', syp: 'ليرة سورية', lbp: 'ليرة لبنانية',
+  yer: 'ريال يمني', sdg: 'جنيه سوداني', mad: 'درهم مغربي', dzd: 'دينار جزائري', tnd: 'دينار تونسي',
+  try: 'ليرة تركية', irr: 'ريال إيراني', ils: 'شيكل إسرائيلي', cny: 'يوان صيني', jpy: 'ين ياباني',
+  krw: 'وون كوري', inr: 'روبية هندية', pkr: 'روبية باكستانية', bdt: 'تاكا بنغلاديشية', idr: 'روبية إندونيسية',
+  myr: 'رينغيت ماليزي', thb: 'بات تايلاندي', php: 'بيسو فلبيني', vnd: 'دونغ فيتنامي', sgd: 'دولار سنغافوري',
+  hkd: 'دولار هونغ كونغ', aud: 'دولار أسترالي', cad: 'دولار كندي', nzd: 'دولار نيوزيلندي', chf: 'فرنك سويسري',
+  sek: 'كرونة سويدية', nok: 'كرونة نرويجية', dkk: 'كرونة دنماركية', pln: 'زلوتي بولندي', czk: 'كرونة تشيكية',
+  huf: 'فورنت هنغاري', ron: 'ليو روماني', rub: 'روبل روسي', uah: 'هريفنيا أوكرانية', zar: 'راند جنوب أفريقي',
+  ngn: 'نايرا نيجيري', kes: 'شلن كيني', etb: 'بير إثيوبي', brl: 'ريال برازيلي', mxn: 'بيزو مكسيكي',
+  ars: 'بيزو أرجنتيني', clp: 'بيزو تشيلي', cop: 'بيزو كولومبي', xau: 'ذهب (أونصة)', xag: 'فضة (أونصة)',
+  xpt: 'بلاتين (أونصة)', xpd: 'بلاديوم (أونصة)', btc: 'بيتكوين', eth: 'إيثيريوم'
+};
+const CUR_MAIN = ['egp', 'usd', 'eur', 'gbp', 'sar', 'aed', 'kwd', 'qar', 'jod', 'try', 'cny', 'rub', 'xau', 'xag'];
+/* العملات الورقية والمعدن فقط: جدول المصدر فيه 340 رمزاً بينها عملات رقمية كثيرة لا تخص الحاسبة */
+const CUR_KEEP = new Set(('aed afn all amd ang aoa ars aud awg azn bam bbd bdt bgn bhd bif bmd bnd bob brl bsd btn bwp byn bzd cad cdf chf clp cny cop crc cup cve czk djf dkk dop dzd egp ern etb eur fjd fkp gbp gel ghs gip gmd gnf gtq gyd hkd hnl htg huf idr ils inr iqd irr isk jmd jod jpy kes kgs khr kmf kpw krw kwd kyd kzt lak lbp lkr lrd lsl lyd mad mdl mga mkd mmk mnt mop mru mur mvr mwk mxn myr mzn nad ngn nio nok npr nzd omr pab pen pgk php pkr pln pyg qar ron rsd rub rwf sar sbd scr sdg sek sgd shp sle sos srd ssp stn svc syp szl thb tjs tmt tnd top try ttd twd tzs uah ugx usd uyu uzs ves vnd vuv wst xaf xcd xof xpf yer zar zmw zwl xau xag xpt xpd btc eth usdt').split(' '));
+const OZ = 31.1034768;
+
+function curLabel(c) { const n = CUR_NAMES[c]; const u = String(c).toUpperCase(); return n ? n + ' · ' + u : u; }
+function curList() {
+  const t = (state.rates && state.rates.egp) || {};
+  const all = Object.keys(t).filter(c => c !== 'egp' && t[c] > 0);
+  const METALS = ['xau', 'xag', 'xpt', 'xpd'];
+  const main = CUR_MAIN.filter(c => c === 'egp' || all.includes(c));
+  const fiat = all.filter(c => CUR_KEEP.has(c) && !METALS.includes(c) && !main.includes(c)).sort();
+  const metals = METALS.filter(c => all.includes(c) && !main.includes(c));
+  const other = all.filter(c => !CUR_KEEP.has(c)).sort();
+  return main.concat(fiat, metals, other);
+}
+function curOptions(sel) {
+  return curList().map(c => '<option value="' + esc(c) + '"' + (c === sel ? ' selected' : '') + '>' + esc(curLabel(c)) + '</option>').join('');
+}
+/** كام وحدة من to تساوي وحدة واحدة من from */
+function rateOf(from, to) {
+  const t = state.rates && state.rates.egp;
+  if (!t) return null;
+  const a = t[String(from).toLowerCase()], b = t[String(to).toLowerCase()];
+  if (!a || !b || !isFinite(a) || !isFinite(b)) return null;
+  return b / a;
+}
+
+async function refreshRates() {
+  /* 1) جدول 340 عملة ومعدن (بلا مفتاح، عبر CDN) — الأساس */
+  try {
+    const t = await fetchJson(CFG.fxTable, 16000);
+    if (t && t.egp && Object.keys(t.egp).length > 50) {
+      state.rates = { egp: t.egp, date: t.date || null, ts: Date.now(), provider: 'currency-api · jsDelivr' };
+      state.ts.rates = Date.now();
+    }
+  } catch (e) {
+    /* 2) احتياطي: 166 عملة رسمية */
+    if (!state.rates) {
+      try {
+        const f = await fetchJson(CFG.fxFallback, 16000);
+        if (f && f.rates && f.rates.EGP) {
+          const egp = { egp: 1 };
+          for (const k of Object.keys(f.rates)) if (f.rates[k] > 0) egp[k.toLowerCase()] = 1 / f.rates[k];
+          state.rates = { egp, date: String(f.time_last_update_utc || '').slice(5, 16), ts: Date.now(), provider: 'open.er-api.com (احتياطي)' };
+          state.ts.rates = Date.now();
+        }
+      } catch (e2) {}
+    }
+  }
+  /* 3) الرسمي مقابل الموازي، بمصادره (ناهاردا) */
+  try {
+    const n = await fetchJson(CFG.naharda, 16000);
+    if (n && n.data) {
+      const d = n.data, m = n.meta || {}, p = d.parallel || {};
+      const live = p.n > 0 && p.avg != null;
+      state.par = {
+        official: d.official || {},
+        avg: live ? p.avg : null,
+        min: live ? p.min : null,
+        max: live ? p.max : null,
+        n: p.n || 0,
+        sources: (p.sources || []).map(x => x.name || x).filter(Boolean),
+        officialSources: (m.sources || []).map(x => x.name || x).filter(Boolean),
+        at: m.cached_at || null,
+        fresh: m.freshness_seconds || null,
+        ts: Date.now()
+      };
+      state.ts.par = Date.now();
+    }
+  } catch (e) {}
+  checkAlerts();
+  saveState();
+}
+
+/* ---------- تنبيهات السعر ---------- */
+function alertHit(a) {
+  const r = rateOf(a.from, a.to);
+  if (r == null) return false;
+  return a.dir === 'above' ? r >= a.value : r <= a.value;
+}
+function checkAlerts() {
+  const hits = (state.alerts || []).filter(alertHit);
+  if (!hits.length) return;
+  state.hit = hits[0];
+  const a = hits[0];
+  const msg = 'وصل ' + curLabel(a.from) + ' إلى ' + num(rateOf(a.from, a.to), 4) + ' ' + String(a.to).toUpperCase();
+  toast(msg);
+  try { if (window.Notification && Notification.permission === 'granted') new Notification('تنبيه سعر — مصر اليوم', { body: msg }); } catch (e) {}
+}
+function addAlert() {
+  const from = ($('#al-from') || {}).value, to = ($('#al-to') || {}).value;
+  const dir = ($('#al-dir') || {}).value || 'above';
+  const value = Number(($('#al-val') || {}).value);
+  if (!from || !to || !isFinite(value) || value <= 0) { toast('اكتب سعراً صحيحاً للتنبيه'); return; }
+  state.alerts = (state.alerts || []).filter(a => !(a.from === from && a.to === to && a.dir === dir));
+  state.alerts.push({ from, to, dir, value, at: Date.now() });
+  try { if (window.Notification && Notification.permission === 'default') Notification.requestPermission(); } catch (e) {}
+  saveState();
+  render();
+  toast('تم حفظ التنبيه');
+}
+function delAlert(i) {
+  state.alerts.splice(i, 1);
+  saveState(); render();
+}
+
+/* ---------- الحاسبة ---------- */
+function updateCalc() {
+  const amtEl = $('#calc-amt'), fromEl = $('#calc-from'), toEl = $('#calc-to');
+  if (!amtEl || !fromEl || !toEl) return;
+  const amt = Number(String(amtEl.value).replace(/[^\d.]/g, '')) || 0;
+  const from = fromEl.value, to = toEl.value;
+  const r = rateOf(from, to);
+  const out = $('#calc-out'), line = $('#calc-rate');
+  if (r == null) {
+    if (out) out.textContent = '—';
+    if (line) line.textContent = 'الأسعار لم تصل بعد';
+    return;
+  }
+  const res = amt * r;
+  if (out) out.textContent = num(res, res >= 100 ? 2 : 4) + ' ' + String(to).toUpperCase();
+  if (line) line.textContent = '1 ' + String(from).toUpperCase() + ' = ' + num(r, r >= 100 ? 2 : 4) + ' ' + String(to).toUpperCase() +
+    ' · ' + (state.rates ? 'آخر تحديث ' + clock(state.rates.ts) + ' · ' + state.rates.provider : '');
+}
+
 function renderMarket() {
-  const f = state.fx, g = state.gold;
+  const f = state.fx, g = state.gold, R = state.rates, P = state.par;
   let html = '<div class="wrap">';
-  html += '<div class="sec-head"><h2>السوق</h2><span class="hint">' + (f ? esc(f.provider) + ' · ' + clock(f.ts) : 'جارٍ التحميل') + '</span></div>';
+  const stamp = R ? 'آخر تحديث ' + clock(R.ts) + ' · ' + R.provider : 'جارٍ التحميل';
+  html += '<div class="sec-head"><h2>السوق</h2><span class="hint">' + esc(stamp) + '</span></div>';
+
+  if (state.hit) {
+    html += '<div class="card" style="border-color:var(--gold)"><div class="pad row" style="justify-content:space-between;align-items:center">' +
+      '<span>🔔 ' + esc('تنبيه: ' + curLabel(state.hit.from) + ' ' + (state.hit.dir === 'above' ? 'وصل أو تجاوز' : 'نزل إلى أو تحت') + ' ' + num(state.hit.value, 4) + ' ' + String(state.hit.to).toUpperCase()) + '</span>' +
+      '<button class="badge" data-act="hit-clear">إخفاء</button></div></div>';
+  }
+
+  /* الرسمي مقابل الموازي */
+  const offUsd = P && P.official ? P.official.usd : (R ? (1 / (R.egp.usd || 1)) : null);
+  const spread = (P && P.avg && offUsd) ? ((P.avg - offUsd) / offUsd * 100) : null;
   html += '<div class="card"><div class="pad">';
-  html += '<div class="row" style="justify-content:space-between;padding:8px 0"><span>الدولار الأمريكي</span><strong style="font-size:19px">' + num(f && f.usd, 2) + ' ج</strong></div>';
-  html += '<div class="row" style="justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)"><span>اليورو</span><strong style="font-size:19px">' + num(f && f.eur, 2) + ' ج</strong></div>';
-  html += '<div class="row" style="justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)"><span>الريال السعودي</span><strong style="font-size:19px">' + num(f && f.sar, 2) + ' ج</strong></div>';
+  html += '<div class="row" style="justify-content:space-between;padding:6px 0"><span>الدولار — السعر الرسمي</span><strong style="font-size:20px">' + num(offUsd, 2) + ' ج</strong></div>';
+  html += '<div class="small dim" style="margin-bottom:10px">' + esc(P && P.officialSources && P.officialSources.length ? 'المصدر: ' + P.officialSources.join('، ') + (P.at ? ' · ' + clock(Date.parse(P.at)) : '') : 'المصدر: currency-api') + '</div>';
+  if (spread != null) {
+    html += '<div class="row" style="justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)"><span>الدولار — السوق الموازية</span><strong style="font-size:20px;color:var(--gold)">' + num(P.avg, 2) + ' ج</strong></div>';
+    html += '<div class="small" style="margin-bottom:6px">الفرق <strong class="' + (spread > 0 ? 'down' : 'up') + '">' + (spread > 0 ? '+' : '') + num(spread, 1) + '%</strong> · ' + (P.n ? P.n + ' عرضاً' : '') + (P.sources.length ? ' · المصدر: ' + esc(P.sources.join('، ')) : '') + '</div>';
+  } else {
+    html += '<div class="row" style="justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)"><span>السوق الموازية</span><span class="dim">غير متاح الآن</span></div>';
+    html += '<div class="small dim" style="margin-bottom:6px">' + esc(P ? 'المصدر الذي نراقبه (ناهاردا) لا ينشر رقماً موازياً في هذه اللحظة' + (P.n ? '' : ' — لا نضع رقماً من عندنا') : 'بانتظار المصدر') + '</div>';
+  }
   html += '</div></div>';
+
+  /* الحاسبة */
+  html += '<div class="card"><div class="pad">';
+  html += '<div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px"><strong>حاسبة العملات</strong><span class="small dim">' + (R ? curList().length + ' عملة ومعدن' : '') + '</span></div>';
+  html += '<div class="field"><input id="calc-amt" type="text" inputmode="decimal" value="100" placeholder="المبلغ"></div>';
+  html += '<div class="selects"><select id="calc-from">' + curOptions('usd') + '</select>' +
+    '<button class="badge" data-act="swap" style="font-size:16px">⇄</button>' +
+    '<select id="calc-to">' + curOptions('egp') + '</select></div>';
+  html += '<div class="row" style="justify-content:space-between;align-items:baseline;padding:10px 0"><span id="calc-out" style="font-size:22px;font-weight:800">—</span></div>';
+  html += '<div class="small dim" id="calc-rate">—</div>';
+  html += '</div></div>';
+
+  /* لوحة متعددة */
+  const board = [['usd', 'دولار'], ['eur', 'يورو'], ['gbp', 'إسترليني'], ['sar', 'سعودي'], ['aed', 'درهم'], ['kwd', 'كويتي']];
+  html += '<div class="card"><div class="pad"><div class="small dim" style="margin-bottom:6px">الجنيه المصري مقابل</div>' +
+    board.map(([c, n]) => {
+      const r = rateOf('egp', c);
+      return '<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><span>' + esc(n) + ' (' + c.toUpperCase() + ')</span><strong>' + (r ? num(r, 4) : '—') + '</strong></div>';
+    }).join('') + '</div></div>';
+
+  /* الذهب */
+  const g21 = R ? rateOf('egp', 'xau') : null;
   html += '<div class="sec-head"><h2>الذهب</h2><span class="hint">' + (g ? 'أونصة ' + num(g.usdOz, 0) + '$ · ' + ago(g.ts) : 'غير متاح') + '</span></div>';
   html += '<div class="card"><div class="pad">' + [24, 22, 21, 18].map(k => {
-    const v = goldGram(k, f && f.usd);
+    let v = null;
+    if (R && R.egp.xau) v = (1 / R.egp.xau) / OZ * (k / 24);
+    else if (g && f && f.usd) v = g.usdOz / OZ * (k / 24) * f.usd;
     return '<div class="row" style="justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><span>عيار ' + k + '</span><strong style="font-size:19px">' + (v ? num(v, 0) + ' ج' : '—') + '</strong></div>';
-  }).join('') + '<div class="small dim" style="margin-top:10px">سعر الجرام محسوب من سعر الأونصة العالمي وسعر الدولار، وليس سعر الصاغة المحلي.</div></div></div>';
+  }).join('') + '<div class="small dim" style="margin-top:10px">سعر الجرام محسوب من سعر الأونصة العالمي، وليس سعر الصاغة المحلي.</div></div></div>';
+
+  /* التنبيهات */
+  html += '<div class="sec-head"><h2>تنبيه سعر</h2><span class="hint">يشتغل والتطبيق مفتوح</span></div>';
+  html += '<div class="card"><div class="pad">';
+  html += '<div class="selects"><select id="al-from">' + curOptions('usd') + '</select><select id="al-to">' + curOptions('egp') + '</select></div>';
+  html += '<div class="selects"><select id="al-dir"><option value="above">يصل أو يتجاوز</option><option value="below">ينزل إلى أو تحت</option></select>' +
+    '<input id="al-val" type="text" inputmode="decimal" placeholder="السعر"></div>';
+  html += '<button class="badge" data-act="alert-add" style="margin-top:8px">أضف التنبيه</button>';
+  if ((state.alerts || []).length) {
+    html += '<div style="margin-top:10px">' + state.alerts.map((a, i) =>
+      '<div class="row" style="justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)"><span class="small">' + esc(curLabel(a.from) + ' ' + (a.dir === 'above' ? '≥' : '≤') + ' ' + num(a.value, 4) + ' ' + String(a.to).toUpperCase()) + '</span>' +
+      '<button class="badge" data-act="alert-del" data-v="' + i + '">حذف</button></div>').join('') + '</div>';
+    html += '<div class="small dim" style="margin-top:8px">التنبيه يتحقق كل دقيقة والتطبيق مفتوح، ويُرسل إشعاراً لو سمحت للمتصفح. لا يعمل والتطبيق مغلق لأن الموقع ستاتيك بلا سيرفر.</div>';
+  }
+  html += '</div></div>';
   html += '</div>';
   return html;
 }
@@ -432,6 +635,15 @@ function render() {
   const sub = $('#brand-sub');
   if (sub) sub.textContent = state.gen ? 'آخر تحديث ' + clock(state.gen) + ' · ' + state.items.length + ' خبر' : 'جارٍ التحميل…';
   document.documentElement.style.setProperty('--read', ui.text + 'px');
+  if (v === 'market') {
+    const amt = $('#calc-amt');
+    if (amt) {
+      amt.addEventListener('input', updateCalc);
+      $('#calc-from').addEventListener('change', updateCalc);
+      $('#calc-to').addEventListener('change', updateCalc);
+      updateCalc();
+    }
+  }
   if (v === 'search') {
     const q = $('#q');
     if (q) {
@@ -470,6 +682,10 @@ document.addEventListener('click', e => {
   else if (act === 'recent') { state.q = v; render(); }
   else if (act === 'clear') { state.q = ''; render(); }
   else if (act === 'go') { state.view = v; render(); }
+  else if (act === 'swap') { const a = $('#calc-from'), b = $('#calc-to'); if (a && b) { const t = a.value; a.value = b.value; b.value = t; updateCalc(); } }
+  else if (act === 'alert-add') addAlert();
+  else if (act === 'alert-del') delAlert(Number(v));
+  else if (act === 'hit-clear') { state.hit = null; render(); }
   else if (act === 'font') { ui.text = Math.max(14, Math.min(23, ui.text + Number(v))); saveState(); document.documentElement.style.setProperty('--read', ui.text + 'px'); }
 });
 $('#btn-refresh').addEventListener('click', () => refreshAll(true));
@@ -482,6 +698,7 @@ async function refreshAll(manual) {
   await Promise.allSettled([
     refreshFx().catch(e => { state.status.fx = String(e.message || e); }),
     refreshGold().catch(e => { state.status.gold = String(e.message || e); }),
+    refreshRates().catch(e => { state.status.rates = String(e.message || e); }),
     refreshWeather().catch(e => { state.status.wx = String(e.message || e); }),
     refreshOfficial().catch(e => { state.status.news = String(e.message || e); })
   ]);
@@ -495,6 +712,7 @@ function schedule() {
   setInterval(() => refreshOfficial().then(render).catch(() => {}), CFG.intervals.news);
   setInterval(() => refreshFx().then(render).catch(() => {}), CFG.intervals.fx);
   setInterval(() => refreshWeather().then(render).catch(() => {}), CFG.intervals.wx);
+  setInterval(() => refreshRates().then(() => { if (state.view === 'market') render(); }).catch(() => {}), CFG.intervals.fx);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshOfficial().then(render).catch(() => {}); });
 }
 

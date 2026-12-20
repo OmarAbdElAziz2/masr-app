@@ -180,3 +180,20 @@ img{background:var(--paper2)}
  #app{max-width:640px;border-left:1px solid var(--line);border-right:1px solid var(--line);min-height:100vh}
  .tabbar{border-left:1px solid var(--line);border-right:1px solid var(--line)}
 }
+
+/* ---------- التعليقات ---------- */
+.cmts{margin:26px 0 8px;border-top:1px solid var(--line);padding-top:16px}
+.cmts-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+.cmts-head strong{font-size:15px;font-weight:800}
+.cmts-empty{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--muted);font-size:13px;line-height:1.8}
+.cmts-list{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.cmt{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+.cmt-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px}
+.cmt-h strong{font-size:13px}
+.cmt-h span{font-size:10.5px;color:var(--dim)}
+.cmt-b{font-size:14px;line-height:1.8;color:#dbe3f0;word-break:break-word}
+.cmts-form{display:flex;flex-direction:column;gap:8px;position:relative}
+.cmts-form input,.cmts-form textarea{background:var(--paper);border:1px solid var(--line);color:var(--text);
+ border-radius:10px;padding:10px 12px;font:inherit;font-size:14px;outline:none;width:100%}
+.cmts-form textarea{resize:vertical;min-height:74px;line-height:1.7}
+.cmts-form input::placeholder,.cmts-form textarea::placeholder{color:var(--dim)}

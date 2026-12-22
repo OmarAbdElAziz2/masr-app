@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-22T15:17:11.065Z",
- "tookMs": 3094,
+ "generatedAt": "2026-12-22T20:54:23.554Z",
+ "tookMs": 2611,
  "counts": {
   "sources": 16,
-  "ok": 15,
-  "items": 165
+  "ok": 14,
+  "items": 161
  },
  "sources": [
   {
@@ -26,7 +26,7 @@
      "raw": 0,
      "http": 403,
      "note": "http 403",
-     "ms": 148
+     "ms": 319
     },
     {
      "route": "html",
@@ -36,7 +36,7 @@
      "raw": 0,
      "http": 403,
      "note": "http 403",
-     "ms": 35
+     "ms": 31
     },
     {
      "route": "bing",
@@ -46,7 +46,7 @@
      "raw": 14,
      "http": 200,
      "note": null,
-     "ms": 231
+     "ms": 170
     }
    ]
   },
@@ -69,7 +69,7 @@
      "raw": 0,
      "http": 403,
      "note": "http 403",
-     "ms": 346
+     "ms": 318
     },
     {
      "route": "bing",
@@ -79,7 +79,7 @@
      "raw": 14,
      "http": 200,
      "note": null,
-     "ms": 239
+     "ms": 246
     }
    ]
   },
@@ -102,7 +102,7 @@
      "raw": 0,
      "http": 0,
      "note": "fetch failed",
-     "ms": 841
+     "ms": 784
     },
     {
      "route": "bing",
@@ -112,7 +112,7 @@
      "raw": 0,
      "http": 200,
      "note": "Bing بلا نتائج للنطاق",
-     "ms": 129
+     "ms": 201
     },
     {
      "route": "gnews",
@@ -122,7 +122,7 @@
      "raw": 14,
      "http": 200,
      "note": null,
-     "ms": 646
+     "ms": 718
     }
    ]
   },
@@ -145,7 +145,7 @@
      "raw": 0,
      "http": 403,
      "note": "http 403",
-     "ms": 55
+     "ms": 74
     },
     {
      "route": "bing",
@@ -155,7 +155,7 @@
      "raw": 14,
      "http": 200,
      "note": null,
-     "ms": 348
+     "ms": 189
     }
    ]
   },
@@ -178,7 +178,7 @@
      "raw": 0,
      "http": 200,
      "note": "لا عناوين في الصفحة",
-     "ms": 865
+     "ms": 804
     },
     {
      "route": "bing",
@@ -188,7 +188,7 @@
      "raw": 0,
      "http": 200,
      "note": "Bing بلا نتائج للنطاق",
-     "ms": 256
+     "ms": 104
     },
     {
      "route": "gnews",
@@ -198,7 +198,7 @@
      "raw": 0,
      "http": 200,
      "note": "Google News بلا نتائج",
-     "ms": 201
+     "ms": 167
     }
    ]
   },
@@ -221,7 +221,7 @@
      "raw": 1,
      "http": 200,
      "note": null,
-     "ms": 370
+     "ms": 396
     },
     {
      "route": "bing",
@@ -231,7 +231,7 @@
      "raw": 14,
      "http": 200,
      "note": null,
-     "ms": 336
+     "ms": 234
     }
    ]
   },
@@ -254,7 +254,7 @@
      "raw": 16,
      "http": 200,
      "note": null,
-     "ms": 36
+     "ms": 39
     }
    ]
   },
@@ -277,7 +277,7 @@
      "raw": 0,
      "http": 403,
      "note": "http 403",
-     "ms": 55
+     "ms": 50
     },
     {
      "route": "bing",
@@ -287,7 +287,7 @@
      "raw": 14,
      "http": 200,
      "note": null,
-     "ms": 239
+     "ms": 176
     }
    ]
   },
@@ -310,7 +310,7 @@
      "raw": 0,
      "http": 403,
      "note": "http 403",
-     "ms": 81
+     "ms": 57
     },
     {
      "route": "bing",
@@ -320,7 +320,7 @@
      "raw": 14,
      "http": 200,
      "note": null,
-     "ms": 321
+     "ms": 184
     }
    ]
   },
@@ -343,7 +343,7 @@
      "raw": 0,
      "http": 403,
      "note": "http 403",
-     "ms": 35
+     "ms": 14
     },
     {
      "route": "bing",
@@ -353,7 +353,7 @@
      "raw": 14,
      "http": 200,
      "note": null,
-     "ms": 376
+     "ms": 188
     }
    ]
   },
@@ -376,7 +376,7 @@
      "raw": 0,
      "http": 403,
      "note": "http 403",
-     "ms": 115
+     "ms": 39
     },
     {
      "route": "bing",
@@ -386,7 +386,7 @@
      "raw": 14,
      "http": 200,
      "note": null,
-     "ms": 249
+     "ms": 167
     }
    ]
   },
@@ -409,7 +409,7 @@
      "raw": 0,
      "http": 403,
      "note": "http 403",
-     "ms": 61
+     "ms": 62
     },
     {
      "route": "bing",
@@ -419,7 +419,7 @@
      "raw": 14,
      "http": 200,
      "note": null,
-     "ms": 306
+     "ms": 169
     }
    ]
   },
@@ -430,9 +430,9 @@
    "tag": "مصرية خاصة",
    "stream": "eg",
    "site": "https://www.elfagr.org",
-   "ok": true,
-   "route": "gnews",
-   "count": 3,
+   "ok": false,
+   "route": null,
+   "count": 0,
    "tried": [
     {
      "route": "html",
@@ -442,7 +442,7 @@
      "raw": 0,
      "http": 403,
      "note": "http 403",
-     "ms": 76
+     "ms": 47
     },
     {
      "route": "bing",
@@ -452,17 +452,17 @@
      "raw": 0,
      "http": 200,
      "note": "Bing بلا نتائج للنطاق",
-     "ms": 272
+     "ms": 181
     },
     {
      "route": "gnews",
      "label": "elfagr.org",
-     "ok": true,
-     "count": 3,
+     "ok": false,
+     "count": 0,
      "raw": 14,
      "http": 200,
      "note": null,
-     "ms": 413
+     "ms": 426
     }
    ]
   },
@@ -475,7 +475,7 @@
    "site": "https://www.vetogate.com",
    "ok": true,
    "route": "bing",
-   "count": 13,
+   "count": 12,
    "tried": [
     {
      "route": "html",
@@ -485,17 +485,17 @@
      "raw": 0,
      "http": 403,
      "note": "http 403",
-     "ms": 42
+     "ms": 23
     },
     {
      "route": "bing",
      "label": "vetogate.com",
      "ok": true,
-     "count": 13,
+     "count": 12,
      "raw": 14,
      "http": 200,
      "note": null,
-     "ms": 254
+     "ms": 137
     }
    ]
   },
@@ -518,7 +518,7 @@
      "raw": 14,
      "http": 200,
      "note": null,
-     "ms": 148
+     "ms": 447
     }
    ]
   },
@@ -541,7 +541,7 @@
      "raw": 0,
      "http": 403,
      "note": "http 403",
-     "ms": 76
+     "ms": 46
     },
     {
      "route": "bing",
@@ -551,7 +551,7 @@
      "raw": 14,
      "http": 200,
      "note": null,
-     "ms": 357
+     "ms": 153
     }
    ]
   }
@@ -563,11 +563,11 @@
    "cls": "indep",
    "tag": "مصرية خاصة",
    "stream": "eg",
-   "title": "نقابة الضرائب تواصل تحركاتها لتسريع تسليم وحدات العاملين بالعاصمة الجديدة",
-   "link": "https://www.elbalad.news/7227994",
-   "ts": 1797952631064,
+   "title": "الأرصاد تكشف توقعات حالة الطقس ومفاجأت بدرجات الحرارةو متى تعود البرودة؟ تشير توقعات الهيئة العامة للأرصاد الجوية إلى أن طقس غدٍ الأربعاء 23 ديسمبر 2026 يشهد استمرارًا في الارتفاع المؤقت لدرجات الحرارة نهارًا على أغلب ال",
+   "link": "https://www.elbalad.news/7228426",
+   "ts": 1797972863554,
    "desc": "",
-   "img": "https://media.elbalad.news/2024/10/large/898/1/702.jpeg",
+   "img": "https://media.elbalad.news/2024/12/large/873574217980202412250715281528.jpg",
    "via": "html"
   },
   {
@@ -576,11 +576,11 @@
    "cls": "indep",
    "tag": "مصرية خاصة",
    "stream": "eg",
-   "title": "أجندة الأربعاء 23 ديسمبر 2026.. بورسعيد تحتفل بعيدها القومي ومواجهات في الدوري المصري",
-   "link": "https://www.elbalad.news/7227976",
-   "ts": 1797952631064,
+   "title": "وداعاً لطوابير المحطات.. دليلك الشامل لـ 7 طرق جديدة لحجز تذاكر القطارات والدفع الإلكتروني",
+   "link": "https://www.elbalad.news/7228384",
+   "ts": 1797972863554,
    "desc": "",
-   "img": "https://media.elbalad.news/2026/12/large/6751778284086202612220442104210.jpg",
+   "img": "https://media.elbalad.news/2026/12/large/727175646833220261222100859859.jpg",
    "via": "html"
   },
   {
@@ -589,22 +589,9 @@
    "cls": "indep",
    "tag": "مصرية خاصة",
    "stream": "eg",
-   "title": "حقيقة تطبيق العمل عن بُعد في المصالح الحكومية.. مصدر يكشف التفاصيل",
-   "link": "https://www.masrawy.com/news/news_egypt/details/2026/12/22/3097783/%D8%AD%D9%82%D9%8A%D9%82%D8%A9-%D8%AA%D8%B7%D8%A8%D9%8A%D9%82-%D8%A7%D9%84%D8%B9%D9%85%D9%84-%D8%B9%D9%86-%D8%A8-%D8%B9%D8%AF-%D9%81%D9%8A-%D8%A7%D9%84%D9%85%D8%B5%D8%A7%D9%84%D8%AD-%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D9%8A%D8%A9-%D9%85%D8%B5%D8%AF%D8%B1-%D9%8A%D9%83%D8%B4%D9%81-%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84",
-   "ts": 1797946066000,
-   "desc": "",
-   "img": null,
-   "via": "html"
-  },
-  {
-   "src": "masrawy",
-   "srcName": "مصراوي",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "توجيه رئاسي بإنهاء نظام الفترات المسائية بالمدارس بحلول 2029",
-   "link": "https://www.masrawy.com/news/news_egypt/details/2026/12/22/3097773/%D8%AA%D9%88%D8%AC%D9%8A%D9%87-%D8%B1%D8%A6%D8%A7%D8%B3%D9%8A-%D8%A8%D8%A5%D9%86%D9%87%D8%A7%D8%A1-%D9%86%D8%B8%D8%A7%D9%85-%D8%A7%D9%84%D9%81%D8%AA%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%A6%D9%8A%D8%A9-%D8%A8%D8%A7%D9%84%D9%85%D8%AF%D8%A7%D8%B1%D8%B3-%D8%A8%D8%AD%D9%84%D9%88%D9%84-2029",
-   "ts": 1797945390000,
+   "title": "الحكومة تحسم الجدل بشأن زيادة مقابل خدمات الركاب بمطار القاهرة",
+   "link": "https://www.masrawy.com/news/news_egypt/details/2026/12/22/3097961/%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%AA%D8%AD%D8%B3%D9%85-%D8%A7%D9%84%D8%AC%D8%AF%D9%84-%D8%A8%D8%B4%D8%A3%D9%86-%D8%B2%D9%8A%D8%A7%D8%AF%D8%A9-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%B1%D9%83%D8%A7%D8%A8-%D8%A8%D9%85%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9",
+   "ts": 1797971631000,
    "desc": "",
    "img": null,
    "via": "html"
@@ -615,9 +602,9 @@
    "cls": "indep",
    "tag": "مصرية خاصة",
    "stream": "eg",
-   "title": "شعبة المخابز تقترح تقليل حصة الفرد من 5 إلى 4 أرغفة بديلا عن تخفيض وزن",
-   "link": "https://www.masrawy.com/news/news_egypt/details/2026/12/22/3097770/%D8%B4%D8%B9%D8%A8%D8%A9-%D8%A7%D9%84%D9%85%D8%AE%D8%A7%D8%A8%D8%B2-%D8%AA%D9%82%D8%AA%D8%B1%D8%AD-%D8%AA%D9%82%D9%84%D9%8A%D9%84-%D8%AD%D8%B5%D8%A9-%D8%A7%D9%84%D9%81%D8%B1%D8%AF-%D9%85%D9%86-5-%D8%A5%D9%84%D9%89-4-%D8%A3%D8%B1%D8%BA%D9%81%D8%A9-%D8%A8%D8%AF%D9%8A%D9%84%D8%A7-%D8%B9%D9%86-%D8%AA%D8%AE%D9%81%D9%8A%D8%B6-%D9%88%D8%B2%D9%86",
-   "ts": 1797945240000,
+   "title": "كراسة نجيب محفوظ تكشف لحظة انكسار كادت تنهي مسيرته قبل نوبل",
+   "link": "https://www.masrawy.com/news/news_egypt/details/2026/12/22/3097959/%D9%83%D8%B1%D8%A7%D8%B3%D8%A9-%D9%86%D8%AC%D9%8A%D8%A8-%D9%85%D8%AD%D9%81%D9%88%D8%B8-%D8%AA%D9%83%D8%B4%D9%81-%D9%84%D8%AD%D8%B8%D8%A9-%D8%A7%D9%86%D9%83%D8%B3%D8%A7%D8%B1-%D9%83%D8%A7%D8%AF%D8%AA-%D8%AA%D9%86%D9%87%D9%8A-%D9%85%D8%B3%D9%8A%D8%B1%D8%AA%D9%87-%D9%82%D8%A8%D9%84-%D9%86%D9%88%D8%A8%D9%84",
+   "ts": 1797971377000,
    "desc": "",
    "img": null,
    "via": "html"
@@ -628,9 +615,9 @@
    "cls": "indep",
    "tag": "مصرية خاصة",
    "stream": "eg",
-   "title": "رئيس الوزراء يوجه بالإسراع في تطوير المطارات المصرية وزيادة طاقتها الاستيعابية",
-   "link": "https://www.masrawy.com/news/news_egypt/details/2026/12/22/3097768/%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A7%D9%84%D9%88%D8%B2%D8%B1%D8%A7%D8%A1-%D9%8A%D9%88%D8%AC%D9%87-%D8%A8%D8%A7%D9%84%D8%A5%D8%B3%D8%B1%D8%A7%D8%B9-%D9%81%D9%8A-%D8%AA%D8%B7%D9%88%D9%8A%D8%B1-%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D9%88%D8%B2%D9%8A%D8%A7%D8%AF%D8%A9-%D8%B7%D8%A7%D9%82%D8%AA%D9%87%D8%A7-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%8A%D8%B9%D8%A7%D8%A8%D9%8A%D8%A9",
-   "ts": 1797944840000,
+   "title": "لقاء ترامب وآيزنكوت.. من محاولة كسب الثقة إلى حرب إيران وغزة",
+   "link": "https://www.masrawy.com/news/news_publicaffairs/details/2026/12/22/3097952/%D9%84%D9%82%D8%A7%D8%A1-%D8%AA%D8%B1%D8%A7%D9%85%D8%A8-%D9%88%D8%A2%D9%8A%D8%B2%D9%86%D9%83%D9%88%D8%AA-%D9%85%D9%86-%D9%85%D8%AD%D8%A7%D9%88%D9%84%D8%A9-%D9%83%D8%B3%D8%A8-%D8%A7%D9%84%D8%AB%D9%82%D8%A9-%D8%A5%D9%84%D9%89-%D8%AD%D8%B1%D8%A8-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86-%D9%88%D8%BA%D8%B2%D8%A9",
+   "ts": 1797970509000,
    "desc": "",
    "img": null,
    "via": "html"
@@ -641,8 +628,463 @@
    "cls": "indep",
    "tag": "مصرية خاصة",
    "stream": "eg",
-   "title": "وفاة والد الإعلامية علا شوشة.. ورسالة مؤثرة تعلن بها رحيله",
-   "link": "https://www.masrawy.com/news/news_egypt/details/2026/12/22/3097828/%D9%88%D9%81%D8%A7%D8%A9-%D9%88%D8%A7%D9%84%D8%AF-%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%85%D9%8A%D8%A9-%D8%B9%D9%84%D8%A7-%D8%B4%D9%88%D8%B4%D8%A9-%D9%88%D8%B1%D8%B3%D8%A7%D9%84%D8%A9-%D9%85%D8%A4%D8%AB%D8%B1%D8%A9-%D8%AA%D8%B9%D9%84%D9%86-%D8%A8%D9%87%D8%A7-%D8%B1%D8%AD%D9%8A%D9%84%D9%87",
+   "title": "تحذير عاجل من البيئة بشأن سوء جودة الهواء الأربعاء والخميس",
+   "link": "https://www.masrawy.com/news/news_egypt/details/2026/12/22/3097948/%D8%AA%D8%AD%D8%B0%D9%8A%D8%B1-%D8%B9%D8%A7%D8%AC%D9%84-%D9%85%D9%86-%D8%A7%D9%84%D8%A8%D9%8A%D8%A6%D8%A9-%D8%A8%D8%B4%D8%A3%D9%86-%D8%B3%D9%88%D8%A1-%D8%AC%D9%88%D8%AF%D8%A9-%D8%A7%D9%84%D9%87%D9%88%D8%A7%D8%A1-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1-%D9%88%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3",
+   "ts": 1797969540000,
+   "desc": "",
+   "img": null,
+   "via": "html"
+  },
+  {
+   "src": "sis",
+   "srcName": "هيئة الاستعلامات",
+   "cls": "state",
+   "tag": "حكومية",
+   "stream": "eg",
+   "title": "«التنظيم والإدارة» يعلن إتاحة المنصة الوطنية للتأهيل والتوظيف الحكومي لحوكمة منظومة التوظيف بالجهاز الإداري للدولة",
+   "link": "https://news.google.com/rss/articles/CBMi0whBVV95cUxQZVVFM3VFNW5ja0VnSURZRTU2cFNxYU8xRnNoQXotSS1qVk5vc3pEU2xER2ZnY0lDN1Vmd0lZQzlFOUhMNDUyYWhiTTh5clZXN00tNldRUDBaRDJfOG1sVDY4RDZYSk5JRm5NRktTN1VucWpVUHR4TGg4QmRmdGRSQzV3NVRlRFpfWXFWcFBrV2xKLVA3YVNkSE5TNmlraS15Q2Vta0VzTnRVUmxZckZpa3NCNXI1ejVqTGlCNFd2Sm8ybzhJcWEzSWpfXy1MQndQblhoMnFWcUVUTmgzcklKSFZteUJEc3hyWlN4cjlGMEhUZEtLMXRtVEY5ckl2ZTJXaHdscWZsMGxkOWtZMlp6WXdBWllLclVsdUVLMV9VN05IcWNlUFhEVWZTNWlnUjhzSTFaMmdDTjZVb1RMREZlX1NDU19CWDNQazN3TlhNYTZrY2ZwM0xZaXIzNE1jZURqMEtkcmRvVlNFMWlWT0xPaW1NXzFudkljYXViZjJDRW9zRDVETDhzS0VocjVBb2xVeUp5NXBsOFFCcjEzYkM3SGpXdjRfUGpLdzJ3M1pMRGU0ckNYTFJTemw5NUg4QVRmbEFOU3Ywem1RbGUwelpsb3ZLeDNVY05uYUdSTXYyV1pacllON2NYdEtOdDMwYkZFcWs2Q1lpVjJUYlZ0UDVpa0Uwc1QwNXBnQ0xFTDl2TWdnQVBPdzZMT19IQmJBRFJjY24ydm1adkVULUprN0F4TG5STVV2MjFlZmVhUnZsR09WV1RBRXdIQVJBb3FGRFZVSE1nZHJ2cWMyeGdjaTNaUThRb1FNRTBPLVpRQ3YzZDB5ejVWNTRrQUpJaFg1MFM0VnNORGRKS0ppTDlmTllVRkpWaTFNOEl5S09WblBTVWZMc2xsbHhFUUtBb1NMT2F5dnFyRzlzSzhZUkdsZXpzYXNyY3d0V0V6Q3RZN094d0xCaTdFVGlmeGVYN2ZlSUdwMTNnYlRaVF9ObG5Xb05GUzNLelNUSllfbm9HaTFVaVZadHpIWHRKMHd1eUwyYW1FUWJLakpUeHpLbTJWaDZ6dkEyc0llUTc1Sng0VElfUVg5bVdFdWo3NUYyOVpIMGlWSXc2S1NwQmtrU0JIQXlCbjlnMVJja3l3VnluMDNSVmk2dVdsQjZyVTVFM1EyclVZX05uZDZ0b0EyVmhDdF85VFZGb1BQR2MyejZERV93OFZMYndXNXAycTlMdi15UklEZWdnenNudWVabGZXSUQzRFFkMEVRclFHS1hxY2xnOEtQcUJXejhBbVpvTUp6WklwZ1VYTGVENHNLd0FmcjdBRlo4S2lRLU9iSUxSQWI4Vm15eW1LZ1hBRGt3UDlUeERKc1RzVVdpOVBTOFhvLTA0XzdOSjd4VFB3N0lfdlV0RWdaU0tpU1VLNkZ1RzRHbVVLWDllY01Rdk9zWC1Fc0pvSmp4aEJBMUdNWWpDYnRESnNBbDA?oc=5",
+   "ts": 1797967747000,
+   "desc": "<a href=\"https://news.google.com/rss/articles/CBMi0whBVV95cUxQZVVFM3VFNW5ja0VnSURZRTU2cFNxYU8xRnNoQXotSS1qVk5vc3pEU2xER2ZnY0lDN1Vmd0lZQzlFOUhMNDUyYWhiTTh5clZXN00tNldRUDBaRDJfOG1sVDY4RDZYSk5JRm5NRktTN1VucWpVUHR4TGg4QmRmdGRSQzV3NVRlRFpfWXFWcF",
+   "img": null,
+   "via": "gnews"
+  },
+  {
+   "src": "wafd",
+   "srcName": "الوفد",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "5 معلومات عن كواليس ابتكار لغة «Thinglish» في فيلم The Cat in the Hat",
+   "link": "https://www.alwafd.news/6031450",
+   "ts": 1797943980000,
+   "desc": "على الرغم من الأداء الممتع الذي يقدمه بيل هادر في شخصية القط ذي القبعة بفيلم الرسوم المتحركة الجدي The Cat in the Hat ، ...",
+   "img": "http://www.bing.com/th?id=ONUT.MVUOeQ1AWSFFDiH-9hYVjQ&amp;pid=News",
+   "via": "bing"
+  },
+  {
+   "src": "watan",
+   "srcName": "الوطن",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "هل تبرع محمد منير بمنزله لوزارة الثقافة؟ صديقه المقرب يكشف الحقيقة",
+   "link": "https://www.elwatannews.com/news/details/8422509",
+   "ts": 1797943800000,
+   "desc": "كشف الكاتب الصحفي عادل حمودة تفاصيل جديدة بشأن ما تردد حول وصية الفنان الراحل محمد منير بشأن تبرعه بمنزله في أسوان لصالح وزارة الثقافة موضح ا أن المعلومات الت - الوطن ...",
+   "img": "http://www.bing.com/th?id=ONUT.oeIXND664sQ5KEuvo-HPTw&amp;pid=News",
+   "via": "bing"
+  },
+  {
+   "src": "watan",
+   "srcName": "الوطن",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "ألقتها الأمواج قبل 39 عاما.. رسالة داخل زجاجة تجمع صديقين في فرنسا",
+   "link": "https://www.elwatannews.com/news/details/8422468",
+   "ts": 1797943740000,
+   "desc": "عثرت فرنسية على رسالة داخل زجاجة ألقاها رجل أمريكي في البحر عام 1987 لتبدأ بينهما صداقة استمرت نحو 40 عاما عبر الخطابات والرسائل - الوطن ...",
+   "img": "http://www.bing.com/th?id=ONUT.iLNQf8bAxvDGoktCeMaYtw&amp;pid=News",
+   "via": "bing"
+  },
+  {
+   "src": "wafd",
+   "srcName": "الوفد",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "خالد أبو بكر: منير كان مصر في سياستها وفنها ومجتمعها وحبها وعشقها",
+   "link": "https://www.alwafd.news/6031448",
+   "ts": 1797943500000,
+   "desc": "قال المحامي الدولي والإعلامي خالد أبو بكر إن محمد منير، الذي رحل عن عالمنا، كان صوتًا أصيلًا وجزءًا من وجدان الشعب المصري، مؤكدًا أن مصر تمتلك قوة كبيرة تتمثل في فنانيها وفنها، وأنه يمكن بناء الكثير م ...",
+   "img": "http://www.bing.com/th?id=ONUT.MVUOeQ1AWSFFDiH-9hYVjQ&amp;pid=News",
+   "via": "bing"
+  },
+  {
+   "src": "wafd",
+   "srcName": "الوفد",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "غزل المحلة يخلد ذكرى محمد منير برسالة مؤثرة قبل مواجهة المقاولون في الدوري",
+   "link": "https://www.alwafd.news/6031446",
+   "ts": 1797943200000,
+   "desc": "حرص نادي غزل المحلة على تخليد ذكرى الفنان الراحل محمد منير، الذي رحل عن عالمنا أمس، بلفتة إنسانية لاقت اهتمامًا خلال مواجهة الفريق أمام المقاولون العرب، ضمن منافسات الجولة الثانية عشرة من بطولة الدوري ...",
+   "img": "http://www.bing.com/th?id=ONUT.MVUOeQ1AWSFFDiH-9hYVjQ&amp;pid=News",
+   "via": "bing"
+  },
+  {
+   "src": "wafd",
+   "srcName": "الوفد",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "توزيع عقود عمل على الأشخاص ذوي الإعاقة بجميع محافظات الجمهورية (تفاصيل)",
+   "link": "https://www.alwafd.news/6031445",
+   "ts": 1797943020000,
+   "desc": "شهدت الدكتورة إيمان كريم المشرف العام على المجلس القومي للأشخاص ذوي الإعاقة، مساء اليوم، فعاليات مؤتمر جهود الدولة المصرية في دمج وتمكين الأشخاص ذوي الإعاقة في سوق العمل ، الذي نظمته وزارة العمل، بمدي ...",
+   "img": "http://www.bing.com/th?id=ONUT.MVUOeQ1AWSFFDiH-9hYVjQ&amp;pid=News",
+   "via": "bing"
+  },
+  {
+   "src": "wafd",
+   "srcName": "الوفد",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "رئيس الاسعاف : الرئيس السيسي وجة بشراء 1000 سيارة «اسعاف» جديدة.. و الاحتياج التقديري لمصر 5640 سيارة",
+   "link": "https://www.alwafd.news/6031440",
+   "ts": 1797942840000,
+   "desc": "كشف الدكتور عمرو رشيد، رئيس مجلس إدارة هيئة الإسعاف المصرية، أن الرئيس عبد الفتاح السيسي وجه بشراء 1000 سيارة إسعاف جديدة، لزيادة أعداد سيارات الإسعاف ودعم منظومة ...",
+   "img": "http://www.bing.com/th?id=ONUT.MVUOeQ1AWSFFDiH-9hYVjQ&amp;pid=News",
+   "via": "bing"
+  },
+  {
+   "src": "wafd",
+   "srcName": "الوفد",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "علاء الزهيري: ملتقى شرم الشيخ للتأمين من أنجح المؤتمرات خلال السنوات الثماني الماضية",
+   "link": "https://www.alwafd.news/6031429",
+   "ts": 1797942720000,
+   "desc": "أعرب علاء الزهيري، رئيس مجلس إدارة اتحاد شركات التأمين المصرية، عن سعادته بالنجاح الذي حققته النسخة الأخيرة من ملتقى شرم الشيخ للتأمين وإعادة التأمين، مؤكدًا أنها تُعد من أنجح النسخ التي نظمها الاتحاد ...",
+   "img": "http://www.bing.com/th?id=ONUT.jtHRws0bB_zD8W1NKtnlUw&amp;pid=News",
+   "via": "bing"
+  },
+  {
+   "src": "wafd",
+   "srcName": "الوفد",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "اليوم ذكري رحيل القدير صلاح ذو الفقار",
+   "link": "https://www.alwafd.news/6031434",
+   "ts": 1797942720000,
+   "desc": "تحل اليوم الذكري الـ33 لرحيل الفنان القدير الراحل صلاح ذوالفقار هذا الفنان الذي كان ضابط شرطه أخذته السينما بسبب موهبته الفطرية وحضوره علي الشاشة.",
+   "img": "http://www.bing.com/th?id=ONUT.MVUOeQ1AWSFFDiH-9hYVjQ&amp;pid=News",
+   "via": "bing"
+  },
+  {
+   "src": "wafd",
+   "srcName": "الوفد",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "لياندرو باريديس يخطف الأضواء من ميسي ويحصد جائزة أفضل رياضي في الأرجنتين 2026",
+   "link": "https://www.alwafd.news/6031414",
+   "ts": 1797942660000,
+   "desc": "حقق الأرجنتيني لياندرو باريديس، لاعب بوكا جونيورز وقائد الفريق، إنجازًا فرديًا بارزًا بعدما تُوج بجائزة «أوليمبيا الذهبية» لأفضل رياضي في الأرجنتين لعام 2026، متفوقًا على مواطنه الأسطورة ليونيل ميسي، ...",
+   "img": "http://www.bing.com/th?id=ONUT.MVUOeQ1AWSFFDiH-9hYVjQ&amp;pid=News",
+   "via": "bing"
+  },
+  {
+   "src": "wafd",
+   "srcName": "الوفد",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "هنيدي يساند \"صديق عمره\".. لقطات مؤثرة من عزاء شقيق الفنان علاء مرسي",
+   "link": "https://www.alwafd.news/6031435",
+   "ts": 1797942660000,
+   "desc": "حرص النجم محمد هنيدي على التواجد في الصفوف الأولى لتقديم واجب العزاء في وفاة شقيق صديق عمره الفنان علاء مرسي، إذ ظهر بجانبه طوال مراسم العزاء محاولاً التخفيف عنه ومساندته في مصابه الأليم، وذلك في مشهد ...",
+   "img": "http://www.bing.com/th?id=ONUT.MVUOeQ1AWSFFDiH-9hYVjQ&amp;pid=News",
+   "via": "bing"
+  },
+  {
+   "src": "wafd",
+   "srcName": "الوفد",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "الطيران المدني: زيادة مقابل خدمة الراكب المغادر بمطار القاهرة إلى 30 دولارًا اعتبارًا من يناير 2027",
+   "link": "https://www.alwafd.news/6031444",
+   "ts": 1797942540000,
+   "desc": "أكدت وزارة الطيران المدني أن ما تم تداوله بشأن تحديد مقابل خدمة الراكب المغادر بمطار القاهرة الدولي بقيمة 30 دولارًا اعتبارًا من الأول من يناير 2027، لا يعني فرض رسم جديد، وإنما زيادة بقيمة 5 دولارات ...",
+   "img": "http://www.bing.com/th?id=ONUT.iM3imIF8ZVf6LOOylHlidQ&amp;pid=News",
+   "via": "bing"
+  },
+  {
+   "src": "wafd",
+   "srcName": "الوفد",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "النائب العام يشهد مناقشة رسالة دكتوراه لنظيره العُماني بجامعة عين شمس",
+   "link": "https://www.alwafd.news/6031439",
+   "ts": 1797942540000,
+   "desc": "شهد المستشار محمد شوقي، النائب العام، مناقشة رسالة الدكتوراه المقدمة من نصر بن خميس بن محمد الصواعي، النائب العام لسلطنة عُمان، بكلية الحقوق بجامعة عين شمس، تحت عنوان سرية التحقيق ...",
+   "img": "http://www.bing.com/th?id=ONUT.MVUOeQ1AWSFFDiH-9hYVjQ&amp;pid=News",
+   "via": "bing"
+  },
+  {
+   "src": "wafd",
+   "srcName": "الوفد",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "المركز القومي للسينما ينظم العرض الخاص الأول لفيلم \"وش الصبح\" بالأوبرا",
+   "link": "https://www.alwafd.news/6031442",
+   "ts": 1797942540000,
+   "desc": "يستعد المركز القومي للسينما، برئاسة الدكتور أحمد صالح، لإقامة العرض الخاص الأول للفيلم السينمائي «وش الصبح» للمخرج الكبير عمر عبد العزيز، وذلك تحت رعاية الأستاذ الدكتور عبد العزيز قنصوة، وزير التعليم ...",
+   "img": "http://www.bing.com/th?id=ONUT.MVUOeQ1AWSFFDiH-9hYVjQ&amp;pid=News",
+   "via": "bing"
+  },
+  {
+   "src": "wafd",
+   "srcName": "الوفد",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "ورش حرفية في انطلاق \"مواهبنا مستقبلنا\"",
+   "link": "https://www.alwafd.news/6031437",
+   "ts": 1797942540000,
+   "desc": "انطلقت بمحافظة بني سويف أولى فعاليات برنامج مواهبنا مستقبلنا ، برعاية الدكتور عبد العزيز قنصوة، وزير التعليم العالي والبحث العلمي والقائم بأعمال وزير الثقافة، وتنظمه الهيئة العامة لقصور الثقافة برئاسة ...",
+   "img": "http://www.bing.com/th?id=ONUT.MVUOeQ1AWSFFDiH-9hYVjQ&amp;pid=News",
+   "via": "bing"
+  },
+  {
+   "src": "wafd",
+   "srcName": "الوفد",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "إطلالة الأحمر في موسم الأعياد على خطى النجمات",
+   "link": "https://www.alwafd.news/6031432",
+   "ts": 1797942480000,
+   "desc": "أيام قليلة تفاصلنا عن الاحتفال بليلة رأس السنة لذا يتصدر اللون الأحمر قائمةاختيارات النجمات والمشاهير لتصبح إطلالاتهن مواكبة لأحدث صيحات الموضة العالمية.",
+   "img": "http://www.bing.com/th?id=ONUT.5dt5azUf98LQhOWkaOXBsg&amp;pid=News",
+   "via": "bing"
+  },
+  {
+   "src": "watan",
+   "srcName": "الوطن",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "برنامج الأغذية العالمي: سوء التغذية يهدد مستقبل جيل كامل من أطفال اليمن",
+   "link": "https://www.elwatannews.com/news/details/8422492",
+   "ts": 1797942000000,
+   "desc": "برنامج الأغذية العالمي يحذر من تداعيات سوء التغذية على أطفال اليمن ويكشف جهوده لتوفير الوجبات المدرسية والمساعدات والعلاج للأطفال والأمهات - الوطن ...",
+   "img": "http://www.bing.com/th?id=ONUT.Qbk3VA9ZoBLJAgni1a-2dg&amp;pid=News",
+   "via": "bing"
+  },
+  {
+   "src": "rosa",
+   "srcName": "روزاليوسف",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "إعلامي الوزراء: زيادة مقابل خدمة الراكب المغادر بمطار القاهرة 5 دولارات",
+   "link": "https://www.rosaelyoussef.com/1466330",
+   "ts": 1797940560000,
+   "desc": "نشر المركز الإعلامي لمجلس الوزراء بيانًا عبر منصاته على مواقع التواصل الاجتماعي، أوضح من خلاله حقيقة ما تم تداوله بشأن مقابل خدمة الراكب المغادر بمطار القاهرة الدولي بقيمة 30 دولارًا.",
+   "img": "http://www.bing.com/th?id=ONUT.FdX402V8Tb1hwWiV7w6oRw&amp;pid=News",
+   "via": "bing"
+  },
+  {
+   "src": "rosa",
+   "srcName": "روزاليوسف",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "التوسع في تخصيص المنافذ لطرح السلع الغذائية بالجيزة",
+   "link": "https://www.rosaelyoussef.com/1466325",
+   "ts": 1797940500000,
+   "desc": "وأشار المحافظ إلى أهمية التوسع في شبكة المنافذ السلعية والتجارية ورفع كفاءتها بما يسهم في توفير تشكيلة متنوعة من السلع الغذائية والأساسية بأسعار تنافسية لافتًا إلى أن مشروع «كاري أون» يمثل أحد المحاور ...",
+   "img": "http://www.bing.com/th?id=ONUT.JwGsMEbrf8wnxWnEtX1e8w&amp;pid=News",
+   "via": "bing"
+  },
+  {
+   "src": "rosa",
+   "srcName": "روزاليوسف",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "افتتاح معرض المشروعات الطلابية بكلية علوم الثروة السمكية والمصايد",
+   "link": "https://www.rosaelyoussef.com/1466329",
+   "ts": 1797939360000,
+   "desc": "افتتح الدكتور يحيى زكريا عيد، رئيس جامعة كفر الشيخ، معرض المشروعات الطلابية بكلية علوم الثروة السمكية والمصايد بالجامعة، والذي استعرض مجموعة متنوعة من الابتكارات والأفكار والمشروعات التطبيقية التي أبد ...",
+   "img": "http://www.bing.com/th?id=ONUT.dREk1fBjdIktuGcsjl0gkA&amp;pid=News",
+   "via": "bing"
+  },
+  {
+   "src": "rosa",
+   "srcName": "روزاليوسف",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "كأس السوبر الإيطالي.. إنتر ميلان يتحدى تفوق لاتسيو التاريخي في نهائي ناري",
+   "link": "https://www.rosaelyoussef.com/1466323",
+   "ts": 1797938220000,
+   "desc": "كأس السوبر الإيطالي يشهد مواجهة نارية بين إنتر ميلان ولاتسيو، تعرف على تاريخ المواجهات وآخر 5 مباريات وصراع الفريقين على اللقب.",
+   "img": "http://www.bing.com/th?id=ONUT.JwYPvb4LAKtC1nEhZtAyDw&amp;pid=News",
+   "via": "bing"
+  },
+  {
+   "src": "rosa",
+   "srcName": "روزاليوسف",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "د.مجدي عاشور: كل مخالفة لأمر الله تشبه الشجرة التي نُهي آدم عن الأكل منها",
+   "link": "https://www.rosaelyoussef.com/1466319",
+   "ts": 1797938100000,
+   "desc": "أكد الدكتور مجدي عاشور، نائب شيخ الطريقة الصديقية الشاذلية، أن كل مخالفة لأمر الله، سواء كانت بارتكاب معصية أو ترك طاعة، تشبه الشجرة التي نهى الله سيدنا آدم عليه السلام عن الأكل منها، موضحًا أن ...",
+   "img": "http://www.bing.com/th?id=ONUT.E0LmQj-zteoGaVUaNM6bGQ&amp;pid=News",
+   "via": "bing"
+  },
+  {
+   "src": "watan",
+   "srcName": "الوطن",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "محافظ أسوان يكشف دلالات اختيار شارع الفنادق باسم محمد منير",
+   "link": "https://www.elwatannews.com/news/details/8422427",
+   "ts": 1797937680000,
+   "desc": "قال المهندس عمرو لاشين محافظ أسوان إن المحافظة اختارت شارع الفنادق لإطلاق اسم الفنان الراحل محمد منير عليه تنفيذ ا لتوجيهات فخامة الرئيس عبد الفتاح السيسي - الوطن ...",
+   "img": "http://www.bing.com/th?id=ONUT.Syi4F8gKO3gFB6kxtqFe-Q&amp;pid=News",
+   "via": "bing"
+  },
+  {
+   "src": "watan",
+   "srcName": "الوطن",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "مصر تبحث مع خبراء صينيين إنشاء مركز إفريقي موحد لإدارة الطوارئ",
+   "link": "https://www.elwatannews.com/news/details/8422423",
+   "ts": 1797937440000,
+   "desc": "عقدت وزارة التنمية المحلية والبيئة اليوم اجتماع ا مع وفد من الخبراء الصينيين لبحث الجوانب الفنية والتمويلية لمشروع إنشاء مركز إقليمي موحد في مصر - الوطن ...",
+   "img": "http://www.bing.com/th?id=ONUT.qWZTpzIBAusT2HEfK3_d_Q&amp;pid=News",
+   "via": "bing"
+  },
+  {
+   "src": "rosa",
+   "srcName": "روزاليوسف",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "كأس السوبر الإيطالي.. إنتر ميلان ولاتسيو في صراع ناري على اللقب التاسع",
+   "link": "https://www.rosaelyoussef.com/1466321",
+   "ts": 1797937260000,
+   "desc": "كأس السوبر الإيطالي 2026.. تعرف على موعد نهائي إنتر ميلان ولاتسيو والقنوات الناقلة والتشكيل المتوقع وسجل الأبطال وتاريخ المواجهات ...",
+   "img": null,
+   "via": "bing"
+  },
+  {
+   "src": "rosa",
+   "srcName": "روزاليوسف",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "سلام لماكرون؛ الأولوية لدعم الجيش والأمن الداخلي ومشاريع التعافي في جنوب لبنان",
+   "link": "https://www.rosaelyoussef.com/1466318",
+   "ts": 1797937200000,
+   "desc": "أجرى الرئيس الفرنسي إيمانويل ماكرون، اليوم، اتصالا هاتفيا اليوم الثلاثاء ،برئيس مجلس الوزراء اللبناني نواف سلام، تناول العلاقات اللبنانية الفرنسية وسبل تعزيز الدعم الفرنسي للبنان في ظل الظروف الراهنة، ...",
+   "img": "http://www.bing.com/th?id=ONUT.qGHbDK3-QV1oFMliAbq5SQ&amp;pid=News",
+   "via": "bing"
+  },
+  {
+   "src": "rosa",
+   "srcName": "روزاليوسف",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "تامر حسين يكشف مفاجأة: أغنية جديدة لمحمد منير سجلها قبل رحيله",
+   "link": "https://www.rosaelyoussef.com/1466316",
+   "ts": 1797937020000,
+   "desc": "كشف الشاعر الغنائي تامر حسين عن كواليس تعاون فني جديد جمعه بالفنان الراحل محمد منير، من خلال أغنية تحمل اسم دروس العمر ، وهي من كلمات تامر حسين، وألحان عمرو مصطفى، وتوزيع أسامة الهندي، مشيراً إلى أن ا ...",
+   "img": "http://www.bing.com/th?id=ONUT.aXLhKGotmxfsCwwdW1kSEA&amp;pid=News",
+   "via": "bing"
+  },
+  {
+   "src": "rosa",
+   "srcName": "روزاليوسف",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "النائب العام يشهد مناقشة رسالة دكتوراه نظيره في عُمان بجامعة عين شمس",
+   "link": "https://www.rosaelyoussef.com/1466312",
+   "ts": 1797936840000,
+   "desc": "شهد النائب العام المستشار محمد شوقي، يوم الاثنين الموافق الحادي والعشرين من شهر ديسمبر الجاري، مناقشة رسالة الدكتوراه المقدمة من نصر بن خميس بن محمد الصواعي، النائب العام لسلطنة عُمان، بعنوان «سرية ال ...",
+   "img": "http://www.bing.com/th?id=ONUT.Uz9LI9ahiMTDrAu79TMYyg&amp;pid=News",
+   "via": "bing"
+  },
+  {
+   "src": "rosa",
+   "srcName": "روزاليوسف",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "محافظ المنيا يستعرض الاستعدادات لبدء تطبيق التأمين الصحي الشامل",
+   "link": "https://www.rosaelyoussef.com/1466311",
+   "ts": 1797936720000,
+   "desc": "وأشار المحافظ إلى مواصلة الاستعدادات لتطبيق منظومة التأمين الصحي الشامل، باعتبارها أولى محافظات المرحلة الثانية، مؤكدًا أهمية تضافر جهود جميع الجهات المعنية، والعمل وفق رؤية متكاملة وجداول زمنية محددة ...",
+   "img": "http://www.bing.com/th?id=ONUT.HDQAgdyfN2UUixM682UHRA&amp;pid=News",
+   "via": "bing"
+  },
+  {
+   "src": "watan",
+   "srcName": "الوطن",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "محافظ القاهرة يشكل لجنة هندسية لفحص عقار حريق جمعية السيدات المسلمات",
+   "link": "https://www.elwatannews.com/news/details/8422405",
+   "ts": 1797936180000,
+   "desc": "قرر الدكتور إبراهيم صابر محافظ القاهرة تشكيل لجنة هندسية لبيان مدى تأثر العقار جراء الحريق الذي نشب بجمعية السيدات المسلمات الخيرية الكائنة بالدور الرابع - الوطن ...",
+   "img": "http://www.bing.com/th?id=ONUT.y_ooIl7CPZmI18hfGCYnXw&amp;pid=News",
+   "via": "bing"
+  },
+  {
+   "src": "rosa",
+   "srcName": "روزاليوسف",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "وزير الصحة يبحث تعزيز التعاون في الرعاية وتوطين الصناعات الطبية والدوائية مع سفير التشيك",
+   "link": "https://www.rosaelyoussef.com/1466305",
+   "ts": 1797935700000,
+   "desc": "استقبل الدكتور خالد عبدالغفار، وزير الصحة والسكان، اليوم الثلاثاء، ياكوب شلوساريك، سفير جمهورية التشيك لدى مصر، لبحث سبل تعزيز التعاون الثنائي بين البلدين في مجالات الرعاية الصحية والصناعات الدوائية، ...",
+   "img": "http://www.bing.com/th?id=ONUT.nFVIqNPFx7FgfgVcVSBHLg&amp;pid=News",
+   "via": "bing"
+  },
+  {
+   "src": "rosa",
+   "srcName": "روزاليوسف",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "مع السلامة يا حبيب الشعب... ناهد السباعي تنعي الكينج محمد منير بكلمات مؤثرة",
+   "link": "https://www.rosaelyoussef.com/1466303",
+   "ts": 1797935460000,
+   "desc": "نعت الفنانة ناهد السباعي الفنان الكبير محمد منير عبر صفحتها الرسمية بموقع التواصل الاجتماعي فيسبوك بكلمات مؤثرة عبرت فيها عن ماكنته الشعبية الكبيرة في قلوب جمهوره ومحبيه ...",
+   "img": "http://www.bing.com/th?id=ONUT.P12UON1z_gSvg4ugWESbmA&amp;pid=News",
+   "via": "bing"
+  },
+  {
+   "src": "rosa",
+   "srcName": "روزاليوسف",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "د.مجدي عاشور: ثواب الأعمال الصالحة يصل إلى الأحياء والأموات",
+   "link": "https://www.rosaelyoussef.com/1466306",
+   "ts": 1797935280000,
+   "desc": "أكد الدكتور مجدي عاشور نائب شيخ الطريقة الصديقية الشاذلية أن ثواب الأعمال الصالحة يمكن أن يصل إلى الأحياء والأموات، مشددًا على أن الخلاف الفقهي حول وصول ثواب قراءة القرآن إلى الميت لا ينبغي أن يكون ...",
+   "img": "http://www.bing.com/th?id=ONUT.RJXgccMw3pXxNxIgAncJwQ&amp;pid=News",
+   "via": "bing"
+  },
+  {
+   "src": "masrawy",
+   "srcName": "مصراوي",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "ناقلات القطرية: إصابة ناقلة الغاز الطبيعي المسال «الشمال» بجسم مجهول في",
+   "link": "https://www.masrawy.com/news/news_publicaffairs/details/2026/12/22/3097949/%D9%86%D8%A7%D9%82%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D9%82%D8%B7%D8%B1%D9%8A%D8%A9-%D8%A5%D8%B5%D8%A7%D8%A8%D8%A9-%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D8%A7%D9%84%D8%BA%D8%A7%D8%B2-%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%B9%D9%8A-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%84-%D8%A7%D9%84%D8%B4%D9%85%D8%A7%D9%84-%D8%A8%D8%AC%D8%B3%D9%85-%D9%85%D8%AC%D9%87%D9%88%D9%84-%D9%81%D9%8A",
    "ts": 1797933600000,
    "desc": "",
    "img": null,
@@ -654,8 +1096,8 @@
    "cls": "indep",
    "tag": "مصرية خاصة",
    "stream": "eg",
-   "title": "الإحصاء: ارتفاع معدل الفقر في مصر إلى 36.6% خلال 2023/2024",
-   "link": "https://www.masrawy.com/news/news_economy/details/2026/12/22/3097804/%D8%A7%D9%84%D8%A5%D8%AD%D8%B5%D8%A7%D8%A1-%D8%A7%D8%B1%D8%AA%D9%81%D8%A7%D8%B9-%D9%85%D8%B9%D8%AF%D9%84-%D8%A7%D9%84%D9%81%D9%82%D8%B1-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%A5%D9%84%D9%89-36-6-%D8%AE%D9%84%D8%A7%D9%84-2023-2024",
+   "title": "محافظ أسوان يكشف تفاصيل اسم منير على شارع: \"يحكي مسيرته\"",
+   "link": "https://www.masrawy.com/news/news_egypt/details/2026/12/22/3097928/%D9%85%D8%AD%D8%A7%D9%81%D8%B8-%D8%A3%D8%B3%D9%88%D8%A7%D9%86-%D9%8A%D9%83%D8%B4%D9%81-%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84-%D8%A7%D8%B3%D9%85-%D9%85%D9%86%D9%8A%D8%B1-%D8%B9%D9%84%D9%89-%D8%B4%D8%A7%D8%B1%D8%B9-%D9%8A%D8%AD%D9%83%D9%8A-%D9%85%D8%B3%D9%8A%D8%B1%D8%AA%D9%87-",
    "ts": 1797933600000,
    "desc": "",
    "img": null,
@@ -667,8 +1109,8 @@
    "cls": "indep",
    "tag": "مصرية خاصة",
    "stream": "eg",
-   "title": "قتل أمه بـ12 طعنة يوم العيد.. قصة طالب الشرقية بعد إلغاء البراءة وإحالته",
-   "link": "https://www.masrawy.com/news/news_regions/details/2026/12/22/3097793/%D9%82%D8%AA%D9%84-%D8%A3%D9%85%D9%87-%D8%A8%D9%8012-%D8%B7%D8%B9%D9%86%D8%A9-%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%B9%D9%8A%D8%AF-%D9%82%D8%B5%D8%A9-%D8%B7%D8%A7%D9%84%D8%A8-%D8%A7%D9%84%D8%B4%D8%B1%D9%82%D9%8A%D8%A9-%D8%A8%D8%B9%D8%AF-%D8%A5%D9%84%D8%BA%D8%A7%D8%A1-%D8%A7%D9%84%D8%A8%D8%B1%D8%A7%D8%A1%D8%A9-%D9%88%D8%A5%D8%AD%D8%A7%D9%84%D8%AA%D9%87",
+   "title": "لميس الحديدي تشارك آخر ظهور إعلامي لمحمد منير وتستعيد ذكرياتها معه",
+   "link": "https://www.masrawy.com/news/news_egypt/details/2026/12/22/3097944/%D9%84%D9%85%D9%8A%D8%B3-%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AF%D9%8A-%D8%AA%D8%B4%D8%A7%D8%B1%D9%83-%D8%A2%D8%AE%D8%B1-%D8%B8%D9%87%D9%88%D8%B1-%D8%A5%D8%B9%D9%84%D8%A7%D9%85%D9%8A-%D9%84%D9%85%D8%AD%D9%85%D8%AF-%D9%85%D9%86%D9%8A%D8%B1-%D9%88%D8%AA%D8%B3%D8%AA%D8%B9%D9%8A%D8%AF-%D8%B0%D9%83%D8%B1%D9%8A%D8%A7%D8%AA%D9%87%D8%A7-%D9%85%D8%B9%D9%87",
    "ts": 1797933600000,
    "desc": "",
    "img": null,
@@ -680,8 +1122,8 @@
    "cls": "indep",
    "tag": "مصرية خاصة",
    "stream": "eg",
-   "title": "أرقام غير رسمية: مليون مشرد في شوارع مصر",
-   "link": "https://www.masrawy.com/news/news_economy/details/2026/12/22/3097786/%D8%A3%D8%B1%D9%82%D8%A7%D9%85-%D8%BA%D9%8A%D8%B1-%D8%B1%D8%B3%D9%85%D9%8A%D8%A9-%D9%85%D9%84%D9%8A%D9%88%D9%86-%D9%85%D8%B4%D8%B1%D8%AF-%D9%81%D9%8A-%D8%B4%D9%88%D8%A7%D8%B1%D8%B9-%D9%85%D8%B5%D8%B1",
+   "title": "وزير التموين ومحافظ الجيزة يبحثان تثبيت أسعار السلع حتى نهاية رمضان",
+   "link": "https://www.masrawy.com/news/news_egypt/details/2026/12/22/3097906/%D9%88%D8%B2%D9%8A%D8%B1-%D8%A7%D9%84%D8%AA%D9%85%D9%88%D9%8A%D9%86-%D9%88%D9%85%D8%AD%D8%A7%D9%81%D8%B8-%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9-%D9%8A%D8%A8%D8%AD%D8%AB%D8%A7%D9%86-%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B3%D9%84%D8%B9-%D8%AD%D8%AA%D9%89-%D9%86%D9%87%D8%A7%D9%8A%D8%A9-%D8%B1%D9%85%D8%B6%D8%A7%D9%86",
    "ts": 1797933600000,
    "desc": "",
    "img": null,
@@ -693,8 +1135,8 @@
    "cls": "indep",
    "tag": "مصرية خاصة",
    "stream": "eg",
-   "title": "بدر الصقيع.. القمر يقترب من الأرض لأقرب مسافة خلال 2026",
-   "link": "https://www.masrawy.com/news/news_egypt/details/2026/12/22/3097826/%D8%A8%D8%AF%D8%B1-%D8%A7%D9%84%D8%B5%D9%82%D9%8A%D8%B9-%D8%A7%D9%84%D9%82%D9%85%D8%B1-%D9%8A%D9%82%D8%AA%D8%B1%D8%A8-%D9%85%D9%86-%D8%A7%D9%84%D8%A3%D8%B1%D8%B6-%D9%84%D8%A3%D9%82%D8%B1%D8%A8-%D9%85%D8%B3%D8%A7%D9%81%D8%A9-%D8%AE%D9%84%D8%A7%D9%84-2026",
+   "title": "إصابة شخصين في تصادم سيارتين بمنطقة صينية الحي الخامس بمدينة العبور -صور",
+   "link": "https://www.masrawy.com/news/news_regions/details/2026/12/22/3097962/%D8%A5%D8%B5%D8%A7%D8%A8%D8%A9-%D8%B4%D8%AE%D8%B5%D9%8A%D9%86-%D9%81%D9%8A-%D8%AA%D8%B5%D8%A7%D8%AF%D9%85-%D8%B3%D9%8A%D8%A7%D8%B1%D8%AA%D9%8A%D9%86-%D8%A8%D9%85%D9%86%D8%B7%D9%82%D8%A9-%D8%B5%D9%8A%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D8%AD%D9%8A-%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3-%D8%A8%D9%85%D8%AF%D9%8A%D9%86%D8%A9-%D8%A7%D9%84%D8%B9%D8%A8%D9%88%D8%B1-%D8%B5%D9%88%D8%B1",
    "ts": 1797933600000,
    "desc": "",
    "img": null,
@@ -706,8 +1148,8 @@
    "cls": "indep",
    "tag": "مصرية خاصة",
    "stream": "eg",
-   "title": "الحرس الثوري الإيراني يعلن انفجار 4 ناقلات نفط بألغام في مضيق هرمز",
-   "link": "https://www.masrawy.com/news/news_publicaffairs/details/2026/12/22/3097831/%D8%A7%D9%84%D8%AD%D8%B1%D8%B3-%D8%A7%D9%84%D8%AB%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D8%A5%D9%8A%D8%B1%D8%A7%D9%86%D9%8A-%D9%8A%D8%B9%D9%84%D9%86-%D8%A7%D9%86%D9%81%D8%AC%D8%A7%D8%B1-4-%D9%86%D8%A7%D9%82%D9%84%D8%A7%D8%AA-%D9%86%D9%81%D8%B7-%D8%A8%D8%A3%D9%84%D8%BA%D8%A7%D9%85-%D9%81%D9%8A-%D9%85%D8%B6%D9%8A%D9%82-%D9%87%D8%B1%D9%85%D8%B2",
+   "title": "النائب العام لسلطنة عمان يناقش رسالة الدكتوراه بحقوق عين شمس",
+   "link": "https://www.masrawy.com/news/news_egypt/details/2026/12/22/3097960/%D8%A7%D9%84%D9%86%D8%A7%D8%A6%D8%A8-%D8%A7%D9%84%D8%B9%D8%A7%D9%85-%D9%84%D8%B3%D9%84%D8%B7%D9%86%D8%A9-%D8%B9%D9%85%D8%A7%D9%86-%D9%8A%D9%86%D8%A7%D9%82%D8%B4-%D8%B1%D8%B3%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1%D8%A7%D9%87-%D8%A8%D8%AD%D9%82%D9%88%D9%82-%D8%B9%D9%8A%D9%86-%D8%B4%D9%85%D8%B3",
    "ts": 1797933600000,
    "desc": "",
    "img": null,
@@ -719,11 +1161,37 @@
    "cls": "indep",
    "tag": "مصرية خاصة",
    "stream": "eg",
-   "title": "مجلس الدولة الليبي يرفض تكليف صدام حفتر بقيادة الجيش",
-   "link": "https://www.masrawy.com/news/news_publicaffairs/details/2026/12/22/3097827/%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A9-%D8%A7%D9%84%D9%84%D9%8A%D8%A8%D9%8A-%D9%8A%D8%B1%D9%81%D8%B6-%D8%AA%D9%83%D9%84%D9%8A%D9%81-%D8%B5%D8%AF%D8%A7%D9%85-%D8%AD%D9%81%D8%AA%D8%B1-%D8%A8%D9%82%D9%8A%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D8%AC%D9%8A%D8%B4",
+   "title": "إيران تتوعد بالرد على الهجوم الأمريكي في العراق",
+   "link": "https://www.masrawy.com/news/news_publicaffairs/details/2026/12/22/3097958/%D8%A5%D9%8A%D8%B1%D8%A7%D9%86-%D8%AA%D8%AA%D9%88%D8%B9%D8%AF-%D8%A8%D8%A7%D9%84%D8%B1%D8%AF-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D9%87%D8%AC%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82",
    "ts": 1797933600000,
    "desc": "",
    "img": null,
+   "via": "html"
+  },
+  {
+   "src": "masrawy",
+   "srcName": "مصراوي",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "تحصيل 30 دولارًا لكل مغادر من مطار القاهرة في هذا الموعد",
+   "link": "https://www.masrawy.com/news/news_egypt/details/2026/12/22/3097858/%D8%AA%D8%AD%D8%B5%D9%8A%D9%84-30-%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D8%A7-%D9%84%D9%83%D9%84-%D9%85%D8%BA%D8%A7%D8%AF%D8%B1-%D9%85%D9%86-%D9%85%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%81%D9%8A-%D9%87%D8%B0%D8%A7-%D8%A7%D9%84%D9%85%D9%88%D8%B9%D8%AF",
+   "ts": 1797933600000,
+   "desc": "",
+   "img": "https://media.gemini.media/img/thumb/2026/6/9/2026_6_9_1_18_55_481.webp",
+   "via": "html"
+  },
+  {
+   "src": "masrawy",
+   "srcName": "مصراوي",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "\"البحوث الفلكية\" تكشف سبب الهزة الأرضية بمنطقة سقارة",
+   "link": "https://www.masrawy.com/news/news_egypt/details/2026/12/22/3097603/-%D8%A7%D9%84%D8%A8%D8%AD%D9%88%D8%AB-%D8%A7%D9%84%D9%81%D9%84%D9%83%D9%8A%D8%A9-%D8%AA%D9%83%D8%B4%D9%81-%D8%B3%D8%A8%D8%A8-%D8%A7%D9%84%D9%87%D8%B2%D8%A9-%D8%A7%D9%84%D8%A3%D8%B1%D8%B6%D9%8A%D8%A9-%D8%A8%D9%85%D9%86%D8%B7%D9%82%D8%A9-%D8%B3%D9%82%D8%A7%D8%B1%D8%A9",
+   "ts": 1797933600000,
+   "desc": "",
+   "img": "https://media.gemini.media/img/thumb/2026/8/3/2026_8_3_5_35_31_975.webp",
    "via": "html"
   },
   {
@@ -745,11 +1213,11 @@
    "cls": "indep",
    "tag": "مصرية خاصة",
    "stream": "eg",
-   "title": "رحيل منير.. دموع وداع أم مظاهرة حب؟!",
-   "link": "https://www.masrawy.com/news/news_essays/details/2026/12/22/3097803/%D8%B1%D8%AD%D9%8A%D9%84-%D9%85%D9%86%D9%8A%D8%B1-%D8%AF%D9%85%D9%88%D8%B9-%D9%88%D8%AF%D8%A7%D8%B9-%D8%A3%D9%85-%D9%85%D8%B8%D8%A7%D9%87%D8%B1%D8%A9-%D8%AD%D8%A8-",
+   "title": "تأكيدًا لمصراوي.. إيقاف تشغيل 10 قطارات بسبب ضعف المشغولية",
+   "link": "https://www.masrawy.com/news/news_egypt/details/2026/12/22/3097660/%D8%AA%D8%A3%D9%83%D9%8A%D8%AF-%D8%A7-%D9%84%D9%85%D8%B5%D8%B1%D8%A7%D9%88%D9%8A-%D8%A5%D9%8A%D9%82%D8%A7%D9%81-%D8%AA%D8%B4%D8%BA%D9%8A%D9%84-10-%D9%82%D8%B7%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A8%D8%B3%D8%A8%D8%A8-%D8%B6%D8%B9%D9%81-%D8%A7%D9%84%D9%85%D8%B4%D8%BA%D9%88%D9%84%D9%8A%D8%A9",
    "ts": 1797933600000,
    "desc": "",
-   "img": "https://media.gemini.media/img/thumb/2026/4/21/2026_4_21_18_49_18_315.webp",
+   "img": "https://media.gemini.media/img/thumb/2026/8/28/2026_8_28_15_26_58_769.webp",
    "via": "html"
   },
   {
@@ -758,310 +1226,50 @@
    "cls": "indep",
    "tag": "مصرية خاصة",
    "stream": "eg",
-   "title": "رسميا.. التأمينات تعلن رفع الحدين الأدنى والأقصى للأجر التأميني بدءًا من",
-   "link": "https://www.masrawy.com/news/news_economy/details/2026/12/22/3097647/%D8%B1%D8%B3%D9%85%D9%8A%D8%A7-%D8%A7%D9%84%D8%AA%D8%A3%D9%85%D9%8A%D9%86%D8%A7%D8%AA-%D8%AA%D8%B9%D9%84%D9%86-%D8%B1%D9%81%D8%B9-%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D9%86-%D8%A7%D9%84%D8%A3%D8%AF%D9%86%D9%89-%D9%88%D8%A7%D9%84%D8%A3%D9%82%D8%B5%D9%89-%D9%84%D9%84%D8%A3%D8%AC%D8%B1-%D8%A7%D9%84%D8%AA%D8%A3%D9%85%D9%8A%D9%86%D9%8A-%D8%A8%D8%AF%D8%A1-%D8%A7-%D9%85%D9%86",
+   "title": "شعبة المخابز تقترح تقليل حصة الفرد من 5 إلى 4 أرغفة بديلا عن تخفيض وزن",
+   "link": "https://www.masrawy.com/news/news_egypt/details/2026/12/22/3097770/%D8%B4%D8%B9%D8%A8%D8%A9-%D8%A7%D9%84%D9%85%D8%AE%D8%A7%D8%A8%D8%B2-%D8%AA%D9%82%D8%AA%D8%B1%D8%AD-%D8%AA%D9%82%D9%84%D9%8A%D9%84-%D8%AD%D8%B5%D8%A9-%D8%A7%D9%84%D9%81%D8%B1%D8%AF-%D9%85%D9%86-5-%D8%A5%D9%84%D9%89-4-%D8%A3%D8%B1%D8%BA%D9%81%D8%A9-%D8%A8%D8%AF%D9%8A%D9%84%D8%A7-%D8%B9%D9%86-%D8%AA%D8%AE%D9%81%D9%8A%D8%B6-%D9%88%D8%B2%D9%86",
    "ts": 1797933600000,
    "desc": "",
-   "img": null,
+   "img": "https://media.gemini.media/img/thumb/2017/3/7/2017_3_7_22_55_46_228.webp",
    "via": "html"
   },
   {
-   "src": "masrawy",
-   "srcName": "مصراوي",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "الذهب في مصر يخسر 55 جنيها رغم هبوط الأوقية 30 دولارا",
-   "link": "https://www.masrawy.com/news/news_economy/details/2026/12/22/3097714/%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D9%8A%D8%AE%D8%B3%D8%B1-55-%D8%AC%D9%86%D9%8A%D9%87%D8%A7-%D8%B1%D8%BA%D9%85-%D9%87%D8%A8%D9%88%D8%B7-%D8%A7%D9%84%D8%A3%D9%88%D9%82%D9%8A%D8%A9-30-%D8%AF%D9%88%D9%84%D8%A7%D8%B1%D8%A7",
-   "ts": 1797933600000,
-   "desc": "",
-   "img": null,
-   "via": "html"
-  },
-  {
-   "src": "masrawy",
-   "srcName": "مصراوي",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "كم سجلت سبائك BTC بالمصنعية بعد انخفاض أسعار الذهب؟",
-   "link": "https://www.masrawy.com/news/news_economy/details/2026/12/22/3097713/%D9%83%D9%85-%D8%B3%D8%AC%D9%84%D8%AA-%D8%B3%D8%A8%D8%A7%D8%A6%D9%83-btc-%D8%A8%D8%A7%D9%84%D9%85%D8%B5%D9%86%D8%B9%D9%8A%D8%A9-%D8%A8%D8%B9%D8%AF-%D8%A7%D9%86%D8%AE%D9%81%D8%A7%D8%B6-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-",
-   "ts": 1797933600000,
-   "desc": "",
-   "img": null,
-   "via": "html"
-  },
-  {
-   "src": "wafd",
-   "srcName": "الوفد",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "\"المطران الذي لا ينام\".. الأنبا يوأنس يحظى بإشادة الأقباط خلال تسابيح كيهك",
-   "link": "https://www.alwafd.news/6031245",
-   "ts": 1797923640000,
-   "desc": "من أسيوط إلى القاهرة، ومنها إلى الإسكندرية ثم الإمارات، يعود الأنبا يوأنس مطران أسيوط وتوابعها وسكرتير المجمع المقدس، إلى إيبارشيته ليواصل رحلة تسبيح كيهك، وكأن المسافات لا تثقل خطواته، والساعات الطوي ...",
-   "img": "http://www.bing.com/th?id=ONUT.MVUOeQ1AWSFFDiH-9hYVjQ&amp;pid=News",
-   "via": "bing"
-  },
-  {
-   "src": "wafd",
-   "srcName": "الوفد",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "إيران: الحرب لم تنتهِ بعد.. وسنوجه ضربات أشد حال تجدد المواجهة",
-   "link": "https://www.alwafd.news/6031244",
-   "ts": 1797923640000,
-   "desc": "أكد قائد الجيش الإيراني، اللواء أمير حاتمي، أن الحرب لم تنتهِ بعد، مشيرا إلى وقوع أضرار جسيمة بالقواعد الأمريكية في عدد من دول المنطقة، بينها البحرين والكويت وقطر، ومتوعدا بتوجيه ضربات أشد في حال تجدد ...",
-   "img": "http://www.bing.com/th?id=ONUT.UpufkioKUHY_bYgvnJ2unw&amp;pid=News",
-   "via": "bing"
-  },
-  {
-   "src": "wafd",
-   "srcName": "الوفد",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "الأعلى للإعلام يصدر 7 تراخيص جديدة لمواقع إلكترونية",
-   "link": "https://www.alwafd.news/6031251",
-   "ts": 1797923640000,
-   "desc": "وافق المجلس الأعلى لتنظيم الإعلام، برئاسة المهندس خالد عبدالعزيز، على منح التراخيص وتقنين الأوضاع لـ7 مواقع إلكترونية، بعد مراجعة الملفات والتأكد من استيفاء المعايير والشروط القانونية والمهنية، وذلك ف ...",
-   "img": "http://www.bing.com/th?id=ONUT.MVUOeQ1AWSFFDiH-9hYVjQ&amp;pid=News",
-   "via": "bing"
-  },
-  {
-   "src": "wafd",
-   "srcName": "الوفد",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "إصابة عدد من الفلسطينيين بعد غارة استهداف مركبة مدنية بغزة",
-   "link": "https://www.alwafd.news/6031241",
-   "ts": 1797923640000,
-   "desc": "أشارت مصادر محلية في غزة إلى إصابة عدد من المواطنين الفلسطينيين في غارة من مسيرة إسرائيلية على مركبة مدنية في شارع الجلاء بمدينة غزة,.",
-   "img": "http://www.bing.com/th?id=ONUT.MVUOeQ1AWSFFDiH-9hYVjQ&amp;pid=News",
-   "via": "bing"
-  },
-  {
-   "src": "wafd",
-   "srcName": "الوفد",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "أزمة لائحة السوبر.. هل يحق لاتحاد الكرة تغيير نظام البطولة قبل انطلاقها بأيام؟",
-   "link": "https://www.alwafd.news/6031252",
-   "ts": 1797923580000,
-   "desc": "أثارت أزمة لائحة كأس السوبر جدلًا واسعًا خلال الأيام الأخيرة، في ظل غياب لائحة معلنة للنسخة المقبلة، رغم تحديد موعد إقامة مباريات نصف النهائي يوم 27 يناير 2027 في قطر، وهو ما فتح الباب أمام تساؤلات بش ...",
-   "img": "http://www.bing.com/th?id=ONUT.sFT8YGuHvOSwbiXiGfoC-Q&amp;pid=News",
-   "via": "bing"
-  },
-  {
-   "src": "wafd",
-   "srcName": "الوفد",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "هواوي تكشف لـ«الوفد» كيف دخل الذكاء الاصطناعي غرف المستشفيات",
-   "link": "https://www.alwafd.news/6031249",
-   "ts": 1797923400000,
-   "desc": "كشف هونج إنج كوه، رئيس وحدة أعمال القطاع العام العالمي بشركة هواوي، في تصريحات خاصة لـ«الوفد»، أن قطاع الرعاية الصحية يتصدر الصناعات الأسرع في تبني تطبيقات الذكاء الاصطناعي على مستوى العالم، متقدمًا ع ...",
-   "img": "http://www.bing.com/th?id=ONUT.MVUOeQ1AWSFFDiH-9hYVjQ&amp;pid=News",
-   "via": "bing"
-  },
-  {
-   "src": "wafd",
-   "srcName": "الوفد",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "تشغيل محطة وقود جديدة بمدينة قنا",
-   "link": "https://www.alwafd.news/6031248",
-   "ts": 1797923400000,
-   "desc": "افتتح اللواء دكتور مصطفى الببلاوي، محافظ قنا، أول محطة وقود «شل أوت» بالمحافظة بجوار السوق الحضاري ومدخل المواقف بمدينة قنا؛ في إطار دعم وتطوير منظومة الخدمات المقدمة للمواطنين، والتوسع في إقامة مشروع ...",
-   "img": "http://www.bing.com/th?id=ONUT.MVUOeQ1AWSFFDiH-9hYVjQ&amp;pid=News",
-   "via": "bing"
-  },
-  {
    "src": "rosa",
    "srcName": "روزاليوسف",
    "cls": "indep",
    "tag": "مصرية خاصة",
    "stream": "eg",
-   "title": "«يوم الوفاء» في قنا.. تكريم منى محفوظ أول سيدة تتولى منصب وكيل وزارة الشباب والرياضة بالصعيد",
-   "link": "https://www.rosaelyoussef.com/1466265",
-   "ts": 1797922740000,
-   "desc": "في مشهد يعكس ثقافة الوفاء وتقدير أصحاب العطاء، شهد مركز شباب عزبة حامد بمحافظة قنا احتفالية لتكريم منى محفوظ مبارك السمهودي، وكيل وزارة الشباب والرياضة الأسبق بقنا، وأول سيدة تتولى هذا المنصب في ...",
-   "img": "http://www.bing.com/th?id=ONUT.hbl54VzFGKizFUeDRsn9MQ&amp;pid=News",
+   "title": "وكيل طاقة الشيوخ يقترح برج تحكم وطني لمراقبة شاحنات النقل الثقيل بالذكاء الاصطناعي",
+   "link": "https://www.rosaelyoussef.com/1466299",
+   "ts": 1797933480000,
+   "desc": "وأضاف أن تقنيات الذكاء الاصطناعي داخل كابينة القيادة تتيح رصد مؤشرات النعاس والإرهاق والتثاؤب والتشتت واستخدام الهاتف المحمول وعدم ربط حزام الأمان، إلى جانب مراقبة محيط المركبة ورصد مخاطر الاصطدام ...",
+   "img": "http://www.bing.com/th?id=ONUT.FPTZ3BNd5bIMyw1Dzzhxhg&amp;pid=News",
    "via": "bing"
   },
   {
-   "src": "rosa",
-   "srcName": "روزاليوسف",
+   "src": "watan",
+   "srcName": "الوطن",
    "cls": "indep",
    "tag": "مصرية خاصة",
    "stream": "eg",
-   "title": "مد العمل بـ\"طب أسرة الجلاوية\" حتى الثامنة مساءً وتوفير أماكن بديلة للباعة الجائلين بساقلتة",
-   "link": "https://www.rosaelyoussef.com/1466259",
-   "ts": 1797922260000,
-   "desc": "تنفيذًا لتوجيهات المحافظ.. مد العمل بـ طب أسرة الجلاوية حتى الثامنة مساءً بدلًا من الثانية ظهرًا وتوفير أماكن بديلة للباعة الجائلين بساقلتة .",
-   "img": "http://www.bing.com/th?id=ONUT.6spQYEmw_cebNN9la6hYBQ&amp;pid=News",
+   "title": "متحدث اللجنة المصرية: مصر لم تتخلَّ عن غزة.. والأطفال يطلبون علم مصر بدل المساعدات",
+   "link": "https://www.elwatannews.com/news/details/8422284",
+   "ts": 1797926160000,
+   "desc": "أكد محمد منصور المتحدث باسم اللجنة المصرية لإغاثة قطاع غزة أن مصر لم تتخل عن غزة أو سكانها مشدد ا على أن القضية الفلسطينية وأطفال غزة - الوطن ...",
+   "img": "http://www.bing.com/th?id=ONUT.BsR5N_XyA-6jIqaTztYIOQ&amp;pid=News",
    "via": "bing"
   },
   {
-   "src": "wafd",
-   "srcName": "الوفد",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
+   "src": "ahramen",
+   "srcName": "Ahram Online",
+   "cls": "semi",
+   "tag": "شبه رسمية",
    "stream": "eg",
-   "title": "أسعار النفط تستعيد مكاسبها وسط مخاوف من اضطراب الإمدادات في مضيق هرمز",
-   "link": "https://www.alwafd.news/6031231",
-   "ts": 1797922140000,
-   "desc": "عاودت أسعار النفط العالمية ارتفاعها خلال تعاملات اليوم الثلاثاء 22 ديسمبر 2026، بعد تراجعها في بداية الجلسة، مدعومة بتزايد المخاوف بشأن أمن إمدادات ...",
-   "img": "http://www.bing.com/th?id=ONUT.MVUOeQ1AWSFFDiH-9hYVjQ&amp;pid=News",
-   "via": "bing"
-  },
-  {
-   "src": "wafd",
-   "srcName": "الوفد",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "ألسن عين شمس تتأهل إلى نصف نهائي مسابقة «السنيون يبتكرون»",
-   "link": "https://www.alwafd.news/6031233",
-   "ts": 1797922140000,
-   "desc": "أعلنت وحدة دعم الابتكار وريادة الأعمال (iHub) بكلية الألسن جامعة عين شمس، بالتعاون مع وحدة دعم الابتكار وريادة الأعمال بكلية الحاسبات والمعلومات، نتائج المرحلة الثانية من تصفيات مسابقة «السنيون يبتكرو ...",
-   "img": "http://www.bing.com/th?id=ONUT.MVUOeQ1AWSFFDiH-9hYVjQ&amp;pid=News",
-   "via": "bing"
-  },
-  {
-   "src": "wafd",
-   "srcName": "الوفد",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "جهاز مستقبل مصر يعيد الحياة لبحيرة البردويل.. حماية للثروة السمكية",
-   "link": "https://www.alwafd.news/6031229",
-   "ts": 1797922140000,
-   "desc": "تمثل بحيرة البردويل واحدة من أهم الثروات الطبيعية التي تمتلكها مصر، لما تتمتع به من مقومات بيئية وإنتاجية متميزة جعلت منتجاتها السمكية تحظى بسمعة عالمية، فضلًا عن دورها الحيوي في توفير مصدر دخل لآلاف ...",
-   "img": "http://www.bing.com/th?id=ONUT.MVUOeQ1AWSFFDiH-9hYVjQ&amp;pid=News",
-   "via": "bing"
-  },
-  {
-   "src": "wafd",
-   "srcName": "الوفد",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "محمود ممدوح يتصدر سباق هدافي الدوري.. وصلاح محسن يطارده قبل الجولة الـ12",
-   "link": "https://www.alwafd.news/6031232",
-   "ts": 1797922080000,
-   "desc": "اشتعل الصراع على لقب هداف الدوري المصري الممتاز موسم 2026-2027، قبل استكمال منافسات الجولة الثانية عشرة، في ظل المنافسة بين محمود ممدوح، مهاجم مودرن سبورت، وصلاح محسن، مهاجم المصري البورسعيدي، على صدا ...",
-   "img": "http://www.bing.com/th?id=ONUT.hbSH9jRM-qu5gyEetOCkNA&amp;pid=News",
-   "via": "bing"
-  },
-  {
-   "src": "wafd",
-   "srcName": "الوفد",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "المطارات المصرية تحقق نموًا متصاعدًا بنسبة 15.18% في حركة الطائرات",
-   "link": "https://www.alwafd.news/6031228",
-   "ts": 1797922080000,
-   "desc": "أظهرت مؤشرات التشغيل بالمطارات الإقليمية والسياحية المصرية خلال عام 2026 استمرار الأداء الإيجابي لمنظومة النقل الجوي، وتحقيق معدلات نمو في حركة الطائرات وأعداد الركاب مقارنة بعام 2025 ...",
-   "img": "http://www.bing.com/th?id=ONUT.MVUOeQ1AWSFFDiH-9hYVjQ&amp;pid=News",
-   "via": "bing"
-  },
-  {
-   "src": "wafd",
-   "srcName": "الوفد",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "تردد قناة MBC مصر كوميدي الجديدة ومواعيد انطلاقها ليلة رأس السنة",
-   "link": "https://www.alwafd.news/6031226",
-   "ts": 1797922080000,
-   "desc": "تستعد شبكة قنوات «MBC مصر» لإطلاق أحدث قنواتها «MBC مصر كوميدي»، بالتزامن مع ليلة رأس السنة، لتقدم لجمهورها في مصر والعالم العربي خريطة برامجية وترفيهية متنوعة، تضم مجموعة من المسرحيات والمسلسلات ...",
-   "img": "http://www.bing.com/th?id=ONUT.3c_-DSygW6mJmekH71Tl1Q&amp;pid=News",
-   "via": "bing"
-  },
-  {
-   "src": "wafd",
-   "srcName": "الوفد",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "محمد بلال رئيس نادي سموحة يفتح كل الملفات في حوار لا تنقصه الصراحة مع «بوابة الوفد»",
-   "link": "https://www.alwafd.news/6031217",
-   "ts": 1797921660000,
-   "desc": "يعد الدكتور محمد بلال رئيس نادي سموحة بدون ادنى شك احد اهم الشخصيات الرياضية في مصر سواء كلاعب سابق تدرج في كل فرق الناشئين داخل نادي سموحة حتى وصل الى ان اصبح قائد الفريق الاول في بداية التسعينات وبع ...",
-   "img": "http://www.bing.com/th?id=ONUT.MVUOeQ1AWSFFDiH-9hYVjQ&amp;pid=News",
-   "via": "bing"
-  },
-  {
-   "src": "rosa",
-   "srcName": "روزاليوسف",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "تداول 30 سفينة للحاويات والبضائع العامة بميناء دمياط",
-   "link": "https://www.rosaelyoussef.com/1466222",
-   "ts": 1797920220000,
-   "desc": "ذكرت هيئة ميناء دمياط أن الميناء استقبل 10 سفن وغادرته 7 آخرى خلال الـ 24 ساعة الماضية، ليصل إجمالي عدد السفن المتراكية بالميناء والمتداول عليها إلى 30 سفينة.",
-   "img": "http://www.bing.com/th?id=ONUT.MU-IkcOJncSdNuDSKtVW7w&amp;pid=News",
-   "via": "bing"
-  },
-  {
-   "src": "rosa",
-   "srcName": "روزاليوسف",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "وكالة الأمن السيبراني الإيطالية تحذر من تزايد مخاطر الهجمات الإلكترونية باستخدام الذكاء ...",
-   "link": "https://www.rosaelyoussef.com/1466234",
-   "ts": 1797919860000,
-   "desc": "حثت وكالة الأمن السيبراني في إيطاليا على توخي الحذر من ازدياد مخاطر الهجمات الالكترونية التي تنفذ باستخدام أنظمة الذكاء الاصطناعي خلال فترة عيد الميلاد ...",
-   "img": "http://www.bing.com/th?id=ONUT.AkNfYdcJPX9doM0gLoO0Cg&amp;pid=News",
-   "via": "bing"
-  },
-  {
-   "src": "rosa",
-   "srcName": "روزاليوسف",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "الكويت والأردن تؤكدان دعم كل المبادرات والمساعي والجهود الهادفة إلى إرساء السلام والأمن ...",
-   "link": "https://www.rosaelyoussef.com/1466238",
-   "ts": 1797919620000,
-   "desc": "بحث أمير الكويت الشيخ مشعل الأحمد الجابر الصباح، في قصر بيان ظهر اليوم، مع الملك عبدالله الثاني ابن الحسين ملك المملكة الأردنية الهاشمية، ...",
-   "img": "http://www.bing.com/th?id=ONUT.N230U9UVVMGCWu9UMrzL8w&amp;pid=News",
-   "via": "bing"
-  },
-  {
-   "src": "rosa",
-   "srcName": "روزاليوسف",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "رئيس جامعة كفر الشيخ يستقبل محافظ دمياط لمناقشة رسالة ماجستير بكلية الآداب",
-   "link": "https://www.rosaelyoussef.com/1466242",
-   "ts": 1797919560000,
-   "desc": "استقبل الدكتور يحيى زكريا عيد، رئيس جامعة كفر الشيخ، اليوم، الدكتور حسام فوزي، محافظ دمياط، وذلك على هامش زيارته للجامعة لمناقشة رسالة ماجستير بكلية الآداب، في مشهد يعكس الدور العلمي والمجتمعي للجامعة ...",
-   "img": "http://www.bing.com/th?id=ONUT.r03YpPvs3VXaxR28em4wuA&amp;pid=News",
-   "via": "bing"
-  },
-  {
-   "src": "rosa",
-   "srcName": "روزاليوسف",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "220 سريرًا للأمل.. انطلاق أعمال مستشفى ميت سراج بالمنوفية",
-   "link": "https://www.rosaelyoussef.com/1466236",
-   "ts": 1797919560000,
-   "desc": "تنفيذا لتوجيهات اللواء عمرو الغريب محافظ المنوفية بالعمل على تطوير المنظومة الصحية والإرتقاء بمستوى الخدمات الطبية المقدمة ، انطلقت اليوم الأعمال الإنشائية بمشروع إنشاء مستشفى ميت سراج للصحة النفسية و ...",
-   "img": "http://www.bing.com/th?id=ONUT.NHUDElaeRUU2way3sF9kqw&amp;pid=News",
+   "title": "Egypt accelerates airport upgrades as regional flights surge 15.18% in 2026",
+   "link": "https://english.ahram.org.eg/News/586490.aspx",
+   "ts": 1797923880000,
+   "desc": "Prime Minister Mostafa Madbouly called on Tuesday for accelerating the modernisation of Egypt’s airports as regional and tourist airports recorded a 15.18 percent increase in flights in 2026, with ...",
+   "img": "http://www.bing.com/th?id=ONUT.l18pmmRs_ciarJZu5gSL9w&amp;pid=News",
    "via": "bing"
   },
   {
@@ -1070,11 +1278,11 @@
    "cls": "indep",
    "tag": "مصرية مستقلة",
    "stream": "eg",
-   "title": "نبيل فهمي ولافروف يبحثان تطورات القضية الفلسطينية والاعتداءات الإيرانية على الخليج",
-   "link": "https://www.dostor.org/5821681",
+   "title": "سر الخبيئة.. د. أحمد عثمان عضو بعثة كشف سقارة: 5 مواسم حفائر قادت إلى توابيت زوجة رمسيس الثانى ...",
+   "link": "https://www.dostor.org/5821801",
    "ts": 1797918780000,
-   "desc": "بحث الأمين العام لجامعة الدول العربية، نبيل فهمي، مع وزير الخارجية الروسي سيرجي لافروف، في موسكو، يوم الثلاثاء، تطورات الأوضاع في المنطقة، وفي مقدمتها القضية الفلسطينية والاعتداءات الإيرانية على عدد م ...",
-   "img": "http://www.bing.com/th?id=ONUT.0ROJBzawGQSky5JtTdQb0g&amp;pid=News",
+   "desc": "قال الأستاذ الدكتور أحمد مصطفى عثمان، أستاذ الآثار المصرية بجامعة مصر للعلوم والتكنولوجيا عضو بعثة الجامعة بمنطقة سقارة، إن الكشف الأثرى الجديد يعتبر «كشف القرن»، إذ جرى العثور على توابيت مرتبطة بالمل ...",
+   "img": "http://www.bing.com/th?id=ONUT.Nb12SDAkBgA99FqbLvtKvg&amp;pid=News",
    "via": "bing"
   },
   {
@@ -1083,11 +1291,11 @@
    "cls": "indep",
    "tag": "مصرية مستقلة",
    "stream": "eg",
-   "title": "خريطة إنفاق الأسرة المصرية.. 4% للتعليم و3.4% للدخان و1.8% للثقافة والترفيه",
-   "link": "https://www.dostor.org/5821586",
+   "title": "الأمم المتحدة: إسرائيل لم تخفف قيود دخول المساعدات إلى غزة.. ووفاة طفل خامس جراء البرد القارس",
+   "link": "https://www.dostor.org/5821913",
    "ts": 1797918780000,
-   "desc": "كشف الجهاز المركزي للتعبئة العامة والإحصاء أن متوسط الإنفاق الكلي السنوي للأسرة في مصر بلغ 136.7 ألف جنيه خلال عام 2023/2024، بواقع 132.6 ألف جنيه للإنفاق الاستهلاكي، بما يمثل 97% من إجمالي الإنفاق، م ...",
-   "img": "http://www.bing.com/th?id=ONUT.LeOs2yI0eF3ZVA2cWcALTg&amp;pid=News",
+   "desc": "توفي رضيع فلسطيني يبلغ من العمر 12 يومًا في قطاع غزة، متأثرًا بانخفاض درجات الحرارة، ليصبح الطفل الخامس الذي يفارق الحياة جراء انخفاض حرارة الجسم خلال فصل الشتاء الحالي، بالتزامن مع تأكيد مسؤول أممي أ ...",
+   "img": "http://www.bing.com/th?id=ONUT.IdKrkxvNlu15vWfTgrX19w&amp;pid=News",
    "via": "bing"
   },
   {
@@ -1096,11 +1304,11 @@
    "cls": "indep",
    "tag": "مصرية مستقلة",
    "stream": "eg",
-   "title": "\"محمد منير.. صوت الحب في براءته الأولى\" يتصدر العدد 462 من مجلة مصر المحروسة",
-   "link": "https://www.dostor.org/5821578",
+   "title": "التحالف الوطني يشارك في إطلاق مرحلة تنفيذ أول استراتيجية وطنية لتمكين الأشخاص ذوي الإعاقة",
+   "link": "https://www.dostor.org/5821959",
    "ts": 1797918780000,
-   "desc": "صدر عن الهيئة العامة لقصور الثقافة برئاسة الفنان هشام عطوة، العدد الأسبوعي \"462\" من المجلة الثقافية الإلكترونية \"مصر المحروسة\" المعنية بالآداب والفنون.",
-   "img": "http://www.bing.com/th?id=ONUT.geMSC_9T3AzWvGbi60GKnQ&amp;pid=News",
+   "desc": "شارك التحالف الوطني للعمل الأهلي التنموي في حفل إطلاق وتفعيل مرحلة تنفيذ أول استراتيجية وطنية لتمكين الأشخاص ذوي الإعاقة في مصر (2026–2030)، والذي نظّمه المجلس القومي للأشخاص ذوي الإعاقة بالعاصمة الجد ...",
+   "img": "http://www.bing.com/th?id=ONUT.tiKz9gcQ5f_D2gwuYdQUpw&amp;pid=News",
    "via": "bing"
   },
   {
@@ -1109,11 +1317,11 @@
    "cls": "indep",
    "tag": "مصرية مستقلة",
    "stream": "eg",
-   "title": "\"قومي البحوث\": اختيار العالمة المصرية الدكتورة أمل أمين لعضوية اللجنة الاستشارية لـ\"يونسكو ...",
-   "link": "https://www.dostor.org/5821577",
+   "title": "محمد أنيس: الذكاء الاصطناعي يقود ثورة اقتصادية وصناعية عالمية.. والاستثمارات تتجه إلى أسواق ...",
+   "link": "https://www.dostor.org/5821819",
    "ts": 1797918780000,
-   "desc": "توجت العالمة المصرية الدكتورة أمل أمين الأستاذ بقسم البوليمرات والمخضبات بمعهد بحوث الصناعات الكيماوية بالمركز القومي للبحوث، باستحقاقين علميين دوليين رفيعي المستوى خلال الشهر الجاري، تمثلا في تعيينها ...",
-   "img": "http://www.bing.com/th?id=ONUT.ScddSMcrfjDey5nWSNMSSw&amp;pid=News",
+   "desc": "أكد محمد أنيس، عضو الجمعية المصرية للاقتصاد والتشريع السياسي، أن القراءة المستقبلية لمؤسسة فيتش بشأن نمو الاقتصاد العالمي خلال العامين المقبلين تعكس استمرار التأثير الإيجابي للاستثمارات الضخمة في البن ...",
+   "img": "http://www.bing.com/th?id=ONUT.gCu4S4Z2kkFK18wW7bcRWA&amp;pid=News",
    "via": "bing"
   },
   {
@@ -1122,11 +1330,11 @@
    "cls": "indep",
    "tag": "مصرية مستقلة",
    "stream": "eg",
-   "title": "بالتعاون مع «أكساد» ..\"بحوث الصحراء\" يستنبط صنفًا جديدًا من القمح يتحمل الملوحة والظروف المناخية ...",
-   "link": "https://www.dostor.org/5821539",
+   "title": "ترامب: الحصار البحري على إيران حقق نجاحًا غير مسبوق واقتربنا من إنهاء الملف الإيراني",
+   "link": "https://www.dostor.org/5821910",
    "ts": 1797918780000,
-   "desc": "تنفيذًا لتوجيهات علاء فاروق، وزير الزراعة واستصلاح الأراضي، نجح مركز بحوث الصحراء، بالتعاون مع منظمة المركز العربي لدراسات المناطق الجافة والأراضي القاحلة «أكساد»، في استنباط واعتماد صنف جديد من قمح ا ...",
-   "img": "http://www.bing.com/th?id=ONUT.v3TyS3Uc0W00jLiL15jgnA&amp;pid=News",
+   "desc": "قال الرئيس الأمريكي دونالد ترامب إن الحصار البحري المفروض على إيران حقق نجاحًا وصفه بأنه الأكبر في تاريخ العمليات العسكرية البحرية..",
+   "img": "http://www.bing.com/th?id=ONUT.cJIxr9gANwiLaewx1OZeoQ&amp;pid=News",
    "via": "bing"
   },
   {
@@ -1135,11 +1343,11 @@
    "cls": "indep",
    "tag": "مصرية مستقلة",
    "stream": "eg",
-   "title": "اتفاق سري يفضح نتنياهو.. ليبرمان يكشف المستور بشأن تدريب شرطة غزة",
-   "link": "https://www.dostor.org/5821494",
+   "title": "ما بعد اليونيفيل.. هل تنجح فرنسا في صياغة ترتيبات أمنية جديدة بجنوب لبنان؟",
+   "link": "https://www.dostor.org/5821930",
    "ts": 1797918780000,
-   "desc": "كشف وزير الدفاع الإسرائيلي أفيجدور ليبرمان أن رئيس الوزراء الاحتلال الإسرائيلي السابق بنيامين نتنياهو وقع مذكرة تفاهم سرية مع مجلس السلام المدعوم من الولايات المتحدة، وافق بموجبها على السماح لعناصر ال ...",
-   "img": "http://www.bing.com/th?id=ONUT.g2XYySCid-A9UdzprcRiJg&amp;pid=News",
+   "desc": "تتصدر ترتيبات المرحلة المقبلة في جنوب لبنان، ومصير قوات الأمم المتحدة المؤقتة في لبنان «اليونيفيل»، مباحثات القيادة اللبنانية مع الشركاء الدوليين، في ظل اقتراب انتهاء ولاية القوة الأممية، والحاجة إلى ...",
+   "img": "http://www.bing.com/th?id=ONUT.E8IOhZktDnERERnWb-kCeA&amp;pid=News",
    "via": "bing"
   },
   {
@@ -1148,11 +1356,11 @@
    "cls": "indep",
    "tag": "مصرية مستقلة",
    "stream": "eg",
-   "title": "المعهد القومي لعلوم البحار يوصي بإنشاء قاعدة بيانات متخصصة لدعم الدراسات الساحلية",
-   "link": "https://www.dostor.org/5821584",
+   "title": "محمد منير.. حكاية الأغنية التي رفضها في «الملك هو الملك» وأجبره الجمهور على تغيير رأيه",
+   "link": "https://www.dostor.org/5821830",
    "ts": 1797918780000,
-   "desc": "أوصى المعهد القومي لعلوم البحار والمصايد، بإنشاء قاعدة بيانات مكانية متخصصة لدعم الدراسات الساحلية، وتوظيف تقنيات الاستشعار من البعد ونظم المعلومات الجغرافية في رصد ومعالجة المشكلات البيئية، إلى جانب ...",
-   "img": "http://www.bing.com/th?id=ONUT.cl5e5JAG8aHf4sP0c69mkw&amp;pid=News",
+   "desc": "لم يكن محمد منير يتعامل مع المسرح باعتباره مساحة إضافية للغناء، بل خاض تجربته فيه بكل ما تحمله من رهبة ومخاطرة، ومن بين الحكايات التي تكشف علاقته بخشبة المسرح، ما رواه المخرج مراد منير عن أغنية «يا مم ...",
+   "img": "http://www.bing.com/th?id=ONUT.lB8TSLV9nUICpVHF1ATpAA&amp;pid=News",
    "via": "bing"
   },
   {
@@ -1161,11 +1369,11 @@
    "cls": "indep",
    "tag": "مصرية مستقلة",
    "stream": "eg",
-   "title": "موعد غرة شهر شعبان 1448 في مصر.. اعرف أول أيام الشهر",
-   "link": "https://www.dostor.org/5821542",
+   "title": "تطوير شامل الخريطة الكاملة لبرنامج التحول الاقتصادى 2030: رفع كفاءة الخدمات الأساسية.. وفرص عمل ...",
+   "link": "https://www.dostor.org/5821820",
    "ts": 1797918780000,
-   "desc": "يترقب المسلمون في مصر موعد بداية شهر شعبان 1448 هجريا، بالتزامن مع اقتراب شهر رمضان المبارك، إذ تشير الحسابات الفلكية المبدئية إلى أن يوم السبت 9 يناير 2027 سيكون غرة شهر شعبان، على أن يحسم الموعد رسم ...",
-   "img": "http://www.bing.com/th?id=ONUT.RJF8_LisFnvBEJlVT5NXCA&amp;pid=News",
+   "desc": "تستعد الحكومة للإطلاق الرسمى للبرنامج الوطنى للتحول الاقتصادى «٢٠٢٧-٢٠٣٠»، غدًا الخميس، خلال مؤتمر صحفى موسّع، تستعرض فيه مستهدفات البرنامج وخطط العمل فى عدد من القطاعات الاقتصادية والخدمية، والتى تست ...",
+   "img": "http://www.bing.com/th?id=ONUT.xsCOaSc6RT9sktsot9vYuQ&amp;pid=News",
    "via": "bing"
   },
   {
@@ -1174,11 +1382,11 @@
    "cls": "indep",
    "tag": "مصرية مستقلة",
    "stream": "eg",
-   "title": "موعد صرف مرتبات يناير 2027.. المالية تعلن جدول الصرف وتبكر المتأخرات بمناسبة عيد الميلاد",
-   "link": "https://www.dostor.org/5821301",
+   "title": "تامر حسني يشكر الرئيس السيسي على تكريم محمد منير وإطلاق اسمه على أحد شوارع أسوان",
+   "link": "https://www.dostor.org/5821812",
    "ts": 1797918780000,
-   "desc": "يترقب ملايين الموظفين والعاملين بالجهاز الإداري للدولة موعد صرف مرتبات يناير 2027، بالتزامن مع استعدادهم لاستقبال العام الميلادي الجديد، خاصة بعد إعلان وزارة المالية المواعيد الرسمية لصرف الرواتب والم ...",
-   "img": "http://www.bing.com/th?id=ONUT.ktsHSRlErLI9EvLA3Mc3WQ&amp;pid=News",
+   "desc": "أشاد الفنان تامر حسني بتوجيهات الرئيس عبد الفتاح السيسي بإطلاق اسم الفنان الراحل محمد منير على أحد شوارع محافظة أسوان، تقديرًا لمسيرته الفنية الاستثنائية وما قدمه من إسهامات بارزة في تاريخ الغناء المص ...",
+   "img": "http://www.bing.com/th?id=ONUT.sZsPqcpN0vB-ifriCpPA3A&amp;pid=News",
    "via": "bing"
   },
   {
@@ -1187,11 +1395,11 @@
    "cls": "indep",
    "tag": "مصرية مستقلة",
    "stream": "eg",
-   "title": "لندن ملاذ لجماعة الإخوان.. اتهامات لبريطانيا باستغلال الديمقراطية لحماية نشاطها",
-   "link": "https://www.dostor.org/5821644",
+   "title": "«باب الحديد».. خطاب سري من الداخلية حاول إيقاف الفيلم بسبب نقابة الشيالين",
+   "link": "https://www.dostor.org/5821839",
    "ts": 1797918780000,
-   "desc": "تواجه الحكومة البريطانية انتقادات متزايدة بسبب استمرار نشاط جماعة الإخوان انطلاقاً من العاصمة لندن، وسط اتهامات بالتساهل مع الشبكات المرتبطة بالتنظيم، والسماح لها باستغلال المساحات التي توفرها الديمقر ...",
-   "img": "http://www.bing.com/th?id=ONUT.Zzm2_ZJF4iuUTrSPsSgQOA&amp;pid=News",
+   "desc": "لم تكن المعركة التي خاضها يوسف شاهين من أجل عرض «باب الحديد» مرتبطة بمشهد جريء أو قضية أخلاقية، بل بمطلب يبدو بسيطًا في ظاهره: مجموعة من العمال يريدون تأسيس نقابة تحميهم من الاستغلال.",
+   "img": "http://www.bing.com/th?id=ONUT.66eamKfW2Hey19PiG99MKA&amp;pid=News",
    "via": "bing"
   },
   {
@@ -1200,11 +1408,11 @@
    "cls": "indep",
    "tag": "مصرية مستقلة",
    "stream": "eg",
-   "title": "الجريدة الرسمية تنشر قرار إخضاع أكثر من 8 أفدنة بتل \"كوم جلبط\" في أبو حمص لقانون حماية الآثار",
-   "link": "https://www.dostor.org/5821233",
+   "title": "خطة دعوية في مساجد دمياط على مدار 60 يوما",
+   "link": "https://www.dostor.org/5821856",
    "ts": 1797918780000,
-   "desc": "​نشر في «الوقائع المصرية قرار وزير السياحة والآثار رقم 755 لسنة 2026، بإخضاع تل آثار «كوم جلبط» بناحية دير أمس بمركز أبو حمص في محافظة البحيرة لأحكام المادة (20) من قانون حماية الآثار رقم 117 لسنة 198 ...",
-   "img": "http://www.bing.com/th?id=ONUT.3Wo9Q1U4k5upmUATs-ikmw&amp;pid=News",
+   "desc": "عقد مدير مديرية أوقاف دمياط ومدير الدعوة ، اجتماعًا موسعًا مع رؤساء الأقسام الدعوية والقرآنية لمتابعة خطة العمل خلال شهري رجب وشعبان في إطار الحرص على الارتقاء بمستوى الأداء الدعوي والقرآني، وتعزيز آل ...",
+   "img": "http://www.bing.com/th?id=ONUT.1XUd6VEK3pFH1cmV6_fJ3A&amp;pid=News",
    "via": "bing"
   },
   {
@@ -1213,11 +1421,11 @@
    "cls": "indep",
    "tag": "مصرية مستقلة",
    "stream": "eg",
-   "title": "عبر «زاد العزة 339».. الهلال الأحمر المصري يمد أهالي غزة بـ2,220 طنًا من السلال الغذائية والمستلزمات ...",
-   "link": "https://www.dostor.org/5821230",
+   "title": "الأربعاء 10 مارس موعد عيد الفطر 2027 فلكيًا.. متى يبدأ رمضان؟",
+   "link": "https://www.dostor.org/5821923",
    "ts": 1797918780000,
-   "desc": "أطلق الهلال الأحمر المصري، في الساعات الأولى من صباح اليوم، قافلة «زاد العزة.. من مصر إلى غزة» رقم 339، محملة بشاحنات المساعدات الإنسانية والإغاثية المتجهة إلى القطاع، لمواصلة دعم الأشقاء الفلسطينيين ...",
-   "img": "http://www.bing.com/th?id=ONUT.-ViGHT46mFxHIPi6T7C7Dw&amp;pid=News",
+   "desc": "بين الاستعداد لاستقبال شهر رمضان وترقب أول أيام عيد الفطر، تتجه الحسابات الفلكية إلى تحديد المواعيد المتوقعة للمناسبتين الدينيتين خلال عام 2027، إذ تشير التقديرات إلى أن الشهر الكريم سيبدأ يوم الاثنين ...",
+   "img": "http://www.bing.com/th?id=ONUT.U0oCT5igyOv2PLZGKR3n3w&amp;pid=News",
    "via": "bing"
   },
   {
@@ -1226,11 +1434,11 @@
    "cls": "indep",
    "tag": "مصرية مستقلة",
    "stream": "eg",
-   "title": "دار الأوبرا تستقبل العام الجديد بـ7 عروض لباليه «كسارة البندق»",
-   "link": "https://www.dostor.org/5821528",
+   "title": "أمير صلاح الدين يكشف كواليس موقف إنساني لا يُنسى لـ محمد منير",
+   "link": "https://www.dostor.org/5821899",
    "ts": 1797918780000,
-   "desc": "تستقبل دار الأوبرا المصرية احتفالات الكريسماس والعام الجديد بواحد من أشهر عروض الباليه الكلاسيكية في العالم، حيث تقدم فرقة باليه أوبرا القاهرة العرض الشهير «كسارة البندق»، بمصاحبة أوركسترا أوبرا القاه ...",
-   "img": "http://www.bing.com/th?id=ONUT.opgajOJq4f1jvILyRuOu0Q&amp;pid=News",
+   "desc": "كشف الفنان أمير صلاح الدين، عضو فريق «بلاك تيما»، عن موقف إنساني جمعه بالفنان الراحل محمد منير، مؤكدًا أن الكينج كان حريصًا على دعم المواهب الشابة ومساندة زملائه من الفنانين، وأنه ترك أثرًا كبيرًا في ...",
+   "img": "http://www.bing.com/th?id=ONUT.5L7K_qaybf-M-0fWFY_4BA&amp;pid=News",
    "via": "bing"
   },
   {
@@ -1239,11 +1447,11 @@
    "cls": "indep",
    "tag": "مصرية مستقلة",
    "stream": "eg",
-   "title": "في ذكراه.. صمويل بيكيت الذي واجه عبث الحياة بالسخرية والانتظار",
-   "link": "https://www.dostor.org/5821220",
+   "title": "موعد أول أيام شهر شعبان 2027 في مصر",
+   "link": "https://www.dostor.org/5821936",
    "ts": 1797918780000,
-   "desc": "تحل اليوم 22 ديسمبر ذكرى وفاة الكاتب والمسرحي الأيرلندي صمويل بيكيت، الذي رحل عام 1989 في باريس، تاركًا تجربة أدبية ومسرحية مختلفة، جعلته واحدًا من أبرز كتاب القرن العشرين، وصاحب أعمال انشغلت بأسئلة ا ...",
-   "img": "http://www.bing.com/th?id=ONUT.uwtemUZNoebiGUo2_Or1Hg&amp;pid=News",
+   "desc": "يتزايد بحث المسلمين عن موعد أول أيام شهر شعبان 2027 في مصر، بالتزامن مع اقتراب العام الميلادي الجديد، حيث يرغب الكثيرون في معرفة موعد بداية شهر شعبان لعام 1448 هجريًا، وموعد ليلة النصف من شعبان، إلى ...",
+   "img": "http://www.bing.com/th?id=ONUT.jmKA0xqxVKLB-y51rEY81Q&amp;pid=News",
    "via": "bing"
   },
   {
@@ -1260,94 +1468,16 @@
    "via": "bing"
   },
   {
-   "src": "rosa",
-   "srcName": "روزاليوسف",
+   "src": "bawaba",
+   "srcName": "البوابة نيوز",
    "cls": "indep",
    "tag": "مصرية خاصة",
    "stream": "eg",
-   "title": "الأمين العام لجامعة الدول العربية يبحث مع وزيرة الخارجية الفلسطينية الأوضاع في غزة والضفة الغربية",
-   "link": "https://www.rosaelyoussef.com/1466175",
-   "ts": 1797918420000,
-   "desc": "التقى نبيل فهمي، الأمين العام لجامعة الدول العربية، في موسكو، فارسين أغابكيان شاهين، وزيرة الخارجية والمغتربين بدولة فلسطين، وذلك على هامش أعمال الدورة السابعة لمنتدى التعاون العربي الروسي. وتناول الل ...",
-   "img": "http://www.bing.com/th?id=ONUT.gXCmmIRQq944dWvku1BZmA&amp;pid=News",
-   "via": "bing"
-  },
-  {
-   "src": "rosa",
-   "srcName": "روزاليوسف",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "مفتي الجمهورية يطرح أربعة مقترحات لتطوير منظومة التمويل الإسلامي وتعزيز أثرها التنموي",
-   "link": "https://www.rosaelyoussef.com/1466182",
-   "ts": 1797918420000,
-   "desc": "وطرح مفتي الجمهورية خلال كلمته أربعة مقترحات عملية دعا إلى تبنيها بالتعاون بين منتدى البركة للاقتصاد الإسلامي وجامعة الدول العربية والمؤسسات المعنية، بما يسهم في تطوير منظومة التمويل الإسلامي وتعزيز ...",
-   "img": "http://www.bing.com/th?id=ONUT.YNEH35MPnwFhPWg2kwfbXw&amp;pid=News",
-   "via": "bing"
-  },
-  {
-   "src": "rosa",
-   "srcName": "روزاليوسف",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "احتفالًا بالكريسماس والعام الجديد.. 7 عروض لباليه «كسارة البندق» بالمسرح الكبير",
-   "link": "https://www.rosaelyoussef.com/1466185",
-   "ts": 1797918420000,
-   "desc": "احتفالًا بأعياد الكريسماس واستقبال العام الجديد، تقدم دار الأوبرا المصرية، برئاسة الدكتور رضا الوكيل، الباليه الكلاسيكي العالمي الشهير «كسارة البندق»، لفرقة باليه أوبرا القاهرة، بمصاحبة أوركسترا أوبرا ...",
-   "img": "http://www.bing.com/th?id=ONUT.cZDP6w-sKORSULNR27OU8w&amp;pid=News",
-   "via": "bing"
-  },
-  {
-   "src": "rosa",
-   "srcName": "روزاليوسف",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "\"قومي البحوث\": اختيار العالمة المصرية الدكتورة أمل أمين لعضوية اللجنة الاستشارية لليونسكو ...",
-   "link": "https://www.rosaelyoussef.com/1466194",
-   "ts": 1797918120000,
-   "desc": "توجت العالمة المصرية الدكتورة أمل أمين الأستاذ بقسم البوليمرات والمخضبات بمعهد بحوث الصناعات الكيماوية بالمركز القومي للبحوث، باستحقاقين علميين دوليين رفيعي المستوى خلال الشهر الجاري ...",
-   "img": "http://www.bing.com/th?id=ONUT.yNlZJV7_k9c1e4WCK5qj2g&amp;pid=News",
-   "via": "bing"
-  },
-  {
-   "src": "rosa",
-   "srcName": "روزاليوسف",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "نقابة المهندسين تشكل لجنة الدمغة لوضع خطة عمل لتطوير منظومة التحصيل وتعظيم موارد النقابة",
-   "link": "https://www.rosaelyoussef.com/1466193",
-   "ts": 1797918120000,
-   "desc": "أكد الدكتور المهندس محمد عبد الغني- نقيب المهندسين، أهمية ملف الدمغة الهندسية باعتباره أهم الموارد التي تعتمد عليها النقابة في دعم أنشطتها وتوفير مواردها المالية، مشددًا على ضرورة تكثيف الجهود لتطوير ...",
-   "img": "http://www.bing.com/th?id=ONUT.AbXpypPVQbcGVnBEHTP4-w&amp;pid=News",
-   "via": "bing"
-  },
-  {
-   "src": "rosa",
-   "srcName": "روزاليوسف",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "محافظ الغربية يتفقد ورش النجارة ومصانع ومعارض صناعة الأبواب والشبابيك في دفرة",
-   "link": "https://www.rosaelyoussef.com/1466191",
-   "ts": 1797918120000,
-   "desc": "تفقد اللواء الدكتور علاء عبد المعطي محافظ الغربية جولاته الميدانية بالقرى المنتجة والتكتلات الاقتصادية،قرية دفرة التابعة لمركز طنطا، إحدى القرى الشهيرة بصناعة الأبواب والشبابيك والأخشاب، في إطار خطة ا ...",
-   "img": "http://www.bing.com/th?id=ONUT.GuTqpK-3y4DH0fqTVSkklg&amp;pid=News",
-   "via": "bing"
-  },
-  {
-   "src": "rosa",
-   "srcName": "روزاليوسف",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "«أورنچ مصر» تحصد جائزتين في «تكنوتايم للتميز 2026» عن استدامة الشبكات وتأهيل الكوادر الشابة",
-   "link": "https://www.rosaelyoussef.com/1466232",
-   "ts": 1797918000000,
-   "desc": "حصدت شركة «أورنچ مصر» تكريمين خلال فعاليات الدورة الثانية من مؤتمر وحفل جوائز «تكنوتايم للتميز 2026» ، برعاية وزارة الاتصالات وتكنولوجيا المعلومات للعام الثاني على التوالي، تقديرًا لجهود الشركة في توظ ...",
-   "img": "http://www.bing.com/th?id=ONUT.xNufVfxfABGTI-iC0hjTBA&amp;pid=News",
+   "title": "التنظيم والإدارة: شهادة تأهيل شرط للتقدم للوظائف القيادية",
+   "link": "https://www.albawabhnews.com/5451845",
+   "ts": 1797916440000,
+   "desc": "أكد المهندس حاتم نبيل، رئيس الجهاز المركزي للتنظيم والإدارة، أن المنظومة الجديدة لاختيار القيادات بالجهاز الإداري للدولة تشترط حصول الراغبين في التقدم لشغل الوظائف القيادية على شهادة تأهيل سارية لمدة ...",
+   "img": null,
    "via": "bing"
   },
   {
@@ -1369,75 +1499,10 @@
    "cls": "indep",
    "tag": "مصرية خاصة",
    "stream": "eg",
-   "title": "ادعت الاستيلاء على مسكنها ومجاملة الشرطة، الداخلية تكشف تفاصيل فيديو سيدة أسيوط",
-   "link": "https://www.vetogate.com/5796542",
-   "ts": 1797915120000,
-   "desc": "كشفت الأجهزة الأمنية ملابسات منشور مدعوم بمقطع فيديو جرى تداوله على مواقع التواصل الاجتماعي، تضمن شكوى سيدة بمحافظة أسيوط من استيلاء عدد من الأشخاص على مسكنها، بزعم صدور قرار بطردها منه دون علمها، وات ...",
-   "img": null,
-   "via": "bing"
-  },
-  {
-   "src": "veto",
-   "srcName": "فيتو",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
    "title": "وفود دبلوماسية وحقوقية تتفقد مراكز الإصلاح والتأهيل للاطلاع على أوضاع النزلاء وبرامج إعادة الدمج",
    "link": "https://www.vetogate.com/5796572",
    "ts": 1797915120000,
    "desc": "نظمت وزارة الداخلية زيارة ميدانية لوفود وبعثات دبلوماسية دولية، وأعضاء المجالس القومية المتخصصة، وممثلي المنظمات الحقوقية، إلى جانب أعضاء لجنتي حقوق الإنسان بمجلسي الشيوخ والنواب، لعدد من مراكز الإصلا ...",
-   "img": null,
-   "via": "bing"
-  },
-  {
-   "src": "veto",
-   "srcName": "فيتو",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "من المنزل دون الذهاب إلى الجهات الحكومية، تفاصيل التقديم الإلكتروني للوظائف",
-   "link": "https://www.vetogate.com/5796540",
-   "ts": 1797915000000,
-   "desc": "أعلن المهندس حاتم نبيل ، رئيس الجهاز المركزي للتنظيم والإدارة، إتاحة التقدم لشغل الوظائف القيادية والإشرافية ومتابعة جميع مراحل الاختيار إلكترونيًّا لأول مرة، من خلال المنصة الوطنية للتأهيل والتوظيف ا ...",
-   "img": null,
-   "via": "bing"
-  },
-  {
-   "src": "veto",
-   "srcName": "فيتو",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "وسط حراسة أمنية مشددة، المتهم بقتل زوجته يمثل الجريمة أمام النيابة بقليوب",
-   "link": "https://www.vetogate.com/5796569",
-   "ts": 1797914940000,
-   "desc": "شهدت منطقة منطى التابعة لمركز قليوب بمحافظة القليوبية، إجراءات أمنية مكثفة، خلال اصطحاب المتهم بقتل زوجته إلى مسكن الزوجية، ...",
-   "img": null,
-   "via": "bing"
-  },
-  {
-   "src": "veto",
-   "srcName": "فيتو",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "من فلسطين إلى الحوار العالمي، أبرز محطات لقاءات شيخ الأزهر مع قادة العالم خلال 2026 (صور)",
-   "link": "https://www.vetogate.com/5796550",
-   "ts": 1797914640000,
-   "desc": "تنوعت لقاءات فضيلة الإمام الأكبر الدكتور أحمد الطيب، شيخ الأزهر الشريف ، خلال عام 2026، بين متابعة تطورات الأزمات والقضايا الدولية، وفي مقدمتها القضية الفلسطينية، وتعزيز التعاون العلمي والدعوي والثقاف ...",
-   "img": null,
-   "via": "bing"
-  },
-  {
-   "src": "veto",
-   "srcName": "فيتو",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "رشاد عبده: البرنامج الاقتصادي يمنح مصر إطاراً وطنياً بديلاً عن الوصاية الخارجية",
-   "link": "https://www.vetogate.com/5796561",
-   "ts": 1797914580000,
-   "desc": "في ظل تصاعد النقاش حول مستقبل العلاقة بين مصر وصندوق النقد الدولي، ومدى قدرة الاقتصاد على مواصلة مسيرة الإصلاح دون الاعتماد على التمويلات الخارجية، تبرز أهمية امتلاك الدولة برنامجاً اقتصادياً وطنياً ...",
    "img": null,
    "via": "bing"
   },
@@ -1486,19 +1551,6 @@
    "cls": "indep",
    "tag": "مصرية خاصة",
    "stream": "eg",
-   "title": "ضبط 821 بطاقة تموينية جرى تجميعها للاستيلاء على الدعم في الأقصر",
-   "link": "https://www.vetogate.com/5796560",
-   "ts": 1797914220000,
-   "desc": "كثفت مديرية التموين بالأقصر حملاتها الرقابية الصباحية والمسائية على الأنشطة التموينية، وأوضح عبد الرازق الصافي وكيل وزارة التموين والتجارة الداخلية بالأقصر أن الحملات أسفرت عن ضبط 821 بطاقة تموينية.",
-   "img": null,
-   "via": "bing"
-  },
-  {
-   "src": "veto",
-   "srcName": "فيتو",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
    "title": "خبير: البرنامج الوطني للتحول الاقتصادي اختبار حقيقي لقدرة الدولة على إدارة ملف الإصلاح",
    "link": "https://www.vetogate.com/5796573",
    "ts": 1797914160000,
@@ -1512,10 +1564,62 @@
    "cls": "indep",
    "tag": "مصرية خاصة",
    "stream": "eg",
-   "title": "بعد زيادة حوادث كلاب الشوارع، أزمة بين الصحة ونشطاء حقوق الحيوان بسبب 1.7 مليار جنيه",
-   "link": "https://www.vetogate.com/5796526",
+   "title": "حصاد 2026.. 17 لاعباً يغادرون برشلونة وإيرادات تتجاوز 106 ملايين يورو",
+   "link": "https://www.vetogate.com/5796544",
    "ts": 1797914040000,
-   "desc": "في تطور جديد لزيادة حوادث عقر الكلاب في مناطق مختلفة، وآخرهم شاب منشأة القناطر الذي عثر عليه غريقاً بعد يومين من الاختفاء لتكشف كاميرات المراقبة أنه أثناء عودة الضحية من عمله إلى منزله ليلاً، طاردته م ...",
+   "desc": "شهد نادي برشلونة الإسباني حركة واسعة في ملف الراحلين عن صفوف الفريق خلال عام 2026، بعدما غادر 17 لاعباً النادي الكتالوني بطرق مختلفة، سواء من خلال البيع النهائي أو الإعارة أو انتهاء العقود، وسط عائدات ...",
+   "img": null,
+   "via": "bing"
+  },
+  {
+   "src": "veto",
+   "srcName": "فيتو",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "إزالات فورية لمخالفات البناء وتطهير الترع في 5 مدن بدمياط",
+   "link": "https://www.vetogate.com/5796564",
+   "ts": 1797913980000,
+   "desc": "​تشهد مراكز ومدن محافظة دمياط سلسلة من التحركات الميدانية اليومية لرفع كفاءة المرافق والخدمات، و إنهاء ملفات التصالح ، والتصدي الحاسم لمخالفات البناء والإشغالات. وتأتي هذه الجهود بتوجيهات الدكتور حسام ...",
+   "img": null,
+   "via": "bing"
+  },
+  {
+   "src": "veto",
+   "srcName": "فيتو",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "بنتايج يقترب من الظهور أساسياً مع الزمالك أمام طلائع الجيش",
+   "link": "https://www.vetogate.com/5796519",
+   "ts": 1797913980000,
+   "desc": "يدرس الجهاز الفني للفريق الأول لكرة القدم بنادي الزمالك، بقيادة معتمد جمال، الدفع بالمغربي محمود بنتايج، الظهير الأيسر للفريق، بشكل أساسي خلال مواجهة طلائع الجيش المقبلة، والمقرر إقامتها غدًا الأربعاء ...",
+   "img": null,
+   "via": "bing"
+  },
+  {
+   "src": "veto",
+   "srcName": "فيتو",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "التأمينات تعلن زيادة الحدين الأدنى والأقصى لأجر الاشتراك بداية يناير 2027، تعرف على القيم الجديدة",
+   "link": "https://www.vetogate.com/5796558",
+   "ts": 1797913260000,
+   "desc": "تبدأ الهيئة القومية للتأمين الاجتماعي تطبيق تعديلات جديدة على منظومة الاشتراك التأميني اعتبارًا من الأول من يناير 2027، تتضمن رفع الحدين الأدنى والأقصى لأجر الاشتراك التأميني، في إطار خطة تستهدف تحسين ...",
+   "img": null,
+   "via": "bing"
+  },
+  {
+   "src": "veto",
+   "srcName": "فيتو",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "الشيوخ يقر إنشاء وحدة بوزارة المالية لتبادل المعلومات الضريبية دوليا",
+   "link": "https://www.vetogate.com/5796552",
+   "ts": 1797912360000,
+   "desc": "وافق مجلس الشيوخ، برئاسة المستشار عصام الدين فريد، على المادة الثانية من مشروع قانون تنظيم تبادل المعلومات للأغراض الضريبية، والتي تتضمن إنشاء وحدة متخصصة بوزارة المالية.",
    "img": null,
    "via": "bing"
   },
@@ -1533,6 +1637,45 @@
    "via": "bing"
   },
   {
+   "src": "veto",
+   "srcName": "فيتو",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "تأجيل نظر استئناف عاطل على حكم سجنه بتهمة التعرض لأنثى في المعادي",
+   "link": "https://www.vetogate.com/5796541",
+   "ts": 1797911880000,
+   "desc": "قررت محكمة مستأنف جنايات القاهرة تأجيل الاستئناف المقدم من عاطل على حكم سجنه 3 سنوات بتهمة التعرض لأنثى بأحد شوارع المعادي إلى جلسة الدور الأول من يناير المقبل. وجاء في أمر الإحالة أن المتهم نور.غ عاط ...",
+   "img": null,
+   "via": "bing"
+  },
+  {
+   "src": "shorouk",
+   "srcName": "الشروق",
+   "cls": "indep",
+   "tag": "مصرية مستقلة",
+   "stream": "eg",
+   "title": "مسلحون يقتلون 24 شخصا على الأقل ويختطفون العشرات في شمال غرب نيجيريا",
+   "link": "https://www.shorouknews.com/news/view.aspx?cdate=22122026&id=0010d6c2-a97f-4af4-868e-6946a2a93d9a",
+   "ts": 1797907800000,
+   "desc": "قتل مسلحون 24 شخصًا على الأقل واختطفوا العشرات في كمين نُصب في ولاية زامفارا شمال غرب نيجيريا، حسبما قال سكان لوكالة أسوشيتد برس (أ ب) اليوم الثلاثاء. وهاجم المسلحون سكانًا كانوا عائدين من جمع الحطب ...",
+   "img": "http://www.bing.com/th?id=ONUT.2fB5PfAiPxfxjVaF9YscWA&amp;pid=News",
+   "via": "bing"
+  },
+  {
+   "src": "watan",
+   "srcName": "الوطن",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "شبح الرحيل «مجانا» يطارد الأهلي والزمالك وبيراميدز.. 20 لاعبا على طاولة ميركاتو يناير",
+   "link": "https://sport.elwatannews.com/ar/1/1/1324615/شبح-الرحيل-مجانا-يطارد-الأهلي-والزمالك-وبيراميدز-20-لاعبا-على-طاولة-ميركاتو-يناير",
+   "ts": 1797906060000,
+   "desc": "تترقب أندية الدوري المصري الممتاز فترة الانتقالات الشتوية المقبلة، في ظل اقتراب عدد من اللاعبين داخل صفوف الأهلي والزمالك وبيراميدز من الدخول في الفترة الحرة، التي تمنحهم الحق في التوقيع لأي نادٍ آخر ...",
+   "img": "http://www.bing.com/th?id=ONUT.TNam5oD0IdXpT45NtCOETw&amp;pid=News",
+   "via": "bing"
+  },
+  {
    "src": "watan",
    "srcName": "الوطن",
    "cls": "indep",
@@ -1543,6 +1686,19 @@
    "ts": 1797903600000,
    "desc": "يدرس مسؤولو نادي الرجاء الرياضي، الاستغناء عن الدولي الأردني محمد أبو زريق، المعروف بلقب «شرارة»، خلال فترة الانتقالات الشتوية المقبلة، بعد الخسارة الأخيرة التي تعرض لها الفريق أمام النادي الأهلي، في ...",
    "img": "http://www.bing.com/th?id=ONUT.QYBL10zXFoi0PSyNiTyqnQ&amp;pid=News",
+   "via": "bing"
+  },
+  {
+   "src": "ahramen",
+   "srcName": "Ahram Online",
+   "cls": "semi",
+   "tag": "شبه رسمية",
+   "stream": "eg",
+   "title": "Egypt’s monetary poverty rate rises to 36.6% in 2023/24: CAPMAS",
+   "link": "https://english.ahram.org.eg/NewsContent/3/12/586492/Business/Economy/Egypt’s-monetary-poverty-rate-rises-to--in--CAPMAS.aspx",
+   "ts": 1797901680000,
+   "desc": "Egypt’s monetary poverty rate rose to 36.6 percent in 2023/24 from 33.5 percent in 2021/22, while multidimensional poverty increased to 23.8 percent from 21.3 percent over the same period, according ...",
+   "img": "http://www.bing.com/th?id=ONUT.XE3nRn-XqYPD415TFi8a-Q&amp;pid=News",
    "via": "bing"
   },
   {
@@ -1564,11 +1720,11 @@
    "cls": "indep",
    "tag": "مصرية خاصة",
    "stream": "eg",
-   "title": "صفقة أفريقية على رادار الأهلي بسبب مروان عطية",
-   "link": "https://sport.elwatannews.com/ar/1/1/1324605/صفقة-أفريقية-على-رادار-الأهلي-بسبب-مروان-عطية",
-   "ts": 1797895020000,
-   "desc": "تكثف إدارة النادي الأهلي، جهودها بالتشاور المستمر مع الجهاز الفني للفريق الأول لكرة القدم بقيادة سامي قمصان، من أجل حسم الصفقات الجديدة، وتلبية الاحتياجات الفنية كافة، التي تضمن للمارد الأحمر مواصلة ح ...",
-   "img": "http://www.bing.com/th?id=ONUT.rRovPF3TD3usmusZ6u8kEg&amp;pid=News",
+   "title": "كوثر مصطفى: كتبنا «بكار» لكل طفل مصري.. والجمهور رأى محمد منير في شخصيته",
+   "link": "https://www.elwatannews.com/news/details/8422567",
+   "ts": 1797899400000,
+   "desc": "كوثر مصطفى تكشف كواليس كتابة أغنية بكار وعلاقة الجمهور بين شخصية المسلسل ومحمد منير وتروي تفاصيل تعاونها الفني مع الكينج - الوطن ...",
+   "img": "http://www.bing.com/th?id=ONUT.69X9iylBET_HfnHP8w94RQ&amp;pid=News",
    "via": "bing"
   },
   {
@@ -1577,50 +1733,11 @@
    "cls": "indep",
    "tag": "مصرية خاصة",
    "stream": "eg",
-   "title": "آخر حاجة| نجم منتخب مصر تحت تهديد علي ماهر و3 صفقات في الأهلي ومفاجأة الزمالك",
-   "link": "https://sport.elwatannews.com/ar/1/1/1324602/آخر-حاجة-نجم-منتخب-مصر-تحت-تهديد-علي-ماهر-و3-صفقات-في-الأهلي-ومفاجأة-الزمالك",
-   "ts": 1797891600000,
-   "desc": "شهدت الساعات الماضية، مفاجأة لنادي الزمالك من قبل مسؤولي اتحاد الكرة، باقترابه من مواجهة الأهلي في نصف نهائي كأس السوبر المحلي، المقرر إقامته في قطر خلال الفترة المقبلة، على الرغم من وجود أزمة حتى ...",
-   "img": null,
-   "via": "bing"
-  },
-  {
-   "src": "watan",
-   "srcName": "الوطن",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "18 اسما في قائمة الراحلين عن الأهلي والزمالك.. خريطة تغييرات يناير التاريخية",
-   "link": "https://sport.elwatannews.com/ar/1/1/1324600/18-اسما-في-قائمة-الراحلين-عن-الأهلي-والزمالك-خريطة-تغييرات-يناير-التاريخية",
-   "ts": 1797888300000,
-   "desc": "تستعد أندية الأهلي والزمالك، لفترة انتقالات شتوية تحمل تغييرات كبيرة في قائمتي الفريقين، مع وجود مجموعة من اللاعبين الذين تتفاوت مواقفهم ...",
-   "img": null,
-   "via": "bing"
-  },
-  {
-   "src": "watan",
-   "srcName": "الوطن",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "وظائف برواتب 18 ألف جنيه في تخصصات متنوعة.. الشروط وطريقة التقديم",
-   "link": "https://www.elwatannews.com/news/details/8421866",
-   "ts": 1797887280000,
-   "desc": "تتضمن فرص العمل المعلنة برعاية وزارة العمل وظائف في تخصصات متنوعة برواتب تصل إلى 16 ألف جنيه وتستهدف الباحثين عن فرص عمل في عدد من المجالات المهنية - الوطن ...",
-   "img": "http://www.bing.com/th?id=ONUT.uU42k9-2ljgyr5-IbYHCSQ&amp;pid=News",
-   "via": "bing"
-  },
-  {
-   "src": "shorouk",
-   "srcName": "الشروق",
-   "cls": "indep",
-   "tag": "مصرية مستقلة",
-   "stream": "eg",
-   "title": "آيزنكوت يصل فلوريدا لعقد أول اجتماع مع الرئيس الأمريكي",
-   "link": "https://www.shorouknews.com/news/view.aspx?cdate=22122026&id=59a331de-72f0-4e13-902d-3d3208b449b1",
-   "ts": 1797887160000,
-   "desc": "وصل رئيس الوزراء الإسرائيلي غادي آيزنكوت، ولاية فلوريدا، لعقد أول اجتماع له مع الرئيس الأمريكي دونالد ترامب. ومن المقرر أن يتوجه رئيس الوزراء الإسرائيلي إلى مقر إقامته في فلوريدا استعدادًا لاجتماعه مع ...",
-   "img": null,
+   "title": "حسام الغمري يقترح مسابقة مسرحية باسم الكينج منير لإحياء مشروعه الفني",
+   "link": "https://www.elwatannews.com/news/details/8422558",
+   "ts": 1797898860000,
+   "desc": "اقترح حسام الغمري تنظيم مسابقة مسرحية باسم الكينج منير لإحياء مشروعه الفني بين الشباب ودعا محمد شردي وزارة الثقافة لتبني المبادرة - الوطن ...",
+   "img": "http://www.bing.com/th?id=ONUT.dM1iVxIV18yB8SAWyyZxDQ&amp;pid=News",
    "via": "bing"
   },
   {
@@ -1637,68 +1754,16 @@
    "via": "bing"
   },
   {
-   "src": "watan",
-   "srcName": "الوطن",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "الأهلي يحسم موقفه من 3 صفقات محلية.. و5 أسماء جديدة تقترب من الرحيل",
-   "link": "https://sport.elwatannews.com/ar/1/1/1324598/الأهلي-يحسم-موقفه-من-3-صفقات-محلية-و5-أسماء-جديدة-تقترب-من-الرحيل",
-   "ts": 1797881460000,
-   "desc": "حسم النادي الأهلي، موقفه من الأنباء التي ربطته بالتفاوض مع 3 لاعبين من الدوري المصري، في ظل الحديث عن تحركات لتدعيم صفوف الفريق خلال الفترة ...",
-   "img": null,
-   "via": "bing"
-  },
-  {
-   "src": "watan",
-   "srcName": "الوطن",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "«9 أشهر بلا مستحقات».. لاعب الزمالك السابق يكشف تفاصيل صادمة عن أزمته مع النادي",
-   "link": "https://sport.elwatannews.com/ar/1/1/1324601/9-أشهر-بلا-مستحقات-لاعب-الزمالك-السابق-يكشف-تفاصيل-صادمة-عن-أزمته-مع-النادي",
-   "ts": 1797877500000,
-   "desc": "فجر محمد عادل دولا، لاعب الكرة الطائرة السابق بنادي الزمالك، مفاجآت بشأن أزمته المالية مع القلعة البيضاء، كاشفًا عن مستحقات متأخرة لم يحصل ...",
-   "img": null,
-   "via": "bing"
-  },
-  {
-   "src": "watan",
-   "srcName": "الوطن",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "متحدث اللجنة المصرية: مصر لم تتخلَّ عن غزة.. والأطفال يطلبون علم مصر بدل المساعدات",
-   "link": "https://www.elwatannews.com/news/details/8422284",
-   "ts": 1797875760000,
-   "desc": "أكد محمد منصور المتحدث باسم اللجنة المصرية لإغاثة قطاع غزة أن مصر لم تتخل عن غزة أو سكانها مشدد ا على أن القضية الفلسطينية وأطفال غزة - الوطن ...",
-   "img": "http://www.bing.com/th?id=ONUT.BsR5N_XyA-6jIqaTztYIOQ&amp;pid=News",
-   "via": "bing"
-  },
-  {
    "src": "ahramen",
    "srcName": "Ahram Online",
    "cls": "semi",
    "tag": "شبه رسمية",
    "stream": "eg",
-   "title": "Egypt accelerates airport upgrades as regional flights surge 15.18% in 2026",
-   "link": "https://english.ahram.org.eg/News/586490.aspx",
-   "ts": 1797873480000,
-   "desc": "Prime Minister Mostafa Madbouly called on Tuesday for accelerating the modernisation of Egypt’s airports as regional and tourist airports recorded a 15.18 percent increase in flights in 2026, with ...",
-   "img": "http://www.bing.com/th?id=ONUT.l18pmmRs_ciarJZu5gSL9w&amp;pid=News",
-   "via": "bing"
-  },
-  {
-   "src": "ahramen",
-   "srcName": "Ahram Online",
-   "cls": "semi",
-   "tag": "شبه رسمية",
-   "stream": "eg",
-   "title": "Egypt to open 4 new STEM schools as El-Sisi directs phase-out of evening shifts",
-   "link": "https://english.ahram.org.eg/News/586496.aspx",
+   "title": "Egypt says Cairo airport departure fee to rise by just $5 from January",
+   "link": "https://english.ahram.org.eg/News/586532.aspx",
    "ts": 1797868800000,
-   "desc": "Egypt plans to open four new STEM schools by the next academic year, while President Abdel-Fattah El-Sisi directed the government on Tuesday to complete the phased elimination of evening shifts in ...",
-   "img": "http://www.bing.com/th?id=ONUT.2bvLPjocUY4Fc7MHRn2IqQ&amp;pid=News",
+   "desc": "Egypt's Ministry of Civil Aviation said on Tuesday that the departure passenger service fee at Cairo International Airport would increase by $5, from $25 to $30, starting on 1 January 2027.",
+   "img": "http://www.bing.com/th?id=ONUT.gBWQo9f9SD-DHCCEdheNnQ&amp;pid=News",
    "via": "bing"
   },
   {
@@ -1707,11 +1772,11 @@
    "cls": "semi",
    "tag": "شبه رسمية",
    "stream": "eg",
-   "title": "Explainer| From Ramses II’s royal court to buried secrets: The story of Khaemwaset and Isetnofret",
-   "link": "https://english.ahram.org.eg/News/586449.aspx",
+   "title": "INTERVIEW: Egypt is one of Greece’s most reliable partners, says Greek Minister of Migration and Asylum",
+   "link": "https://english.ahram.org.eg/NewsContentP/1/586529/Egypt/INTERVIEW-Egypt-is-one-of-Greece’s-most-reliable-p.aspx",
    "ts": 1797868800000,
-   "desc": "The discovery of three royal sarcophagi at Saqqara has renewed attention on Prince Khaemwaset and Queen Isetnofret I, whose lives offer a window into the religious, cultural, and dynastic history of ...",
-   "img": "http://www.bing.com/th?id=ONUT.1CsQyBZ5LJrlOxs900ZckQ&amp;pid=News",
+   "desc": "In an exclusive interview with Ahram Online, Thanos Plevris, Greece’s Minister of Migration and Asylum, discusses the state of Greek–Egyptian relations, Greece’s migration policies and the challenges ...",
+   "img": "http://www.bing.com/th?id=ONUT.A-TOSEtPfsgfnxJ8LK1QLA&amp;pid=News",
    "via": "bing"
   },
   {
@@ -1720,10 +1785,36 @@
    "cls": "semi",
    "tag": "شبه رسمية",
    "stream": "eg",
-   "title": "AS Roma deny interest in Egypt striker Abdelkarim",
-   "link": "https://english.ahram.org.eg/News/586495.aspx",
+   "title": "Explainer: What do Egypt’s latest poverty figures reveal about living standards?",
+   "link": "https://english.ahram.org.eg/UI/Front/Inner.aspx?NewsContentID=586491",
    "ts": 1797868800000,
-   "desc": "AS Roma are not interested in signing Barcelona's Egyptian forward Hamza Abdelkarim during the January transfer window, the Italian club's sporting director, Tony D'Amico, has said.",
+   "desc": "Egypt’s monetary poverty rate rose to 36.6 percent in 2023/24, up from 33.5 percent in 2021/22, highlighting mounting pressure on household purchasing power despite government subsidies and social ...",
+   "img": "http://www.bing.com/th?id=ONUT.6kcNJYGDhM_TOnJcW8Mq-w&amp;pid=News",
+   "via": "bing"
+  },
+  {
+   "src": "ahramen",
+   "srcName": "Ahram Online",
+   "cls": "semi",
+   "tag": "شبه رسمية",
+   "stream": "eg",
+   "title": "Egypt Armed Forces congratulate Saddam Haftar on appointment as Libyan army general commander",
+   "link": "https://english.ahram.org.eg/News/586527.aspx",
+   "ts": 1797868800000,
+   "desc": "The Egyptian Armed Forces extended on Tuesday their sincere congratulations to Lieutenant General Saddam Haftar on his appointment as General Commander of the Libyan National Army, expressing their ...",
+   "img": "http://www.bing.com/th?id=ONUT.9tt0XvZCDMitNvlhgxzX7A&amp;pid=News",
+   "via": "bing"
+  },
+  {
+   "src": "ahramen",
+   "srcName": "Ahram Online",
+   "cls": "semi",
+   "tag": "شبه رسمية",
+   "stream": "eg",
+   "title": "Averroes at 900: The books are still traveling",
+   "link": "https://english.ahram.org.eg/News/586533.aspx",
+   "ts": 1797868800000,
+   "desc": "Nine centuries after Ibn Rushd’s birth, a new French translation of his work owes its existence to a language in which some of his fiercest critics wrote.",
    "img": null,
    "via": "bing"
   },
@@ -1733,11 +1824,11 @@
    "cls": "semi",
    "tag": "شبه رسمية",
    "stream": "eg",
-   "title": "Infographic: How UNCTAD sees global trade in 2026 amid geopolitical disruptions",
-   "link": "https://english.ahram.org.eg/News/586474.aspx",
+   "title": "Man City scandal: What next after appeal into financial wrongdoing verdict?",
+   "link": "https://english.ahram.org.eg/News/586530.aspx",
    "ts": 1797868800000,
-   "desc": "Infographic: How UNCTAD sees global trade in 2026 amid geopolitical disruptions Global trade is projected to reach a record $41 trillion by end of 2026, an increase of more than $5 trillion from 2025, ...",
-   "img": "http://www.bing.com/th?id=ONUT.PAHGv8NRi_xq_lOHqLrdgA&amp;pid=News",
+   "desc": "Manchester City will know within 30 days if it has been successful in its appeal against the ruling that it was guilty of widespread financial breaches.",
+   "img": "http://www.bing.com/th?id=ONUT.yXTCtcEnd1PhY9LNNnbm0g&amp;pid=News",
    "via": "bing"
   },
   {
@@ -1746,11 +1837,11 @@
    "cls": "semi",
    "tag": "شبه رسمية",
    "stream": "eg",
-   "title": "El-Sisi directs Suez Canal Authority to match transit revenues through shipbuilding, subsidiary operations",
-   "link": "https://english.ahram.org.eg/UI/Front/Inner.aspx?NewsContentID=586493",
+   "title": "Egypt FM urges full Gaza plan implementation, denounces Israeli settler violence",
+   "link": "https://english.ahram.org.eg/News/586514.aspx",
    "ts": 1797868800000,
-   "desc": "President Abdel-Fattah El-Sisi directed the Suez Canal Authority (SCA) on Tuesday to boost revenues from its shipyards and subsidiaries to match those generated by vessels transiting the waterway.",
-   "img": "http://www.bing.com/th?id=ONUT.0xSFZwANkvGkpgexVGwWcw&amp;pid=News",
+   "desc": "Egyptian Foreign Minister Badr Abdelatty on Tuesday called for the full implementation of US President Donald Trump’s peace plan for the Gaza Strip and warned of the dangers of continued Israeli ...",
+   "img": "http://www.bing.com/th?id=ONUT.E8cUiAhjt3v8Fm1jv2tajQ&amp;pid=News",
    "via": "bing"
   },
   {
@@ -1759,11 +1850,11 @@
    "cls": "semi",
    "tag": "شبه رسمية",
    "stream": "eg",
-   "title": "Egypt FM heads to Moscow for Arab-Russian talks on Palestine, regional crises and maritime security",
-   "link": "https://english.ahram.org.eg/NewsContentP/1/586452/Egypt/Egypt-FM-heads-to-Moscow-for-ArabRussian-talks-on-.aspx",
+   "title": "Kerr rejoins Chelsea six months after leaving WSL club",
+   "link": "https://english.ahram.org.eg/News/586528.aspx",
    "ts": 1797868800000,
-   "desc": "Egypt’s Foreign Minister Badr Abdelatty travelled to Moscow on Tuesday to attend the seventh ministerial session of the Arab-Russian Cooperation Forum, with Palestine, regional conflicts, and maritime ...",
-   "img": "http://www.bing.com/th?id=ONUT.YolZoIN9815Js49_SqAoRA&amp;pid=News",
+   "desc": "Australia international Sam Kerr will rejoin Chelsea in January just six months after her exit, the Women's Super League club announced on Tuesday.",
+   "img": "http://www.bing.com/th?id=ONUT.tyGfCdnGeMj11oz1j7Qa_g&amp;pid=News",
    "via": "bing"
   },
   {
@@ -1772,11 +1863,11 @@
    "cls": "semi",
    "tag": "شبه رسمية",
    "stream": "eg",
-   "title": "Sudan’s army chief of staff vows to crush RSF amid mounting tensions with Ethiopia",
-   "link": "https://english.ahram.org.eg/News/586475.aspx",
+   "title": "South Sudan clashes kill at least 20 in Warrap state",
+   "link": "https://english.ahram.org.eg/News/586516.aspx",
    "ts": 1797868800000,
-   "desc": "Sudanese Army Chief of Staff Lieutenant General Yasser Al-Atta vowed on Monday to continue fighting until the paramilitary Rapid Support Forces (RSF) are crushed during a visit to the southeastern ...",
-   "img": "http://www.bing.com/th?id=ONUT.shH4EmO0HRn4dh3fD7icng&amp;pid=News",
+   "desc": "At least 20 people have been killed in ongoing clashes in northeastern South Sudan, local officials told AFP Tuesday.",
+   "img": "http://www.bing.com/th?id=ONUT.IBQvG45uAYWwPa2I_vaS_A&amp;pid=News",
    "via": "bing"
   },
   {
@@ -1785,50 +1876,11 @@
    "cls": "semi",
    "tag": "شبه رسمية",
    "stream": "eg",
-   "title": "El-Sisi directs Aswan governor to name street after late Egyptian music icon Mohamed Mounir",
-   "link": "https://english.ahram.org.eg/News/586460.aspx",
+   "title": "Preview: Zamalek aim to end points slide against Talae El-Gaish",
+   "link": "https://english.ahram.org.eg/NewsContent/6/51/586502/Sports/Egyptian-Football/Preview-Zamalek-aim-to-end-points-slide-against-Ta.aspx",
    "ts": 1797868800000,
-   "desc": "President Abdel-Fattah El-Sisi directed Aswan Governor Amr Lashin on Tuesday to name a street in the southern governorate after the late Egyptian music icon Mohamed Mounir, recognizing his ...",
-   "img": "http://www.bing.com/th?id=ONUT.-fH2ysCqgkjaJu-Qxqn25A&amp;pid=News",
-   "via": "bing"
-  },
-  {
-   "src": "ahramen",
-   "srcName": "Ahram Online",
-   "cls": "semi",
-   "tag": "شبه رسمية",
-   "stream": "eg",
-   "title": "Egypt to suspend 10 train services, reschedule eight in Nile Delta starting Friday",
-   "link": "https://english.ahram.org.eg/NewsContentP/1/586454/Egypt/Egypt-to-suspend--train-services,-reschedule-eight.aspx",
-   "ts": 1797868800000,
-   "desc": "Egyptian National Railways (ENR) will suspend 10 train services and reschedule eight others across the central Nile Delta starting Friday, 25 December, to align operations better with passenger demand ...",
-   "img": "http://www.bing.com/th?id=ONUT.PZmfdTvk1ankPGor5CcdVQ&amp;pid=News",
-   "via": "bing"
-  },
-  {
-   "src": "ahramen",
-   "srcName": "Ahram Online",
-   "cls": "semi",
-   "tag": "شبه رسمية",
-   "stream": "eg",
-   "title": "Yemen's Houthis say 13 killed in Saudi strike on Sanaa outskirts",
-   "link": "https://english.ahram.org.eg/News/586486.aspx",
-   "ts": 1797868800000,
-   "desc": "Yemen's Houthis said on Tuesday that a strike killed at least 13 people at an impoverished minority group's encampment outside Sanaa, blaming Saudi Arabia for the attack.",
-   "img": "http://www.bing.com/th?id=ONUT.enF_alnoc0iAxvK38WR29w&amp;pid=News",
-   "via": "bing"
-  },
-  {
-   "src": "ahramen",
-   "srcName": "Ahram Online",
-   "cls": "semi",
-   "tag": "شبه رسمية",
-   "stream": "eg",
-   "title": "Mohamed Mounir's songs that became anthems of identity, freedom, belonging",
-   "link": "https://english.ahram.org.eg/NewsContentP/5/586481/Arts--Culture/Mohamed-Mounir;s-songs-that-became-anthems-of-iden.aspx",
-   "ts": 1797868800000,
-   "desc": "From Nubian cultural memory to the streets of Tahrir Square, the late singer's music gave generations of Egyptians a language for expressing their hopes, losses and sense of belonging.",
-   "img": "http://www.bing.com/th?id=ONUT.GiT1WZJwVaWBanvXPJRiRA&amp;pid=News",
+   "desc": "Cairo giants Zamalek will be hoping to build on their impressive continental form and rediscover their winning touch in the Egyptian Premier League when they face Talae El-Gaish at the Suez Canal ...",
+   "img": null,
    "via": "bing"
   },
   {
@@ -1837,11 +1889,11 @@
    "cls": "semi",
    "tag": "شبه رسمية",
    "stream": "eg",
-   "title": "برتوكول تعاون لدعم القرى الأكثر احتياجًا في سيناء",
-   "link": "https://akhbarelyom.com/news/newdetails/4927171/1/برتوكول-تعاون-لدعم-القرى-الأكثر-احتياجًا",
+   "title": "أحمد صالح يكتب: حين يصبح الحياء تهمة..لا تحاكموا المعلمة قبل أن تفهموا رسالتها!",
+   "link": "https://almsaey.akhbarelyom.com/news/newdetails/3553819/1/أحمد-صالح-يكتب-حين-يصبح-الحياء-تهمةلا-تح",
    "ts": 1797868800000,
-   "desc": "وقعت محافظة شمال سيناء بروتوكول تعاون مع شركة القاهرة لتكرير البترول وشركة المشروعات البترولية والاستشارات الفنية «بتروجت»، لدعم جهود التنمية المجتمعية وتحسين الخدمات المقدمة للمواطنين بالمناطق الأكثر ...",
-   "img": "http://www.bing.com/th?id=ONUT.6QzCJTyLMpFJp8v5_lg5Mw&amp;pid=News",
+   "desc": "ليس كل من دعا إلى الحياء متشددًا، وليس كل من دافع عن الأخلاق أسيرًا لفكر أو تيار بعينه؛ فالأخلاق ليست حكرًا على أحد، والفضيلة ليست ملكًا لفئة دون غيرها، وإنما هي قيم إنسانية ومبادئ أصيلة تحتاج إليها ...",
+   "img": "http://www.bing.com/th?id=ONUT.VPtojZW54FFW22pTA8CwxA&amp;pid=News",
    "via": "bing"
   },
   {
@@ -1850,11 +1902,11 @@
    "cls": "semi",
    "tag": "شبه رسمية",
    "stream": "eg",
-   "title": "حقوق الإنسان.. ماذا بعد إطلاق الاستراتيجية الثانية؟ خبراء ونواب يجيبون",
-   "link": "https://akhbarelyom.com/news/newdetails/4927161/1/حقوق-الإنسان-ماذا-بعد-إطلاق-الاستراتيجية",
+   "title": "21 يناير.. انطلاق موسم الأفلام المصرية المرممة في سينما ميامي",
+   "link": "https://akhbarelyom.com/news/NewDetails/4927316/1/21-يناير-انطلاق-موسم-الأفلام-المصرية-الم",
    "ts": 1797868800000,
-   "desc": "في رسالة حملت مجموعة من المبادئ والتوجيهات المرتبطة بمستقبل حقوق الإنسان في مصر، أكد الرئيس عبد الفتاح السيسي، خلال احتفالية إطلاق الاستراتيجية الوطنية الثانية لحقوق الإنسان، أن الكرامة الإنسانية ليست ...",
-   "img": "http://www.bing.com/th?id=ONUT.PTpdeSvV6ftU8SNVOzq9Tw&amp;pid=News",
+   "desc": "أعلن الفنان الكبير حسين فهمي ، انطلاق موسم الأفلام المصرية المرممة في سينما ميامي بالقاهرة يوم 21 يناير 2027، حيث يشاهد الجمهور على الشاشة الكبيرة ٣٤ فيلما من أبرز كلاسيكيات السينما المصرية.",
+   "img": "http://www.bing.com/th?id=ONUT.QwZvBi8rdeJhghbfb_7Wqg&amp;pid=News",
    "via": "bing"
   },
   {
@@ -1863,11 +1915,11 @@
    "cls": "semi",
    "tag": "شبه رسمية",
    "stream": "eg",
-   "title": "منال عوض تجتمع مع مديري إدارات خدمة المواطنين بالمحافظات بالعاصمة الجديدة",
-   "link": "https://akhbarelyom.com/news/newdetails/4927153/1/منال-عوض-تجتمع-مع-مديري-إدارات-خدمة-المو",
+   "title": "محافظ القليوبية يستقبل مستشار وزير الزراعة لبحث زيادة إنتاج اللحوم",
+   "link": "https://akhbarelyom.com/news/newdetails/4927264/1/محافظ-القليوبية-يستقبل-مستشار-وزير-الزرا",
    "ts": 1797868800000,
-   "desc": "شاركت الشيماء محمد يوسف، مدير المركز التكنولوجي وإدارة خدمة المواطنين بديوان عام محافظة شمال سيناء، في الاجتماع الموسع الذي عقدته الدكتورة منال عوض، وزيرة التنمية المحلية والبيئة، مع مديري إدارات خدمة ...",
-   "img": "http://www.bing.com/th?id=ONUT.GSD48HfxGhnmJQxWk-iBkQ&amp;pid=News",
+   "desc": "استقبل الدكتور المهندس حسام عبد الفتاح، محافظ القليوبية، الدكتور حامد الأقنص، مستشار وزير الزراعة واستصلاح الأراضي لشؤون الثروة الحيوانية والخبير الوطني بالوزارة، بمكتبه بديوان عام المحافظة، لبحث سبل ...",
+   "img": "http://www.bing.com/th?id=ONUT.Qt2jbXORci1BgDYDgqiiVw&amp;pid=News",
    "via": "bing"
   },
   {
@@ -1876,11 +1928,11 @@
    "cls": "semi",
    "tag": "شبه رسمية",
    "stream": "eg",
-   "title": "د. محمود صديق: علاقة الأزهر بغرب أفريقيا شراكة وتكامل عبر القرون",
-   "link": "https://akhbarelyom.com/news/newdetails/4927139/1/د-محمود-صديق-علاقة-الأزهر-بغرب-أفريقيا-ش",
+   "title": "النائب العام يشهد مناقشة رسالة الدكتوراه المقدمة من نظيره بسلطنة عُمان بجامعة عين شمس",
+   "link": "https://akhbarelyom.com/news/newdetails/4927286/1/النائب-العام-يشهد-مناقشة-رسالة-الدكتوراه",
    "ts": 1797868800000,
-   "desc": "أكد الأستاذ الدكتور محمود صديق حسن، رئيس جامعة الأزهر، أن علاقة الأزهر الشريف بغرب أفريقيا ليست مجرد علاقة تاريخية يُحتفى بذكراها؛ بل علاقة حية تتجدد بالعمل المشترك، وتثمر في التعليم والبحث العلمي، وت ...",
-   "img": "http://www.bing.com/th?id=ONUT.sXZLQGXNvHP27i3TaY029g&amp;pid=News",
+   "desc": "شهد النائب العام المستشار محمد شوقي مناقشة رسالة الدكتوراه المقدمة من نصر بن خميس بن محمد الصواعي، النائب العام لسلطنة عُمان، بعنوان «سرية ...",
+   "img": null,
    "via": "bing"
   },
   {
@@ -1889,11 +1941,11 @@
    "cls": "semi",
    "tag": "شبه رسمية",
    "stream": "eg",
-   "title": "«صحة المنوفية» تكثف استعدادات اعتماد وحدات الرعاية الأساسية",
-   "link": "https://akhbarelyom.com/news/newdetails/4927140/1/-صحة-المنوفية-تكثف-استعدادات-اعتماد-وحدا",
+   "title": "جامعة النيل تستضيف المؤتمر السنوي الـ53 لرابطة العلماء المصريين الأمريكيين",
+   "link": "https://almsaey.akhbarelyom.com/news/newdetails/3553829/1/جامعة-النيل-تستضيف-المؤتمر-السنوي-الـ53-",
    "ts": 1797868800000,
-   "desc": "أجرى الدكتور عمرو مصطفى محمود، وكيل وزارة الصحة بالمنوفية، جولة تفقدية موسعة شملت وحدتي طب الأسرة بـ«الدبايبة» التابعة لإدارة بركة السبع، و«منشية أم خنان» التابعة لإدارة قويسنا، لمتابعة مستجدات الجاهز ...",
-   "img": "http://www.bing.com/th?id=ONUT.jJDRb5oMYEFsPuHcxafgeQ&amp;pid=News",
+   "desc": "تستضيف جامعة النيل، برئاسة الدكتور أحمد الغزولي، خلال الفترة من 22 إلى 24 ديسمبر 2026، فعاليات المؤتمر السنوي الثالث والخمسين لرابطة العلماء المصريين الأمريكيين (AEAS)، تحت رعاية الدكتور عبد العزيز قن ...",
+   "img": "http://www.bing.com/th?id=ONUT.TsAIDJovR8FpTpzyxxnCRA&amp;pid=News",
    "via": "bing"
   },
   {
@@ -1902,11 +1954,11 @@
    "cls": "semi",
    "tag": "شبه رسمية",
    "stream": "eg",
-   "title": "وليد الحيني مديرًا عامًا للإدارة العامة لإعلام شمال الصعيد",
-   "link": "https://akhbarelyom.com/news/newdetails/4927154/1/وليد-الحيني-مديرًا-عامًا-للإدارة-العامة-",
+   "title": "نبيل فهمي يؤكد دعم الجامعة العربية لسيادة السودان ووحدة أراضيه",
+   "link": "https://akhbarelyom.com/news/newdetails/4927225/1/نبيل-فهمي-يؤكد-دعم-الجامعة-العربية-لسياد",
    "ts": 1797868800000,
-   "desc": "كلفت الهيئة العامة للاستعلامات الإعلامي وليد الحيني راضي محمد، مدير إدارة إعلام المنيا، مديرًا عامًا للإدارة العامة لإعلام شمال الصعيد بالهيئة العامة للاستعلامات، وذلك بثقة السفير علاء يوسف، رئيس الهي ...",
-   "img": "http://www.bing.com/th?id=ONUT.dsHPrTy_YWzHL833vW9LNQ&amp;pid=News",
+   "desc": "التقى نبيل فهمي، الأمين العام لجامعة الدول العربية، اليوم الثلاثاء، في موسكو، محيي الدين سالم، وزير الخارجية والتعاون الدولي بالسودان، وذلك على هامش مشاركته في أعمال الدورة السابعة لمنتدى التعاون العر ...",
+   "img": "http://www.bing.com/th?id=ONUT.BEaBxlvRYgper6lXo1gK8g&amp;pid=News",
    "via": "bing"
   },
   {
@@ -1915,11 +1967,24 @@
    "cls": "semi",
    "tag": "شبه رسمية",
    "stream": "eg",
-   "title": "جامعة الأزهر تتصدَّر الجامعات المصريَّة في البحث العلمي",
-   "link": "https://akhbarelyom.com/news/newdetails/4927132/1/جامعة-الأزهر-تتصدَّر-الجامعات-المصريَّة-",
+   "title": "«طلاب البكالوريا» يعرضون مخرجات المرحلة الأولى من المشروعات البحثية",
+   "link": "https://akhbarelyom.com/news/newdetails/4927124/1/-طلاب-البكالوريا-يعرضون-مخرجات-المرحلة-ا",
    "ts": 1797868800000,
-   "desc": "حقَّقت جامعة الأزهر المركز الرابع على مستوى الجامعات المصرية، والمرتبة الثامنة عشرة عربيًّا، بإجمالي 730.91 نقطة من أصل 1000 نقطة، في إصدار عام 2026 من التصنيف العربي للجامعات (Arab Ranking for Univer ...",
-   "img": "http://www.bing.com/th?id=ONUT.O_aqBAUPbbRoDjteTLvCIA&amp;pid=News",
+   "desc": "تواصل وزارة التربية والتعليم والتعليم الفني تنفيذ منظومة المشروعات البحثية لطلاب البكالوريا المصرية، حيث يعرض الطلاب اليوم ما أنجزوه خلال المحطة الأولى من المشروع البحثي، بالتزامن مع انطلاق المحطة الث ...",
+   "img": "http://www.bing.com/th?id=ONUT.-vKGEUGTdXLfhPC0nhD2kA&amp;pid=News",
+   "via": "bing"
+  },
+  {
+   "src": "akhbarelyom",
+   "srcName": "أخبار اليوم",
+   "cls": "semi",
+   "tag": "شبه رسمية",
+   "stream": "eg",
+   "title": "مبادرة «الرواد الرقميون» فرص تدريبية وتأهيلية واعدة لشباب جامعة العريش",
+   "link": "https://akhbarelyom.com/news/newdetails/4927188/1/مبادرة-الرواد-الرقميون-فرص-تدريبية-وتأهي",
+   "ts": 1797868800000,
+   "desc": "أعلنت جامعة العريش، عن إتاحة فرصة المشاركة لطلابها وخريجيها في الدفعة الثالثة من مبادرة «الرواد الرقميون – Digilians»، التي تنفذها وزارة الاتصالات وتكنولوجيا المعلومات بالتعاون مع الأكاديمية العسكرية ...",
+   "img": "http://www.bing.com/th?id=ONUT.DSAul9zmvm1xLUaDR0yY_A&amp;pid=News",
    "via": "bing"
   },
   {
@@ -1941,58 +2006,6 @@
    "cls": "semi",
    "tag": "شبه رسمية",
    "stream": "eg",
-   "title": "السفير حازم حنفي: الأزهر ركيزة أساسية في تعزيز التعاون مع الدول الإفريقية",
-   "link": "https://akhbarelyom.com/news/newdetails/4927147/1/السفير-حازم-حنفي-الأزهر-ركيزة-أساسية-في-",
-   "ts": 1797868800000,
-   "desc": "أكد السفير حازم حنفي، نائب مساعد وزير الخارجية للشؤون الدينية والأوقاف، أن انعقاد مؤتمر «الأزهر وغرب إفريقيا: رؤية مستقبلية في عصر التحولات» يأتي في توقيت بالغ الأهمية، في ظل ما تشهده المنطقة والعالم ...",
-   "img": "http://www.bing.com/th?id=ONUT.3FFjpqNHXDdS7Nyw_N0lTQ&amp;pid=News",
-   "via": "bing"
-  },
-  {
-   "src": "akhbarelyom",
-   "srcName": "أخبار اليوم",
-   "cls": "semi",
-   "tag": "شبه رسمية",
-   "stream": "eg",
-   "title": "الشيخ أيمن عبد الغني: الأزهر وغرب إفريقيا تجمعهما صلة علم ورحم ممتدة",
-   "link": "https://akhbarelyom.com/news/newdetails/4927144/1/الشيخ-أيمن-عبد-الغني-الأزهر-وغرب-إفريقيا",
-   "ts": 1797868800000,
-   "desc": "أكد الشيخ أيمن عبد الغني، القائم بعمل وكيل الأزهر، عمق العلاقات التاريخية والعلمية التي تربط الأزهر الشريف بدول غرب إفريقيا، مشيرا إلى أن هذه العلاقات تأسست على صلة علم ورحم قديمة، حملها طلاب فارقوا أ ...",
-   "img": "http://www.bing.com/th?id=ONUT.iFnDq0DoJZtNO6kxQeWP4g&amp;pid=News",
-   "via": "bing"
-  },
-  {
-   "src": "akhbarelyom",
-   "srcName": "أخبار اليوم",
-   "cls": "semi",
-   "tag": "شبه رسمية",
-   "stream": "eg",
-   "title": "عباس شومان: الأزهر يواصل جهوده لدعم دول إفريقيا",
-   "link": "https://akhbarelyom.com/news/newdetails/4927145/1/عباس-شومان-الأزهر-يواصل-جهوده-لدعم-دول-إ",
-   "ts": 1797868800000,
-   "desc": "أكد أ.د عباس شومان، وكيل الأزهر الأسبق، رئيس المنظمة العالمية لخريجي الأزهر، أن الأزهر الشريف يحرص على رعاية أبنائه من الطلاب الوافدين بمختلف جنسياتهم، مشيرا إلى أن هؤلاء الطلاب يحظون برعاية ومتابعة م ...",
-   "img": "http://www.bing.com/th?id=ONUT.3UHbik3FFeZj67-acq9GGA&amp;pid=News",
-   "via": "bing"
-  },
-  {
-   "src": "akhbarelyom",
-   "srcName": "أخبار اليوم",
-   "cls": "semi",
-   "tag": "شبه رسمية",
-   "stream": "eg",
-   "title": "أبو الوفا ابن دمياط يحصد المركز الثاني ببطولة أفريقيا لكمال الأجسام",
-   "link": "https://akhbarelyom.com/news/newdetails/4927098/1/أبو-الوفا-ابن-دمياط-يحصد-المركز-الثاني-ب",
-   "ts": 1797868800000,
-   "desc": "حقق اللاعب المصري بن مدينة دمياط وجدي ابو الوفا المركز الثاني في فئة المسترز للرجال ببطولة أفريقيا التي أقيمت بمحافظة الإسكندرية. ويذكر أن عدد الدول المشاركة في البطولة 12 دولة كما ضمت البطولة 600 لا ...",
-   "img": "http://www.bing.com/th?id=ONUT.0xWVLlTsH9aMZONjfBcBAQ&amp;pid=News",
-   "via": "bing"
-  },
-  {
-   "src": "akhbarelyom",
-   "srcName": "أخبار اليوم",
-   "cls": "semi",
-   "tag": "شبه رسمية",
-   "stream": "eg",
    "title": "مصر تدين الاعتداءات التي استهدفت الكويت",
    "link": "https://akhbarelyom.com/news/newdetails/4927122/1/مصر-تدين-الاعتداءات-التي-استهدفت-الكويت",
    "ts": 1797868800000,
@@ -2006,11 +2019,50 @@
    "cls": "semi",
    "tag": "شبه رسمية",
    "stream": "eg",
-   "title": "«طلاب البكالوريا» يعرضون مخرجات المرحلة الأولى من المشروعات البحثية",
-   "link": "https://akhbarelyom.com/news/newdetails/4927124/1/-طلاب-البكالوريا-يعرضون-مخرجات-المرحلة-ا",
+   "title": "«صحة المنوفية» تكثف استعدادات اعتماد وحدات الرعاية الأساسية",
+   "link": "https://akhbarelyom.com/news/newdetails/4927140/1/-صحة-المنوفية-تكثف-استعدادات-اعتماد-وحدا",
    "ts": 1797868800000,
-   "desc": "تواصل وزارة التربية والتعليم والتعليم الفني تنفيذ منظومة المشروعات البحثية لطلاب البكالوريا المصرية، حيث يعرض الطلاب اليوم ما أنجزوه خلال المحطة الأولى من المشروع البحثي، بالتزامن مع انطلاق المحطة الث ...",
-   "img": "http://www.bing.com/th?id=ONUT.-vKGEUGTdXLfhPC0nhD2kA&amp;pid=News",
+   "desc": "أجرى الدكتور عمرو مصطفى محمود، وكيل وزارة الصحة بالمنوفية، جولة تفقدية موسعة شملت وحدتي طب الأسرة بـ«الدبايبة» التابعة لإدارة بركة السبع، و«منشية أم خنان» التابعة لإدارة قويسنا، لمتابعة مستجدات الجاهز ...",
+   "img": "http://www.bing.com/th?id=ONUT.jJDRb5oMYEFsPuHcxafgeQ&amp;pid=News",
+   "via": "bing"
+  },
+  {
+   "src": "akhbarelyom",
+   "srcName": "أخبار اليوم",
+   "cls": "semi",
+   "tag": "شبه رسمية",
+   "stream": "eg",
+   "title": "منال عوض تجتمع مع مديري إدارات خدمة المواطنين بالمحافظات بالعاصمة الجديدة",
+   "link": "https://akhbarelyom.com/news/newdetails/4927153/1/منال-عوض-تجتمع-مع-مديري-إدارات-خدمة-المو",
+   "ts": 1797868800000,
+   "desc": "شاركت الشيماء محمد يوسف، مدير المركز التكنولوجي وإدارة خدمة المواطنين بديوان عام محافظة شمال سيناء، في الاجتماع الموسع الذي عقدته الدكتورة منال عوض، وزيرة التنمية المحلية والبيئة، مع مديري إدارات خدمة ...",
+   "img": "http://www.bing.com/th?id=ONUT.GSD48HfxGhnmJQxWk-iBkQ&amp;pid=News",
+   "via": "bing"
+  },
+  {
+   "src": "akhbarelyom",
+   "srcName": "أخبار اليوم",
+   "cls": "semi",
+   "tag": "شبه رسمية",
+   "stream": "eg",
+   "title": "بالفيديو.. «إعلامي الوزراء» يستعرض طفرة التطوير بشركة «حلوان للمسبوكات»",
+   "link": "https://akhbarelyom.com/news/newdetails/4927167/1/بالفيديو-إعلامي-الوزراء-يستعرض-طفرة-التط",
+   "ts": 1797868800000,
+   "desc": "أجرى المركز الإعلامي لمجلس الوزراء جولة داخل شركة \"حلوان للمسبوكات\" التابعة لوزارة الإنتاج الحربي، إحدى أكبر قلاع صناعة المسبوكات في الشرق ...",
+   "img": null,
+   "via": "bing"
+  },
+  {
+   "src": "akhbarelyom",
+   "srcName": "أخبار اليوم",
+   "cls": "semi",
+   "tag": "شبه رسمية",
+   "stream": "eg",
+   "title": "برتوكول تعاون لدعم القرى الأكثر احتياجًا في سيناء",
+   "link": "https://akhbarelyom.com/news/newdetails/4927171/1/برتوكول-تعاون-لدعم-القرى-الأكثر-احتياجًا",
+   "ts": 1797868800000,
+   "desc": "وقعت محافظة شمال سيناء بروتوكول تعاون مع شركة القاهرة لتكرير البترول وشركة المشروعات البترولية والاستشارات الفنية «بتروجت»، لدعم جهود التنمية المجتمعية وتحسين الخدمات المقدمة للمواطنين بالمناطق الأكثر ...",
+   "img": "http://www.bing.com/th?id=ONUT.6QzCJTyLMpFJp8v5_lg5Mw&amp;pid=News",
    "via": "bing"
   },
   {
@@ -2027,32 +2079,6 @@
    "via": "bing"
   },
   {
-   "src": "watan",
-   "srcName": "الوطن",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "الأهلي يحسم موقفه من رحيل زيزو في يناير.. قرار نهائي بشأن مستقبله",
-   "link": "https://sport.elwatannews.com/ar/1/1/1324593/الأهلي-يحسم-موقفه-من-رحيل-زيزو-في-يناير-قرار-نهائي-بشأن-مستقبله",
-   "ts": 1797864240000,
-   "desc": "حسم مسؤولو النادي الأهلي موقفهم من الأنباء المتعلقة برحيل أحمد سيد زيزو خلال فترة الانتقالات الشتوية المقبلة، بعدما نفوا وصول أي عروض للتعاقد مع اللاعب في يناير، مع التأكيد على عدم وجود اتجاه للتفريط ...",
-   "img": "http://www.bing.com/th?id=ONUT.q6j8PEyH317_KnzJBa0I6w&amp;pid=News",
-   "via": "bing"
-  },
-  {
-   "src": "watan",
-   "srcName": "الوطن",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "الأهلي يتحرك لتغيير شكل جهازه الفني.. 3 أسماء جديدة على طاولة سامي قمصان",
-   "link": "https://sport.elwatannews.com/ar/1/1/1324592/الأهلي-يتحرك-لتغيير-شكل-جهازه-الفني-3-أسماء-جديدة-على-طاولة-سامي-قمصان",
-   "ts": 1797863820000,
-   "desc": "وأوضح الغندور، خلال تصريحات تلفزيونية، أن الاجتماع شهد الاتفاق على إضافة ثلاثة عناصر جديدة إلى الجهاز الفني، في خطوة تستهدف استكمال الجوانب الفنية والطبية والنفسية داخل الفريق. وتتضمن التغييرات ...",
-   "img": null,
-   "via": "bing"
-  },
-  {
    "src": "mfa",
    "srcName": "وزارة الخارجية",
    "cls": "state",
@@ -2063,19 +2089,6 @@
    "ts": 1797863580000,
    "desc": "استقبلت الدكتورة سمر الأهدل، نائب وزير الخارجية للتعاون الدولي، يوم الخميس الموافق 17 ديسمبر 2026، وفداً رفيع المستوى من الجانب الفرنسي، برئاسة السيد بول تيبول، رئيس قسم التعاون الثنائي بوزارة الاقتصا ...",
    "img": "http://www.bing.com/th?id=ONUT.H-4yefZdjIpeUzDn9o6iIg&amp;pid=News",
-   "via": "bing"
-  },
-  {
-   "src": "watan",
-   "srcName": "الوطن",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "أحمد سعد ينعى محمد منير: هتوحشني يا أجمل إنسان.. مين هيسأل عليا وأنا تعبان؟",
-   "link": "https://www.elwatannews.com/news/details/8421796",
-   "ts": 1797861540000,
-   "desc": "أحمد سعد يودع محمد منير برسالة مؤثرة عبر إنستجرام كشف خلالها عن اهتمام الكينج الدائم بالسؤال عنه في أوقات مرضه وتعبه معبر ا عن افتقاده له - الوطن ...",
-   "img": "http://www.bing.com/th?id=ONUT.g_gPsA2EGb0Fy2DFrjWuIQ&amp;pid=News",
    "via": "bing"
   },
   {
@@ -2131,19 +2144,6 @@
    "via": "bing"
   },
   {
-   "src": "elfagr",
-   "srcName": "الفجر",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "هاني حسين يفوز بعضوية المكتب التنفيذي للاتحاد الأفريقي للقوس والسهم",
-   "link": "https://news.google.com/rss/articles/CBMiREFVX3lxTE83OU82bXNrZ3VtbFRaY3poZ2Vrd1o5eE5hMnhWZEI3ZXdtbzNYSEk0a1BrcDBBeFVSbVRqaVFUbnJPR0Vy?oc=5",
-   "ts": 1797783974000,
-   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiREFVX3lxTE83OU82bXNrZ3VtbFRaY3poZ2Vrd1o5eE5hMnhWZEI3ZXdtbzNYSEk0a1BrcDBBeFVSbVRqaVFUbnJPR0Vy?oc=5\" target=\"_blank\">هاني حسين يفوز بعضوية المكتب التنفيذي للاتحاد الأفريقي للقوس والسهم</a>&nbs",
-   "img": null,
-   "via": "gnews"
-  },
-  {
    "src": "bawaba",
    "srcName": "البوابة نيوز",
    "cls": "indep",
@@ -2167,6 +2167,19 @@
    "ts": 1797780720000,
    "desc": "التقت السفيرة رشا سليمان، سفيرة جمهورية مصر العربية لدى سيراليون، بفخامة الرئيس جوليوس مآدا بيو، رئيس جمهورية سيراليون، لبحث سبل تعزيز العلاقات الثنائية بين البلدين، وسبل البناء على مخرجات زيارة الرئي ...",
    "img": "http://www.bing.com/th?id=ONUT.W-iasb6AJjrN2rO1Tqdb7A&amp;pid=News",
+   "via": "bing"
+  },
+  {
+   "src": "bawaba",
+   "srcName": "البوابة نيوز",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "أحمد جمال ينفي شائعات وفاة محمد منير: \"حي يرزق.. ومحتاج دعواتكم\"",
+   "link": "https://www.albawabhnews.com/5451116",
+   "ts": 1797774600000,
+   "desc": "حرص المطرب أحمد جمال على توضيح حقيقة الأخبار المتداولة بشأن وفاة الفنان الكبير محمد منير، نافيًا صحة هذه الأنباء، ومؤكدًا أن الكينج لا يزال على قيد الحياة، لكنه يمر بظروف صحية تستدعي تكثيف الدعاء له.",
+   "img": null,
    "via": "bing"
   },
   {
@@ -2209,19 +2222,6 @@
    "via": "bing"
   },
   {
-   "src": "sis",
-   "srcName": "هيئة الاستعلامات",
-   "cls": "state",
-   "tag": "حكومية",
-   "stream": "eg",
-   "title": "«التنظيم والإدارة» يعلن إتاحة المنصة الوطنية للتأهيل والتوظيف الحكومي لحوكمة منظومة التوظيف بالجهاز الإداري للدولة",
-   "link": "https://news.google.com/rss/articles/CBMi0whBVV95cUxQZVVFM3VFNW5ja0VnSURZRTU2cFNxYU8xRnNoQXotSS1qVk5vc3pEU2xER2ZnY0lDN1Vmd0lZQzlFOUhMNDUyYWhiTTh5clZXN00tNldRUDBaRDJfOG1sVDY4RDZYSk5JRm5NRktTN1VucWpVUHR4TGg4QmRmdGRSQzV3NVRlRFpfWXFWcFBrV2xKLVA3YVNkSE5TNmlraS15Q2Vta0VzTnRVUmxZckZpa3NCNXI1ejVqTGlCNFd2Sm8ybzhJcWEzSWpfXy1MQndQblhoMnFWcUVUTmgzcklKSFZteUJEc3hyWlN4cjlGMEhUZEtLMXRtVEY5ckl2ZTJXaHdscWZsMGxkOWtZMlp6WXdBWllLclVsdUVLMV9VN05IcWNlUFhEVWZTNWlnUjhzSTFaMmdDTjZVb1RMREZlX1NDU19CWDNQazN3TlhNYTZrY2ZwM0xZaXIzNE1jZURqMEtkcmRvVlNFMWlWT0xPaW1NXzFudkljYXViZjJDRW9zRDVETDhzS0VocjVBb2xVeUp5NXBsOFFCcjEzYkM3SGpXdjRfUGpLdzJ3M1pMRGU0ckNYTFJTemw5NUg4QVRmbEFOU3Ywem1RbGUwelpsb3ZLeDNVY05uYUdSTXYyV1pacllON2NYdEtOdDMwYkZFcWs2Q1lpVjJUYlZ0UDVpa0Uwc1QwNXBnQ0xFTDl2TWdnQVBPdzZMT19IQmJBRFJjY24ydm1adkVULUprN0F4TG5STVV2MjFlZmVhUnZsR09WV1RBRXdIQVJBb3FGRFZVSE1nZHJ2cWMyeGdjaTNaUThRb1FNRTBPLVpRQ3YzZDB5ejVWNTRrQUpJaFg1MFM0VnNORGRKS0ppTDlmTllVRkpWaTFNOEl5S09WblBTVWZMc2xsbHhFUUtBb1NMT2F5dnFyRzlzSzhZUkdsZXpzYXNyY3d0V0V6Q3RZN094d0xCaTdFVGlmeGVYN2ZlSUdwMTNnYlRaVF9ObG5Xb05GUzNLelNUSllfbm9HaTFVaVZadHpIWHRKMHd1eUwyYW1FUWJLakpUeHpLbTJWaDZ6dkEyc0llUTc1Sng0VElfUVg5bVdFdWo3NUYyOVpIMGlWSXc2S1NwQmtrU0JIQXlCbjlnMVJja3l3VnluMDNSVmk2dVdsQjZyVTVFM1EyclVZX05uZDZ0b0EyVmhDdF85VFZGb1BQR2MyejZERV93OFZMYndXNXAycTlMdi15UklEZWdnenNudWVabGZXSUQzRFFkMEVRclFHS1hxY2xnOEtQcUJXejhBbVpvTUp6WklwZ1VYTGVENHNLd0FmcjdBRlo4S2lRLU9iSUxSQWI4Vm15eW1LZ1hBRGt3UDlUeERKc1RzVVdpOVBTOFhvLTA0XzdOSjd4VFB3N0lfdlV0RWdaU0tpU1VLNkZ1RzRHbVVLWDllY01Rdk9zWC1Fc0pvSmp4aEJBMUdNWWpDYnRESnNBbDA?oc=5",
-   "ts": 1797762436000,
-   "desc": "<a href=\"https://news.google.com/rss/articles/CBMi0whBVV95cUxQZVVFM3VFNW5ja0VnSURZRTU2cFNxYU8xRnNoQXotSS1qVk5vc3pEU2xER2ZnY0lDN1Vmd0lZQzlFOUhMNDUyYWhiTTh5clZXN00tNldRUDBaRDJfOG1sVDY4RDZYSk5JRm5NRktTN1VucWpVUHR4TGg4QmRmdGRSQzV3NVRlRFpfWXFWcF",
-   "img": null,
-   "via": "gnews"
-  },
-  {
    "src": "bawaba",
    "srcName": "البوابة نيوز",
    "cls": "indep",
@@ -2231,6 +2231,19 @@
    "link": "https://www.albawabhnews.com/5450873",
    "ts": 1797744540000,
    "desc": "افتتحت الخطوط الجوية التركية صالة جديدة للمسافرين بمطار هونغ كونغ الدولي، في 16 ديسمبر الجاري، لتصبح تاسع صالاتها الخارجية على مستوى العالم، والثالثة في قارة آسيا، في خطوة تستهدف تعزيز ...",
+   "img": null,
+   "via": "bing"
+  },
+  {
+   "src": "bawaba",
+   "srcName": "البوابة نيوز",
+   "cls": "indep",
+   "tag": "مصرية خاصة",
+   "stream": "eg",
+   "title": "وزير الشباب يعقد اجتماعًا مع أعضاء مجلسي النواب والشيوخ بكفرالشيخ",
+   "link": "https://www.albawabhnews.com/5450867",
+   "ts": 1797742800000,
+   "desc": "التقى جوهر نبيل، وزير الشباب والرياضة، ومحافظ كفر الشيخ، اليوم الأحد، أعضاء مجلس النواب عن المحافظة، وذلك بقاعة الاجتماعات بديوان عام المحافظة ...",
    "img": null,
    "via": "bing"
   },
@@ -2287,32 +2300,6 @@
    "via": "bing"
   },
   {
-   "src": "bawaba",
-   "srcName": "البوابة نيوز",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "كواليس تجديد عقد محمد هاني مع الأهلي وموعد الإعلان",
-   "link": "https://www.albawabhnews.com/5450719",
-   "ts": 1797691680000,
-   "desc": "كشف مصدر خاص ان الاهلي توصل الى اتفاق مع كابتن الفريق محمد هاني علي تجديد عقده مع القلعة الحمراء لمدة ثلاث سنوات واضاف المصدر في تصريحات خاصة لموقع البوابة نيوز ان الإعلان الرسمي سيكون عقب لقاء الاهلي ...",
-   "img": null,
-   "via": "bing"
-  },
-  {
-   "src": "elfagr",
-   "srcName": "الفجر",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "السويحلي الليبي يتعاقد مع أحمد يوسف عفيفي لاعب الزمالك السابق",
-   "link": "https://news.google.com/rss/articles/CBMiREFVX3lxTFBVUnVBdXNOM1JQN0pEU1AtR09udHd3N2ptSDl1WnA0R2p4a2RYRmRpdkJEcWE5UjRoQjhtMTU3bzc4UjAy?oc=5",
-   "ts": 1797686033000,
-   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiREFVX3lxTFBVUnVBdXNOM1JQN0pEU1AtR09udHd3N2ptSDl1WnA0R2p4a2RYRmRpdkJEcWE5UjRoQjhtMTU3bzc4UjAy?oc=5\" target=\"_blank\">السويحلي الليبي يتعاقد مع أحمد يوسف عفيفي لاعب الزمالك السابق</a>&nbsp;&nbs",
-   "img": null,
-   "via": "gnews"
-  },
-  {
    "src": "mfa",
    "srcName": "وزارة الخارجية",
    "cls": "state",
@@ -2349,32 +2336,6 @@
    "ts": 1797677880000,
    "desc": "استضافت السفيرة ميادة عصام، سفيرة جمهورية مصر العربية لدى جمهورية زامبيا، فعالية \"مذاق النيل\"، وذلك بتشريف السيد Christopher Chibuye وزير الثقافة والفنون، وبحضور لفيف من المسئولين الزامبيين رفيعي ...",
    "img": "http://www.bing.com/th?id=ONUT.qPMuJP60954Q8lGb1AwvCA&amp;pid=News",
-   "via": "bing"
-  },
-  {
-   "src": "bawaba",
-   "srcName": "البوابة نيوز",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "أسعار الحديد اليوم السبت 19-12-2026.. عز يسجل 41.511 جنيه للطن",
-   "link": "https://www.albawabhnews.com/5450437",
-   "ts": 1797649680000,
-   "desc": "شهدت أسعار الحديد اليوم السبت 19-12-2026 استقرارًا نسبيًا في السوق المصرية، مع استمرار التفاوت بين أسعار المصانع والأسعار النهائية للمستهلكين، وفقًا لتكاليف النقل والتوزيع وهوامش أرباح التجار. وبحسب آ ...",
-   "img": null,
-   "via": "bing"
-  },
-  {
-   "src": "bawaba",
-   "srcName": "البوابة نيوز",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "الرياض تستعد لاستضافة دورة الألعاب الآسيوية للصالات والفنون القتالية بمشاركة 4500 رياضي من 45 دولة",
-   "link": "https://www.albawabhnews.com/5450421",
-   "ts": 1797647640000,
-   "desc": "تستعد العاصمة السعودية الرياض لاستضافة النسخة السادسة من دورة الألعاب الآسيوية للصالات المغلقة والفنون القتالية، في حدث رياضي قاري يستقطب نحو 4500 رياضي ورياضية يمثلون 45 لجنة أولمبية وطنية، ويتنافسون ...",
-   "img": null,
    "via": "bing"
   },
   {
@@ -2534,26 +2495,13 @@
    "via": "bing"
   },
   {
-   "src": "elfagr",
-   "srcName": "الفجر",
-   "cls": "indep",
-   "tag": "مصرية خاصة",
-   "stream": "eg",
-   "title": "عمر أيمن.. أصغر محترف مصري في الدوري التركي لكرة القدم للساق الواحدة ينتقل إلى نادي إزمير بعقد لمدة موسمين",
-   "link": "https://news.google.com/rss/articles/CBMiREFVX3lxTE5XZzJxSHBKdHg1dE9vQnB1bGpELVZYdTB1dGtOR1o3WXd6RlB5a1NKMF9Dc1ZpUmkwQjN3R2lMTl9xSUlP?oc=5",
-   "ts": 1797108960000,
-   "desc": "<a href=\"https://news.google.com/rss/articles/CBMiREFVX3lxTE5XZzJxSHBKdHg1dE9vQnB1bGpELVZYdTB1dGtOR1o3WXd6RlB5a1NKMF9Dc1ZpUmkwQjN3R2lMTl9xSUlP?oc=5\" target=\"_blank\">عمر أيمن.. أصغر محترف مصري في الدوري التركي لكرة القدم للساق الواحدة ينتقل ",
-   "img": null,
-   "via": "gnews"
-  },
-  {
    "src": "sada",
    "srcName": "صدى البلد",
    "cls": "indep",
    "tag": "مصرية خاصة",
    "stream": "eg",
-   "title": "صفقات الأهلي في يناير.. عمر فايد وشاكوش على رادار الأحمر و6 لاعبين يقتربون من الرحيل",
-   "link": "https://www.elbalad.news/7228042",
+   "title": "محمد عبده عن منير: تجربة استثنائية عبرت البحر الأحمر ووصلت إلى صحراء نجد",
+   "link": "https://www.elbalad.news/7228418",
    "ts": 0,
    "desc": "",
    "img": null,
@@ -2565,8 +2513,8 @@
    "cls": "indep",
    "tag": "مصرية خاصة",
    "stream": "eg",
-   "title": "جيش الاحتلال يقتحم مركز شباب في نابلس ويحوله إلي ثكنة عسكرية",
-   "link": "https://www.elbalad.news/7228039",
+   "title": "نشأت الديهي: قناة السويس الخيار الأول للخطوط الملاحية.. وجاهزون للمنافسة",
+   "link": "https://www.elbalad.news/7228420",
    "ts": 0,
    "desc": "",
    "img": null,
@@ -2578,8 +2526,8 @@
    "cls": "indep",
    "tag": "مصرية خاصة",
    "stream": "eg",
-   "title": "الاقتصاد اللبناني يواجه انكماشاً حاداً في 2026 .. ومخاوف من صدمات جديدة",
-   "link": "https://www.elbalad.news/7228028",
+   "title": "صندوق النقد الدولي يوافق على تمويل جديد لأوكرانيا بقيمة 1.6 مليار دولار",
+   "link": "https://www.elbalad.news/7228403",
    "ts": 0,
    "desc": "",
    "img": null,
@@ -2591,8 +2539,8 @@
    "cls": "indep",
    "tag": "مصرية خاصة",
    "stream": "eg",
-   "title": "وزير الخارجية: أمن السودان واستقراره يمثلان أولوية للأمن القومي المصري",
-   "link": "https://www.elbalad.news/7228032",
+   "title": "الأمم المتحدة: أحرزنا تقدماً ملموساً في المناقشات مع إيران بشأن مضيق هرمز",
+   "link": "https://www.elbalad.news/7228407",
    "ts": 0,
    "desc": "",
    "img": null,
@@ -2604,8 +2552,8 @@
    "cls": "indep",
    "tag": "مصرية خاصة",
    "stream": "eg",
-   "title": "وزير الخارجية: دعم مصري كامل لتمكين السلطة الفلسطينية ونحذر من مخاطر الاستيطان",
-   "link": "https://www.elbalad.news/7228029",
+   "title": "الأهلي يفتح الباب أمام عودة وسام أبو علي بشرط واحد.. ما هو؟",
+   "link": "https://www.elbalad.news/7228274",
    "ts": 0,
    "desc": "",
    "img": null,
@@ -2617,8 +2565,8 @@
    "cls": "indep",
    "tag": "مصرية خاصة",
    "stream": "eg",
-   "title": "اعترافات روكي أحمد أمام نيابة التجمع.. 800 ألف متابع على إنستجرام وقرار بالتوبة.. خاص",
-   "link": "https://www.elbalad.news/7227992",
+   "title": "الاتحاد الأوروبي يطالب الفصائل المسلحة بإنهاء حصار تعز وفتح الطرق أمام المساعدات دون تأخير",
+   "link": "https://www.elbalad.news/7228395",
    "ts": 0,
    "desc": "",
    "img": null,
@@ -2630,8 +2578,8 @@
    "cls": "indep",
    "tag": "مصرية خاصة",
    "stream": "eg",
-   "title": "النفط يقفز 3% بعد ضرب منشآت سعودية واستهداف 4 ناقلات قرب هرمز",
-   "link": "https://www.elbalad.news/7228014",
+   "title": "5 دولارات زيادة فقط.. الحكومة تكشف تفاصيل مقابل خدمة الراكب بمطار القاهرة",
+   "link": "https://www.elbalad.news/7228393",
    "ts": 0,
    "desc": "",
    "img": null,
@@ -2643,8 +2591,8 @@
    "cls": "indep",
    "tag": "مصرية خاصة",
    "stream": "eg",
-   "title": "السعودية والبحرين والأردن تدين الاعتداءات الإيرانية المتكررة على الكويت",
-   "link": "https://www.elbalad.news/7228008",
+   "title": "ترامب: تغيير النظام في إيران صعب وسأحث آيزنكوت على إبرام اتفاق مع سوريا",
+   "link": "https://www.elbalad.news/7228389",
    "ts": 0,
    "desc": "",
    "img": null,
@@ -2656,8 +2604,8 @@
    "cls": "indep",
    "tag": "مصرية خاصة",
    "stream": "eg",
-   "title": "مدبولي يبحث ضمان استدامة «التأمين الصحي الشامل».. والمنيا أولى محافظات المرحلة الثانية",
-   "link": "https://www.elbalad.news/7227985",
+   "title": "هالة زايد وزيرة الصحة السابقة تخضع لجراحة عاجلة الآن| تفاصيل",
+   "link": "https://www.elbalad.news/7228378",
    "ts": 0,
    "desc": "",
    "img": null,
@@ -2669,8 +2617,8 @@
    "cls": "indep",
    "tag": "مصرية خاصة",
    "stream": "eg",
-   "title": "نبيل فهمي يحذر خلال لقاء مع لافروف من فصل الضفة عن غزة",
-   "link": "https://www.elbalad.news/7227944",
+   "title": "أحمد موسى: الإعلان عن زيادة 400 مليون قدم مكعب يوميا من حقل ظهر خلال أيام",
+   "link": "https://www.elbalad.news/7228300",
    "ts": 0,
    "desc": "",
    "img": null,
@@ -2682,8 +2630,8 @@
    "cls": "indep",
    "tag": "مصرية خاصة",
    "stream": "eg",
-   "title": "\"مسرح الجنوب\" يطلق اسم محمد منير على دورته الـ11.. ويكرم اسم الراحل ضياء مكاوي",
-   "link": "https://www.elbalad.news/7227965",
+   "title": "أحمد موسى: مصر لن تستورد 190 شحنة غاز مسال بقيمة 19 مليار دولار العام المقبل",
+   "link": "https://www.elbalad.news/7228303",
    "ts": 0,
    "desc": "",
    "img": null,
@@ -2695,8 +2643,8 @@
    "cls": "indep",
    "tag": "مصرية خاصة",
    "stream": "eg",
-   "title": "عبدالناصر زيدان: هاني أبو ريدة يستأذن الخطيب لمشاركة الأهلي في السوبر المصري",
-   "link": "https://www.elbalad.news/7227950",
+   "title": "مصطفى وزيري يكشف مفاجأة عن مكان مقبرة الإسكندر الأكبر في الإسكندرية",
+   "link": "https://www.elbalad.news/7228367",
    "ts": 0,
    "desc": "",
    "img": null,

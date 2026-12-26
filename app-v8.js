@@ -833,7 +833,8 @@ function render() {
   const sub = $('#brand-sub');
   if (sub) {
     const at = state.liveAt || state.gen;
-    sub.textContent = at ? ((state.liveOk && state.liveAt ? 'مباشر · ' : 'محفوظ · ') + clock(at) + ' · ' + state.items.length + ' خبر') : 'جارٍ التحميل…';
+    const fresh = state.liveOk && state.liveAt && (Date.now() - state.liveAt < 10 * 60000);
+    sub.textContent = at ? ((fresh ? 'مباشر · ' : 'محفوظ · ') + clock(at) + ' · ' + state.items.length + ' خبر') : 'جارٍ التحميل…';
   }
   document.documentElement.style.setProperty('--read', ui.text + 'px');
   if (v === 'market') {
@@ -912,11 +913,14 @@ async function refreshAll(manual) {
   }
 }
 function schedule() {
-  setInterval(() => refreshOfficial().then(refreshLiveNews).then(render).catch(() => {}), CFG.intervals.news);
+  const cycle = () => refreshOfficial().catch(e => { state.status.news = String(e.message || e); })
+    .then(refreshLiveNews).catch(e => { state.liveOk = false; state.status.live = String(e.message || e); })
+    .then(render).catch(() => {});
+  setInterval(cycle, CFG.intervals.news);
   setInterval(() => refreshFx().then(render).catch(() => {}), CFG.intervals.fx);
   setInterval(() => refreshWeather().then(render).catch(() => {}), CFG.intervals.wx);
   setInterval(() => refreshRates().then(() => { if (state.view === 'market') render(); }).catch(() => {}), CFG.intervals.fx);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshOfficial().then(refreshLiveNews).then(render).catch(() => {}); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) cycle(); });
 }
 
 /* ---------- البدء ---------- */

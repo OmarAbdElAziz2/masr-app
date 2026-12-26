@@ -180,6 +180,109 @@ async function refreshOfficial() {
   saveCache();
 }
 
+/* ---------- الأخبار الحية: تُجلب لحظة فتح الصفحة ---------- */
+const LIVE_API = 'https://masr-app.vercel.app/api/feed';
+const DIRECT_FEEDS = {
+  masryalyoum: 'https://www.almasryalyoum.com/rss/rssfeed',
+  cnnar: 'https://arabic.cnn.com/api/v1/rss/rss.xml',
+  skyar: 'https://www.skynewsarabia.com/rss',
+  aawsat: 'https://aawsat.com/feed',
+  dw: 'https://rss.dw.com/rdf/rss-ar-all'
+};
+const ALL_SRC_IDS = ['masryalyoum', 'youm7', 'madamasr', 'shorouk', 'ahram', 'sis', 'mfa', 'cnnar', 'skyar', 'aawsat', 'dw', 'bbcar', 'aljazeera', 'france24', 'anadolu', 'las'];
+
+const tidy = s => String(s == null ? '' : s)
+  .replace(/<!\[CDATA\[|\]\]>/g, '')
+  .replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;|&rsquo;|&lsquo;/g, "'")
+  .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+  .replace(/&#(\d+);/g, (m, d) => String.fromCodePoint(Number(d)))
+  .replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+
+const CAT_RE = [
+  ['اقتصاد', /اقتصاد|دولار|جنيه|بورصة|بنك|تضخم|ذهب|بترول|نفط|استثمار|أسعار|معيشة|تمويل|صادرات|واردات/],
+  ['أمن', /أمن|شرطة|قضية|محاكمة|حكم|إرهاب|ارهاب|جريمة|قتل|اعتقال|نيابة|حبس|ضبط|مخدرات|سلاح/],
+  ['خارجية', /خارجية|سفير|دولي|الأمم المتحدة|مجلس الأمن|اتفاق|قمة|غزة|السودان|سوريا|ليبيا|أمريكا|إسرائيل|تركيا|إيران|لبنان|اليمن|السعودية|الإمارات|قطر|أوروبا|الاتحاد الأوروبي/],
+  ['سياسة', /سياسة|حكومة|رئيس|وزير|وزارة|برلمان|انتخابات|مجلس النواب|مجلس الوزراء|دستور|حزب|الحوار الوطني/],
+  ['رياضة', /مباراة|الأهلي|الزمالك|منتخب|الدوري|كرة|لاعب|هدف|بطولة|أولمبياد/],
+  ['فن', /فيلم|مسلسل|فنان|فنانة|حفل|أغنية|مهرجان|زواج|طلاق|ممثل|ممثلة|مسرح|دراما/],
+  ['تكنولوجيا', /تطبيق|هاتف|ذكاء اصطناعي|إنترنت|انترنت|تقنية|منصة|شبكة|سيارة كهربائية/],
+  ['صحة', /صحة|مرض|علاج|لقاح|مستشفى|دواء|وباء|فيروس/],
+  ['منوعات', /طريقة|حيلة|وصفة|أبراج|صور|بالصور|فيديو|نصائح|تفسير|أسباب|علامات/]
+];
+const catOf = t => { for (const [n, re] of CAT_RE) if (re.test(t || '')) return n; return 'أخرى'; };
+const hashId = str => { let h = 5381; for (let i = 0; i < str.length; i++) h = ((h * 33) ^ str.charCodeAt(i)) >>> 0; return h.toString(36); };
+
+function parseRss(xml) {
+  const blocks = xml.match(/<(item|entry)[\s>][\s\S]*?<\/\1>/gi) || [];
+  const out = [];
+  for (const b of blocks) {
+    const t = (b.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1];
+    const l = (b.match(/<link[^>]*>([\s\S]*?)<\/link>/i) || [])[1] || (b.match(/<link[^>]*href="([^"]+)"/i) || [])[1];
+    const p = (b.match(/<(pubDate|dc:date|published|updated)[^>]*>([\s\S]*?)<\/\1>/i) || [])[2] || '';
+    const d = (b.match(/<(description|summary)[^>]*>([\s\S]*?)<\/\1>/i) || [])[2] || '';
+    const media = (b.match(/<media:content[^>]+url="([^"]+)"/i) || b.match(/<enclosure[^>]+url="([^"]+)"/i) || [])[1] || '';
+    const title = tidy(t), link = tidy(l);
+    if (!title || !/^https?:\/\//.test(link)) continue;
+    const ts = Date.parse(tidy(p));
+    out.push({ title, link, ts: isFinite(ts) ? ts : Date.now(), desc: tidy(d).slice(0, 240), img: media || null, cat: catOf(title) });
+  }
+  return out;
+}
+
+async function fetchDirect(id) {
+  const c = new AbortController();
+  const t = setTimeout(() => c.abort(), 5500);
+  try {
+    const r = await fetch(DIRECT_FEEDS[id], { signal: c.signal, cache: 'no-store' });
+    if (!r.ok) return null;
+    const items = parseRss(await r.text()).slice(0, 10);
+    return items.length ? items : null;
+  } catch (e) { return null; } finally { clearTimeout(t); }
+}
+
+async function refreshLiveNews() {
+  const t0 = Date.now();
+  const got = {};
+  const directIds = Object.keys(DIRECT_FEEDS);
+  const directRes = await Promise.all(directIds.map(id => fetchDirect(id)));
+  directIds.forEach((id, i) => { if (directRes[i]) got[id] = directRes[i]; });
+  const rest = ALL_SRC_IDS.filter(id => !got[id]);
+  if (rest.length) {
+    const c = new AbortController();
+    const t = setTimeout(() => c.abort(), 11000);
+    try {
+      const r = await fetch(LIVE_API + '?sources=' + rest.join(','), { signal: c.signal, cache: 'no-store' });
+      if (r.ok) {
+        const j = await r.json();
+        for (const s of (j.sources || [])) if (s.items && s.items.length) got[s.id] = s.items;
+      }
+    } catch (e) {} finally { clearTimeout(t); }
+  }
+  const ids = Object.keys(got);
+  if (!ids.length) { state.liveOk = false; throw new Error('live unavailable'); }
+  const live = [];
+  for (const id of ids) for (const it of got[id]) {
+    const ts = it.ts || Date.parse(it.pub) || Date.now();
+    live.push({ id: 'lv' + hashId(it.link), src: id, title: it.title, link: it.link, ts: ts, pub: new Date(ts).toUTCString(), desc: it.desc || '', img: it.img || null, cat: it.cat || catOf(it.title), live: true, extracted: false });
+  }
+  const seen = new Set();
+  const merged = [];
+  for (const it of live.concat(state.items)) {
+    const k = it.link || it.id;
+    if (seen.has(k)) continue;
+    seen.add(k); merged.push(it);
+  }
+  merged.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  state.items = merged.slice(0, 600);
+  state.liveAt = Date.now();
+  state.liveOk = true;
+  state.liveMs = Date.now() - t0;
+  state.liveSrc = ids.length;
+  state.liveItems = live.length;
+  saveCache();
+  return { ms: state.liveMs, sources: ids.length, items: live.length };
+}
+
 /* ---------- فهرسة ---------- */
 function itemById(id) { return state.items.find(i => i.id === id); }
 function storyOf(itemId) { const a = state.analysis; if (!a || !a.stories) return null; return a.stories.find(s => (s.itemIds || []).includes(itemId)) || null; }
@@ -728,7 +831,10 @@ function render() {
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.view === v));
   renderStrip();
   const sub = $('#brand-sub');
-  if (sub) sub.textContent = state.gen ? 'آخر تحديث ' + clock(state.gen) + ' · ' + state.items.length + ' خبر' : 'جارٍ التحميل…';
+  if (sub) {
+    const at = state.liveAt || state.gen;
+    sub.textContent = at ? ((state.liveOk && state.liveAt ? 'مباشر · ' : 'محفوظ · ') + clock(at) + ' · ' + state.items.length + ' خبر') : 'جارٍ التحميل…';
+  }
   document.documentElement.style.setProperty('--read', ui.text + 'px');
   if (v === 'market') {
     const amt = $('#calc-amt');
@@ -795,9 +901,10 @@ async function refreshAll(manual) {
     refreshFx().catch(e => { state.status.fx = String(e.message || e); }),
     refreshGold().catch(e => { state.status.gold = String(e.message || e); }),
     refreshRates().catch(e => { state.status.rates = String(e.message || e); }),
-    refreshWeather().catch(e => { state.status.wx = String(e.message || e); }),
-    refreshOfficial().catch(e => { state.status.news = String(e.message || e); })
+    refreshWeather().catch(e => { state.status.wx = String(e.message || e); })
   ]);
+  await refreshOfficial().catch(e => { state.status.news = String(e.message || e); });
+  await refreshLiveNews().catch(e => { state.status.live = String(e.message || e); });
   render();
   if (manual) {
     const bad = Object.keys(state.status);
@@ -805,11 +912,11 @@ async function refreshAll(manual) {
   }
 }
 function schedule() {
-  setInterval(() => refreshOfficial().then(render).catch(() => {}), CFG.intervals.news);
+  setInterval(() => refreshOfficial().then(refreshLiveNews).then(render).catch(() => {}), CFG.intervals.news);
   setInterval(() => refreshFx().then(render).catch(() => {}), CFG.intervals.fx);
   setInterval(() => refreshWeather().then(render).catch(() => {}), CFG.intervals.wx);
   setInterval(() => refreshRates().then(() => { if (state.view === 'market') render(); }).catch(() => {}), CFG.intervals.fx);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshOfficial().then(render).catch(() => {}); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshOfficial().then(refreshLiveNews).then(render).catch(() => {}); });
 }
 
 /* ---------- البدء ---------- */

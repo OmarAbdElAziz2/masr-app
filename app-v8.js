@@ -302,10 +302,21 @@ function cardHtml(it) {
     (it.extracted ? '<span>· نص كامل</span>' : '') + '</div></div>' + thumb + '</article>';
 }
 
+/* الخبر المجمّع (ملخص/موجز) مش خبر واحد: ماياخدش صورة ولا يبقى رئيسي */
+function isDigest(t) { return /مجموعة أخبار|أخبار متنوعة|موجز|ملخص|أهم الأخبار|أبرز الأخبار|حول العالم|عرض أخبار/.test(String(t || '')); }
+/* الصورة مسموحة فقط لو القصة خبر واحد، والصورة بتاعته هو، ومش خبر مجمّع */
+function ownImg(c) {
+  const ids = c.itemIds || [];
+  if (ids.length !== 1) return null;
+  const it = itemById(ids[0]);
+  if (!it || !it.img) return null;
+  if (isDigest(it.title) || isDigest(c.story)) return null;
+  return it.img;
+}
 function heroHtml(c) {
   const its = (c.itemIds || []).map(itemById).filter(Boolean);
-  const cands = [...new Set(its.map(i => i.img).filter(Boolean))].slice(0, 3);
-  const img = cands.length ? cands[0] : null;
+  const cands = [];
+  const img = ownImg(c);
   const alt = JSON.stringify(cands.slice(1)).replace(/"/g, '&quot;');
   const body = '<div class="hero-body"><h1>' + esc(c.story) + '</h1>' +
     (c.line ? '<p>' + esc(c.line) + '</p>' : '') +
@@ -318,7 +329,7 @@ function heroHtml(c) {
 }
 function subHtml(c) {
   const its = (c.itemIds || []).map(itemById).filter(Boolean);
-  const img = its.map(i => i.img).find(Boolean);
+  const img = ownImg(c);
   return '<article class="sub' + (img ? '' : ' noimg') + '" data-act="story" data-id="' + esc(c.storyId || '') + '">' +
     '<div><h3>' + esc(c.story) + '</h3><div class="meta"><span>' + esc(c.category || 'أخرى') + '</span><span>·</span><span>' +
     (c.sourceCount || (c.sources || []).length) + ' مصدر</span>' + (c.latest ? '<span>· ' + ago(c.latest) + '</span>' : '') + '</div></div>' +
@@ -332,9 +343,10 @@ function renderBrief() {
   const live = a && (a.status === 'ok' || a.status === 'carried') && cards.length;
 
   if (live) {
-    const hero = cards[0];
-    const subs = cards.slice(1, 4);
-    const restCards = cards.slice(4);
+    const heroIdx = Math.max(0, cards.findIndex(c => !isDigest(c.story)));
+    const hero = cards[heroIdx];
+    const subs = cards.filter((c, i) => i !== heroIdx).slice(0, 3);
+    const restCards = cards.filter((c, i) => i !== heroIdx).slice(3);
     html += heroHtml(hero);
     if (subs.length) html += '<div class="subs">' + subs.map(subHtml).join('') + '</div>';
     const used = new Set(cards.flatMap(c => c.itemIds || []));

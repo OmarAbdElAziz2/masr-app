@@ -6,6 +6,9 @@
    الفكرة: الموقع ستاتيك على GitHub Pages ولا يستطيع قراءة معظم الـfeeds بسبب CORS،
    فهذه الدالة تجلب على السيرفر وترجع JSON صغيراً. تعمل عند الطلب، بلا كرون. */
 
+import { SOURCES as HTML_SOURCES } from '../scraper/sources.mjs';
+import { routeHtml, routeBing, routeGoogle, goodTitle } from '../scraper/engine.mjs';
+
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
 const SOURCES = [
@@ -88,6 +91,37 @@ async function one(src) {
   return rec;
 }
 
+/* اليوم السابع: مسار RSS عندهم بيرجّع صفحة HTML مش feed، فنقرأ صفحته مباشرة */
+const EXTRA_HTML = [
+  { id: 'youm7', name: 'اليوم السابع', cls: 'indep', tag: 'مصرية خاصة', stream: 'eg', site: 'https://www.youm7.com',
+    routes: [{ type: 'html', url: 'https://www.youm7.com/', max: 14 }, { type: 'bing', domain: 'youm7.com' }] }
+];
+const HTML_ALL = HTML_SOURCES.concat(EXTRA_HTML);
+
+/* المصادر التي لا تعطي RSS صالحاً: صفحة الموقع نفسها، وإلا Bing/Google News مقيد بالنطاق */
+async function oneHtml(src) {
+  const rec = { id: src.id, name: src.name, ok: false, http: 0, items: [], route: null };
+  const t0 = Date.now();
+  const first = src.routes.filter(r => r.type === 'html').slice(0, 1);
+  const fb = src.routes.filter(r => r.type !== 'html').slice(0, 1);
+  for (const route of first.concat(fb)) {
+    const fn = route.type === 'html' ? routeHtml : route.type === 'bing' ? routeBing : routeGoogle;
+    let r;
+    try { r = await fn(src, { ...route, ms: 4500 }); }
+    catch (e) { r = { ok: false, items: [], note: String((e && e.message) || e).slice(0, 60) }; }
+    rec.http = r.http || rec.http;
+    const good = (r.items || []).filter(it => goodTitle(it.title, src.name)).slice(0, 12);
+    if (good.length > (rec.items || []).length) {
+      rec.ok = true; rec.route = route.type;
+      rec.items = good.map(it => ({ title: it.title, link: it.link, ts: it.ts || Date.now(), desc: (it.desc || '').slice(0, 240), img: it.img || null, cat: category(it.title) }));
+    }
+    if (good.length >= 3) break;
+    if (!good.length) rec.note = r.note || null;
+  }
+  rec.ms = Date.now() - t0;
+  return rec;
+}
+
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
@@ -97,12 +131,21 @@ export default async function handler(req, res) {
   const url = new URL(req.url, 'https://x');
   if (url.searchParams.get('list')) {
     res.setHeader('Cache-Control', 'public, max-age=3600');
-    return res.status(200).json({ sources: SOURCES.map(s => ({ id: s.id, name: s.name, feed: s.feed, site: s.site, cors: !!s.cors })) });
+    const all = SOURCES.map(s => ({ id: s.id, name: s.name, kind: 'rss', feed: s.feed, site: s.site, cors: !!s.cors }))
+      .concat(HTML_ALL.map(s => ({ id: s.id, name: s.name, kind: 'html', routes: s.routes.map(r => r.type), site: s.site, cors: false })));
+    return res.status(200).json({ sources: all });
   }
 
   const only = (url.searchParams.get('sources') || '').split(',').map(s => s.trim()).filter(Boolean);
-  const list = only.length ? SOURCES.filter(s => only.includes(s.id)) : SOURCES;
-  const results = await Promise.all(list.map(one));
+  const pick = all => (only.length ? all.filter(s => only.includes(s.id)) : all);
+  const rssList = pick(SOURCES), htmlList = pick(HTML_ALL);
+  const [rss, html] = await Promise.all([Promise.all(rssList.map(one)), Promise.all(htmlList.map(oneHtml))]);
+  const byId = new Map(html.map(r => [r.id, r]));
+  const results = rss.map(r => {
+    const alt = byId.get(r.id);
+    byId.delete(r.id);
+    return (r.ok || !alt || !alt.ok) ? r : alt;   /* لو الـRSS فشل ومسار HTML نجح، نستخدمه */
+  }).concat([...byId.values()]);
   res.setHeader('Cache-Control', 'public, s-maxage=45, stale-while-revalidate=90');
   return res.status(200).json({ at: new Date().toISOString(), sources: results });
 }

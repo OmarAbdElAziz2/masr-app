@@ -58,7 +58,7 @@ const ago = ts => {
   if (h < 24) return 'قبل ' + h + ' ساعة';
   return 'قبل ' + Math.round(h / 24) + ' يوم';
 };
-const srcById = id => SRC.find(s => s.id === id) || (state.sources || []).find(s => s.id === id) || { id: id, name: id, tag: '', cls: 'foreign', stream: 'world', site: '#' };
+const srcById = id => SRC.find(s => s.id === id) || (state.sources || []).find(s => s.id === id) || { id: id, name: EXTRA_SRC[id] || id, tag: '', cls: 'foreign', stream: 'world', site: '#' };
 
 const state = {
   view: 'brief', items: [], sources: [], analysis: null, brief: [], gen: null, counts: null,
@@ -189,7 +189,9 @@ const DIRECT_FEEDS = {
   aawsat: 'https://aawsat.com/feed',
   dw: 'https://rss.dw.com/rdf/rss-ar-all'
 };
-const ALL_SRC_IDS = ['masryalyoum', 'youm7', 'madamasr', 'shorouk', 'ahram', 'sis', 'mfa', 'cnnar', 'skyar', 'aawsat', 'dw', 'bbcar', 'aljazeera', 'france24', 'anadolu', 'las'];
+const ALL_SRC_IDS = ['masryalyoum', 'youm7', 'madamasr', 'shorouk', 'ahram', 'sis', 'mfa', 'cnnar', 'skyar', 'aawsat', 'dw', 'bbcar', 'aljazeera', 'france24', 'anadolu', 'las',
+  'ahramen', 'masrawy', 'dostor', 'watan', 'akhbarelyom', 'wafd', 'bawaba', 'elfagr', 'veto', 'sada', 'rosa'];
+const EXTRA_SRC = { ahramen: 'Ahram Online', masrawy: 'مصرواي', dostor: 'الدستور', watan: 'الوطن', akhbarelyom: 'أخبار اليوم', wafd: 'الوفد', bawaba: 'بوابة الأهرام', elfagr: 'الفجر', veto: 'فيتو', sada: 'صدى البلد', rosa: 'روزاليوسف' };
 
 const tidy = s => String(s == null ? '' : s)
   .replace(/<!\[CDATA\[|\]\]>/g, '')

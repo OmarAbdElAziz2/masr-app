@@ -358,8 +358,10 @@ function renderBrief() {
     const ownIdx = cards.findIndex(c => ownImg(c));
     let itemHero = null;
     if (ownIdx < 0) {
-      itemHero = state.items.slice().sort((x, y) => y.ts - x.ts).slice(0, 20)
-        .find(it => it.img && !isDigest(it.title) && !used.has(it.id)) || null;
+      const pool = state.items.slice().sort((x, y) => y.ts - x.ts).slice(0, 20)
+        .filter(it => it.img && !isDigest(it.title) && !used.has(it.id));
+      const HARD = ['سياسة', 'اقتصاد', 'أمن', 'خارجية', 'دولي'];
+      itemHero = pool.find(it => HARD.includes(it.cat)) || pool[0] || null;
     }
     const heroIdx = ownIdx >= 0 ? ownIdx : (itemHero ? -1 : Math.max(0, cards.findIndex(c => !isDigest(c.story))));
     const hero = heroIdx >= 0 ? cards[heroIdx] : null;

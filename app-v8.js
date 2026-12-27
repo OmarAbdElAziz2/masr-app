@@ -264,7 +264,7 @@ async function refreshLiveNews() {
   if (!ids.length) { state.liveOk = false; throw new Error('live unavailable'); }
   const live = [];
   for (const id of ids) for (const it of got[id]) {
-    const ts = it.ts || Date.parse(it.pub) || Date.now();
+    const ts = Math.min(it.ts || Date.parse(it.pub) || Date.now(), Date.now());
     live.push({ id: 'lv' + hashId(it.link), src: id, title: it.title, link: it.link, ts: ts, pub: new Date(ts).toUTCString(), desc: it.desc || '', img: it.img || null, cat: it.cat || catOf(it.title), live: true, extracted: false });
   }
   const seen = new Set();

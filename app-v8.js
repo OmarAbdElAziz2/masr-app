@@ -246,20 +246,16 @@ async function refreshLiveNews() {
   const t0 = Date.now();
   const got = {};
   const directIds = Object.keys(DIRECT_FEEDS);
-  const directRes = await Promise.all(directIds.map(id => fetchDirect(id)));
-  directIds.forEach((id, i) => { if (directRes[i]) got[id] = directRes[i]; });
-  const rest = ALL_SRC_IDS.filter(id => !got[id]);
-  if (rest.length) {
-    const c = new AbortController();
-    const t = setTimeout(() => c.abort(), 16000);
-    try {
-      const r = await fetch(LIVE_API + '?sources=' + rest.join(','), { signal: c.signal, cache: 'no-store' });
-      if (r.ok) {
-        const j = await r.json();
-        for (const s of (j.sources || [])) if (s.items && s.items.length) got[s.id] = s.items;
-      }
-    } catch (e) {} finally { clearTimeout(t); }
-  }
+  /* النداءان بالتوازي: المصادر المباشرة والدالة، بدل ما نستنى واحد ورا التاني */
+  const c = new AbortController();
+  const t = setTimeout(() => c.abort(), 16000);
+  const apiP = fetch(LIVE_API + '?sources=' + ALL_SRC_IDS.join(','), { signal: c.signal, cache: 'no-store' })
+    .then(r => (r.ok ? r.json() : null)).catch(() => null);
+  const directP = Promise.all(directIds.map(id => fetchDirect(id)));
+  const [j, directRes] = await Promise.all([apiP, directP]);
+  clearTimeout(t);
+  if (j) for (const s of (j.sources || [])) if (s.items && s.items.length) got[s.id] = s.items;
+  directIds.forEach((id, i) => { if (directRes[i] && directRes[i].length) got[id] = directRes[i]; });
   const ids = Object.keys(got);
   if (!ids.length) { state.liveOk = false; throw new Error('live unavailable'); }
   const live = [];

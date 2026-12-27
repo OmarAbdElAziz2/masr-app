@@ -146,6 +146,9 @@ export default async function handler(req, res) {
     byId.delete(r.id);
     return (r.ok || !alt || !alt.ok) ? r : alt;   /* لو الـRSS فشل ومسار HTML نجح، نستخدمه */
   }).concat([...byId.values()]);
+  /* لا تاريخ في المستقبل: بعض المواقع بتحط تاريخ اليوم بوقت لسه مجاش (اليوم السابع مثلاً ١٢:٠٠) */
+  const now = Date.now();
+  for (const s of results) for (const it of (s.items || [])) if (it.ts > now) it.ts = now;
   res.setHeader('Cache-Control', 'public, s-maxage=45, stale-while-revalidate=90');
   return res.status(200).json({ at: new Date().toISOString(), sources: results });
 }

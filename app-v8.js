@@ -251,7 +251,7 @@ async function refreshLiveNews() {
   const rest = ALL_SRC_IDS.filter(id => !got[id]);
   if (rest.length) {
     const c = new AbortController();
-    const t = setTimeout(() => c.abort(), 11000);
+    const t = setTimeout(() => c.abort(), 16000);
     try {
       const r = await fetch(LIVE_API + '?sources=' + rest.join(','), { signal: c.signal, cache: 'no-store' });
       if (r.ok) {

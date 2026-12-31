@@ -935,8 +935,11 @@ async function refreshAll(manual) {
     refreshRates().catch(e => { state.status.rates = String(e.message || e); }),
     refreshWeather().catch(e => { state.status.wx = String(e.message || e); })
   ]);
-  await refreshOfficial().catch(e => { state.status.news = String(e.message || e); });
-  await refreshLiveNews().catch(e => { state.status.live = String(e.message || e); });
+  /* البيانات المحفوظة والأخبار الحية بالتوازي: ملف البيانات كبير، والحي مش محتاج يستناه */
+  await Promise.all([
+    refreshOfficial().catch(e => { state.status.news = String(e.message || e); }),
+    refreshLiveNews().catch(e => { state.status.live = String(e.message || e); })
+  ]);
   render();
   if (manual) {
     const bad = Object.keys(state.status);
